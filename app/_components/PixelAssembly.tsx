@@ -198,14 +198,19 @@ export function PixelAssembly({ text }: { text: string }) {
             const cxw = c.tx + c.ox;
             const cyw = c.ty + c.oy;
 
+            // Scattering is proximity-based (not sticky): a cell is only in
+            // scatter mode while the cursor is currently near its HOME
+            // position. Moving the cursor off a letter releases those cells
+            // immediately and they lerp back to form the word.
+            // Checking distance against home (tx, ty) rather than the current
+            // displaced position avoids flicker when cells are mid-flight.
+            c.scattering = false;
             if (mouse.inside) {
-              const dx = cxw - mouse.x;
-              const dy = cyw - mouse.y;
+              const dx = c.tx - mouse.x;
+              const dy = c.ty - mouse.y;
               if (dx * dx + dy * dy < activateR2) {
                 c.scattering = true;
               }
-            } else {
-              c.scattering = false;
             }
 
             let targetX = c.tx;
