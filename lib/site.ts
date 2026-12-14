@@ -11,4 +11,4 @@ export const SITE_URL: string = (() => {
 
 export const SITE_NAME = "Troves";
 export const SITE_TAGLINE =
-  "An archive of architecture, design, and theory books — sourced live from eBay.";
+  "An archive of architecture, design, and theory books.";

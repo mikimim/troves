@@ -75,8 +75,7 @@ export default async function OgImage() {
                 lineHeight: 1.3,
               }}
             >
-              An archive of architecture, design, and theory books — sourced
-              live from eBay.
+              An archive of architecture, design, and theory books.
             </div>
           </div>
         </div>

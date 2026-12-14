@@ -103,11 +103,10 @@ export default async function BookPage({
               <p className="text-xs uppercase tracking-[0.25em] mb-4">
                 Listings temporarily unavailable
               </p>
-              <p className="text-base text-[#333] leading-[1.6] mb-4">
-                We couldn&apos;t load live listings for this title right now.
-                This is usually transient — try again in a few minutes.
+              <p className="text-base text-[#333] leading-[1.6]">
+                We couldn&apos;t load listings for this title right now. This
+                is usually transient — try again in a few minutes.
               </p>
-              <p className="font-mono text-xs text-[#9A9A9A]">{fetchError}</p>
             </div>
           </main>
         </div>
@@ -137,7 +136,6 @@ export default async function BookPage({
       lowPrice: group.minPrice.toFixed(2),
       highPrice: group.maxPrice.toFixed(2),
       availability: "https://schema.org/InStock",
-      seller: { "@type": "Organization", name: "eBay sellers" },
     },
   };
 
@@ -314,7 +312,7 @@ export default async function BookPage({
                     {l.currency} {l.price}
                   </div>
                   <div className="text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A] group-hover:text-black">
-                    View on eBay →
+                    View listing →
                   </div>
                 </div>
               </a>

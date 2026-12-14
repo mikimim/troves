@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { q } = await searchParams;
   const query = q?.trim() || "architecture books";
   const title = `${query} — books, prices, and listings`;
-  const description = `Browse books by and about ${query}. Live eBay listings aggregated, deduplicated, and cross-referenced with publisher and ISBN data on ${SITE_NAME}.`;
+  const description = `Browse books by and about ${query} on ${SITE_NAME} — aggregated, deduplicated, and cross-referenced by title, publisher, and ISBN.`;
   const canonical = `/browse?q=${encodeURIComponent(query)}`;
   return {
     title,
@@ -96,23 +96,6 @@ export default async function Browse({
             <section className="mb-16 max-w-2xl">
               <div className="w-16 h-px bg-black mb-8" />
               <p className="text-base leading-[1.6] text-[#333]">{bio.text}</p>
-              <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mt-6">
-                {bio.source === "wikipedia" ? (
-                  <>
-                    Source —{" "}
-                    <a
-                      href={bio.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:text-black hover:underline"
-                    >
-                      Wikipedia
-                    </a>
-                  </>
-                ) : (
-                  <>Source — AI-generated · verify details</>
-                )}
-              </p>
             </section>
           )}
 
@@ -129,9 +112,12 @@ export default async function Browse({
           {error ? (
             <div className="border-t border-b border-black py-6">
               <p className="text-xs uppercase tracking-[0.25em] mb-2">
-                Couldn&apos;t load listings
+                Listings temporarily unavailable
               </p>
-              <p className="font-mono text-xs text-[#555]">{error}</p>
+              <p className="text-sm text-[#555]">
+                We couldn&apos;t load listings right now. Try again in a few
+                minutes.
+              </p>
             </div>
           ) : groups.length === 0 ? (
             <p className="text-sm text-[#555]">

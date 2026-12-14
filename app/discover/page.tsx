@@ -120,9 +120,8 @@ export default async function Discover({
               The discovery cache is empty.
             </p>
             <p className="text-sm text-[#555] leading-[1.6] mb-8">
-              Troves pre-populates this page from a local cache rather than
-              hitting eBay on every request. Run the warm-up script once to
-              populate it.
+              Troves pre-populates this page from a local cache. Run the
+              warm-up script once to populate it.
             </p>
             <pre className="text-xs font-[family-name:var(--font-mono)] bg-[#F2F2F2] p-4">
 {`cd ~/projects/arch-books
