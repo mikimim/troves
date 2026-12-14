@@ -111,9 +111,6 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
           <Link href="/discover" className="text-[#555] hover:text-black hover:underline">
             Discover
           </Link>
-          <Link href="/browse" className="text-[#555] hover:text-black hover:underline">
-            Browse
-          </Link>
           <Link
             href="/bookshelf"
             className="text-[#555] hover:text-black hover:underline"
