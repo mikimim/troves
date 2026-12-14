@@ -57,24 +57,82 @@ export default function Home() {
         {/* Hero */}
         <section
           data-pixel-hero
-          className="relative mx-auto max-w-7xl px-10 pt-32 pb-32 border-b border-black"
+          className="relative mx-auto max-w-7xl px-10 pt-16 pb-28 border-b border-black"
         >
-          <div className="flex items-baseline justify-between mb-14">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+          {/* Editorial masthead strip */}
+          <div className="flex items-baseline justify-between pb-4 mb-24 border-b border-[#E5E5E5]">
+            <div className="flex items-baseline gap-5 text-[11px] uppercase tracking-[0.3em]">
+              <span className="font-medium text-black">Troves</span>
+              <span className="text-[#CCC]">/</span>
+              <span className="text-[#555]">An Archive</span>
+              <span className="text-[#CCC]">/</span>
+              <span className="text-[#555] hidden sm:inline">
+                Architecture · Design · Theory
+              </span>
+            </div>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-[#9A9A9A] font-[family-name:var(--font-mono)]">
               {formatLastPull(updatedAt)}
             </p>
-            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] hidden sm:block">
-              {cache.length} titles in catalogue
-            </p>
           </div>
-          <h2 className="mb-16">
+
+          {/* Giant title */}
+          <h2 className="mb-20">
             <PixelAssembly text="Troves" />
           </h2>
-          <div className="w-16 h-px bg-black mb-10" />
-          <p className="text-xl leading-[1.5] max-w-2xl text-[#222]">
-            An evolving archive of architecture, design, and theory books —
-            catalogued, cross-referenced, and sourced live from eBay.
-          </p>
+
+          {/* Two-column caption + specimen grid */}
+          <div className="grid grid-cols-12 gap-x-10 gap-y-12">
+            <div className="col-span-12 lg:col-span-7">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#9A9A9A] mb-6">
+                § Statement
+              </p>
+              <p className="text-3xl leading-[1.25] tracking-tight text-[#111] font-normal max-w-2xl">
+                An evolving archive of architecture, design, and theory books —
+                <span className="text-[#9A9A9A]">
+                  {" "}
+                  catalogued, cross-referenced, and sourced live from eBay.
+                </span>
+              </p>
+            </div>
+
+            <div className="col-span-12 lg:col-span-5 lg:col-start-8">
+              <p className="text-[11px] uppercase tracking-[0.3em] text-[#9A9A9A] mb-6">
+                § Specimen
+              </p>
+              <dl className="border-t border-black">
+                <div className="flex items-baseline justify-between py-4 border-b border-[#E5E5E5]">
+                  <dt className="text-[11px] uppercase tracking-[0.25em] text-[#555]">
+                    Titles indexed
+                  </dt>
+                  <dd className="font-[family-name:var(--font-mono)] text-lg tabular-nums">
+                    {cache.length.toLocaleString()}
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-4 border-b border-[#E5E5E5]">
+                  <dt className="text-[11px] uppercase tracking-[0.25em] text-[#555]">
+                    Names in catalogue
+                  </dt>
+                  <dd className="font-[family-name:var(--font-mono)] text-lg tabular-nums">
+                    1,459
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-4 border-b border-[#E5E5E5]">
+                  <dt className="text-[11px] uppercase tracking-[0.25em] text-[#555]">
+                    Categories
+                  </dt>
+                  <dd className="font-[family-name:var(--font-mono)] text-lg tabular-nums">
+                    09
+                  </dd>
+                </div>
+                <div className="flex items-baseline justify-between py-4">
+                  <dt className="text-[11px] uppercase tracking-[0.25em] text-[#555]">
+                    Sources
+                  </dt>
+                  <dd className="text-sm text-[#111]">eBay · Wikipedia</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
         </section>
 
         {rows.map((row, i) => (
