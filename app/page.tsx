@@ -197,11 +197,8 @@ export default function Home() {
         </section>
 
         <footer className="mx-auto max-w-7xl px-10 py-10 border-t border-black">
-          <div className="flex items-baseline justify-between text-xs uppercase tracking-[0.25em] text-[#555]">
-            <span>Troves · №01 · {new Date().getFullYear()}</span>
-            <Link href="/browse" className="hover:text-black hover:underline">
-              Enter the catalogue →
-            </Link>
+          <div className="text-xs uppercase tracking-[0.25em] text-[#555]">
+            Troves · №01 · {new Date().getFullYear()}
           </div>
         </footer>
       </main>
