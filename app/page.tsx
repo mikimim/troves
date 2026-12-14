@@ -18,21 +18,22 @@ type Row = {
   entries: DiscoverEntry[];
 };
 
+function formatPullDate(iso: string | null): string | null {
+  if (!iso) return null;
+  return new Date(iso).toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "UTC",
+    timeZoneName: "short",
+  });
+}
+
 function formatLastPull(iso: string | null): string {
-  if (!iso) return "Awaiting first pull";
-  const d = new Date(iso);
-  return (
-    "Last pull · " +
-    d.toLocaleString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      timeZone: "UTC",
-      timeZoneName: "short",
-    })
-  );
+  const d = formatPullDate(iso);
+  return d ? `Last pull · ${d}` : "Awaiting first pull";
 }
 
 export default function Home() {
@@ -60,8 +61,15 @@ export default function Home() {
           className="relative mx-auto max-w-7xl px-10 pt-32 pb-32 border-b border-black"
         >
           <div className="flex items-baseline justify-between mb-14">
-            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
-              {formatLastPull(updatedAt)}
+            <p className="flex items-baseline gap-2.5 text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+              <span>Last pull</span>
+              {formatPullDate(updatedAt) ? (
+                <span className="text-base font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-normal leading-none normal-case">
+                  {formatPullDate(updatedAt)}
+                </span>
+              ) : (
+                <span>Awaiting first pull</span>
+              )}
             </p>
             <p className="hidden sm:flex items-baseline gap-2.5 text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
               <span className="text-base font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-normal leading-none">
