@@ -117,6 +117,17 @@ export async function searchArchitectureBooks(
 // ISBN-10 and ISBN-13 for the same book share a 9-digit core
 // (ISBN-13 = "978" or "979" + ISBN-10[0..9] with a different check digit).
 // Reducing to the core lets us match across both formats without checksums.
+// eBay serves image URLs like .../s-l1600.jpg or .../s-l140.jpg where the
+// number is the max dimension. Swap it to request a specific size directly
+// from eBay's CDN instead of paying Vercel to re-optimize.
+export function sizedEbayImage(
+  url: string | null | undefined,
+  size: number,
+): string | null {
+  if (!url) return null;
+  return url.replace(/\/s-l\d+\./, `/s-l${size}.`);
+}
+
 export function canonicalIsbn(raw: string | null | undefined): string | null {
   if (!raw) return null;
   const digits = raw.replace(/[^\dXx]/g, "").toUpperCase();

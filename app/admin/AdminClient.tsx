@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { sizedEbayImage } from "@/lib/ebay";
 import { useMemo, useState, useTransition } from "react";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import type { DiscoverEntry } from "@/lib/discover";
@@ -162,11 +163,12 @@ export function AdminClient({ entries }: { entries: DiscoverEntry[] }) {
                   <div className="w-12 h-16 relative bg-[#F2F2F2]">
                     {e.image && (
                       <Image
-                        src={e.image}
+                        src={sizedEbayImage(e.image, 140) ?? e.image}
                         alt=""
                         fill
                         sizes="48px"
                         className="object-contain p-0.5"
+                        unoptimized
                       />
                     )}
                   </div>

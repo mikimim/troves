@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { searchArchitectureBooks, fetchItemDetails } from "@/lib/ebay";
+import { searchArchitectureBooks, fetchItemDetails, sizedEbayImage } from "@/lib/ebay";
 import { ARCHITECTS } from "@/lib/architects";
 import { groupListings } from "@/lib/group";
 import { hashImages } from "@/lib/phash";
@@ -134,11 +134,12 @@ export default async function Browse({
                     <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-6 overflow-hidden">
                       {g.image ? (
                         <Image
-                          src={g.image}
+                          src={sizedEbayImage(g.image, 640) ?? g.image}
                           alt={g.representativeTitle}
                           fill
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                           className="object-contain p-4 transition-opacity duration-300 group-hover:opacity-90"
+                          unoptimized
                         />
                       ) : (
                         <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#9A9A9A]">

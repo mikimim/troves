@@ -4,6 +4,7 @@
 // in a client page, so robots.ts handles disallowing /bookshelf from crawlers.
 
 import Image from "next/image";
+import { sizedEbayImage } from "@/lib/ebay";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -73,11 +74,12 @@ export default function BookshelfPage() {
                     <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-6 overflow-hidden">
                       {b.image ? (
                         <Image
-                          src={b.image}
+                          src={sizedEbayImage(b.image, 640) ?? b.image}
                           alt={b.title}
                           fill
                           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                           className="object-contain p-4 transition-opacity duration-300 group-hover:opacity-90"
+                          unoptimized
                         />
                       ) : (
                         <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#9A9A9A]">

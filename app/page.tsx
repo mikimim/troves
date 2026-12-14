@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { sizedEbayImage } from "@/lib/ebay";
 import Link from "next/link";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import {
@@ -126,11 +127,12 @@ export default function Home() {
                       <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-3 overflow-hidden">
                         {e.image ? (
                           <Image
-                            src={e.image}
+                            src={sizedEbayImage(e.image, 500) ?? e.image}
                             alt={e.title}
                             fill
                             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                             className="object-contain p-2 transition-opacity duration-300 group-hover:opacity-85"
+                            unoptimized
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A]">
@@ -151,6 +153,32 @@ export default function Home() {
             )}
           </section>
         ))}
+
+        <section className="mx-auto max-w-7xl px-10 py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5">
+              <p className="text-xs uppercase tracking-[0.3em] text-[#9A9A9A] mb-6">
+                Add your collection
+              </p>
+              <h3 className="text-4xl leading-[1.1] tracking-tight">
+                Have books to&nbsp;add?
+              </h3>
+            </div>
+            <div className="lg:col-span-7 max-w-2xl">
+              <p className="text-base leading-[1.65] text-[#222] mb-10">
+                Troves is building a bigger archive. If you&apos;re a seller,
+                collector, or gallery with architecture, design, or theory
+                books you&apos;d like included, get in touch.
+              </p>
+              <a
+                href="mailto:mimi@spacial.io?subject=Troves%20%E2%80%94%20Collection%20inquiry"
+                className="inline-block text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2"
+              >
+                mimi@spacial.io →
+              </a>
+            </div>
+          </div>
+        </section>
 
         <footer className="mx-auto max-w-7xl px-10 py-10 border-t border-black">
           <div className="text-xs uppercase tracking-[0.25em] text-[#555]">

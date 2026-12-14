@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { searchArchitectureBooks, fetchItemDetails } from "@/lib/ebay";
+import { searchArchitectureBooks, fetchItemDetails, sizedEbayImage } from "@/lib/ebay";
 import { groupListings } from "@/lib/group";
 import { hashImages } from "@/lib/phash";
 import { amazonUrl } from "@/lib/amazon";
@@ -159,11 +159,12 @@ export default async function BookPage({
             <div className="aspect-[3/4] relative bg-[#F2F2F2] overflow-hidden">
               {group.image ? (
                 <Image
-                  src={group.image}
+                  src={sizedEbayImage(group.image, 960) ?? group.image}
                   alt={group.representativeTitle}
                   fill
                   sizes="(max-width: 640px) 100vw, 320px"
                   className="object-contain p-4"
+                  unoptimized
                 />
               ) : (
                 <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#9A9A9A]">
@@ -290,11 +291,12 @@ export default async function BookPage({
                 <div className="col-span-2 sm:col-span-1 aspect-square relative bg-[#F2F2F2] overflow-hidden">
                   {l.image && (
                     <Image
-                      src={l.image}
+                      src={sizedEbayImage(l.image, 140) ?? l.image}
                       alt=""
                       fill
                       sizes="80px"
                       className="object-contain p-1"
+                      unoptimized
                     />
                   )}
                 </div>

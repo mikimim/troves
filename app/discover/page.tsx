@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { readDiscoverCache, shuffle } from "@/lib/discover";
+import { sizedEbayImage } from "@/lib/ebay";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -143,11 +144,12 @@ npm run warm:discover`}
                   <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-3 overflow-hidden">
                     {e.image ? (
                       <Image
-                        src={e.image}
+                        src={sizedEbayImage(e.image, 500) ?? e.image}
                         alt={e.title}
                         fill
                         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                         className="object-contain p-2 transition-opacity duration-300 group-hover:opacity-85"
+                        unoptimized
                       />
                     ) : (
                       <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A]">
