@@ -93,7 +93,7 @@ export async function searchArchitectureBooks(
       Authorization: `Bearer ${token}`,
       "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
     },
-    next: { revalidate: 3600 },
+    next: { revalidate: 21600 },
   });
 
   if (!res.ok) {
