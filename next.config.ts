@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "i.ebayimg.com" },
+      { protocol: "https", hostname: "**.ebayimg.com" },
+      { protocol: "https", hostname: "**.ebaystatic.com" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

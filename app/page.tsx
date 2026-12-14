@@ -1,68 +1,209 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CATEGORIES, type Category } from "@/lib/architects";
+import {
+  readDiscoverCache,
+  readDiscoverCacheUpdatedAt,
+  shuffle,
+  type DiscoverEntry,
+} from "@/lib/discover";
+import { PixelAssembly } from "./_components/PixelAssembly";
+
+export const dynamic = "force-dynamic";
+
+const ROW_SIZE = 6;
+
+type Row = {
+  category: Category;
+  entries: DiscoverEntry[];
+};
+
+function formatLastPull(iso: string | null): string {
+  if (!iso) return "Awaiting first pull";
+  const d = new Date(iso);
+  return (
+    "Last pull · " +
+    d.toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "UTC",
+      timeZoneName: "short",
+    })
+  );
+}
 
 export default function Home() {
+  const cache = readDiscoverCache();
+  const updatedAt = readDiscoverCacheUpdatedAt();
+  const seed = Math.floor(Date.now() / 1000 / 300); // reshuffle every 5 min
+
+  const pick = (cat: Category, offset: number): DiscoverEntry[] =>
+    shuffle(
+      cache.filter((e) => e.category === cat),
+      seed + offset,
+    ).slice(0, ROW_SIZE);
+
+  const rows: Row[] = CATEGORIES.map((cat, i) => ({
+    category: cat,
+    entries: pick(cat, i),
+  })).filter((r) => r.entries.length > 0);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-white text-[#111]">
+      <main>
+        {/* Hero */}
+        <section
+          data-pixel-hero
+          className="relative mx-auto max-w-7xl px-10 pt-32 pb-32 border-b border-black"
+        >
+          <div className="flex items-baseline justify-between mb-14">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+              {formatLastPull(updatedAt)}
+            </p>
+            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] hidden sm:block">
+              {cache.length} titles in catalogue
+            </p>
+          </div>
+          <h2 className="mb-16">
+            <PixelAssembly text="Troves" />
+          </h2>
+          <div className="w-16 h-px bg-black mb-10" />
+          <p className="text-xl leading-[1.5] max-w-2xl text-[#222]">
+            An evolving archive of architecture, design, and theory books —
+            catalogued, cross-referenced, and sourced live from eBay.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </section>
+
+        {rows.map((row, i) => (
+          <section
+            key={row.category}
+            className="mx-auto max-w-7xl px-10 py-20 border-b border-black"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <div className="flex items-baseline justify-between mb-10">
+              <div className="flex items-baseline gap-6">
+                <span className="text-xs font-[family-name:var(--font-mono)] text-[#9A9A9A]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="text-3xl tracking-tight font-normal">{row.category}</h3>
+              </div>
+              <Link
+                href={`/discover?category=${encodeURIComponent(row.category)}`}
+                className="text-xs uppercase tracking-[0.25em] text-[#555] hover:text-black hover:underline"
+              >
+                Browse all →
+              </Link>
+            </div>
+
+            {row.entries.length === 0 ? (
+              <p className="text-sm text-[#9A9A9A]">
+                Cache empty — run{" "}
+                <code className="font-[family-name:var(--font-mono)]">
+                  npm run warm:discover
+                </code>
+                .
+              </p>
+            ) : (
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-5 gap-y-10">
+                {row.entries.map((e) => (
+                  <li key={`${row.category}-${e.name}`} className="group">
+                    <Link
+                      href={`/browse?q=${encodeURIComponent(e.name)}`}
+                      className="block"
+                    >
+                      <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-3 overflow-hidden">
+                        {e.image ? (
+                          <Image
+                            src={e.image}
+                            alt={e.title}
+                            fill
+                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                            className="object-contain p-2 transition-opacity duration-300 group-hover:opacity-85"
+                          />
+                        ) : (
+                          <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A]">
+                            No cover
+                          </div>
+                        )}
+                      </div>
+                      <h4 className="text-xs leading-[1.3] mb-1 line-clamp-2 group-hover:underline">
+                        {e.name}
+                      </h4>
+                      {e.year && (
+                        <p className="text-[10px] text-[#777]">{e.year}</p>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        ))}
+
+        {/* Colophon */}
+        <section
+          id="colophon"
+          className="mx-auto max-w-7xl px-10 py-24"
+        >
+          <div className="flex items-baseline justify-between mb-16">
+            <h3 className="text-xs uppercase tracking-[0.3em]">Colophon</h3>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-7 max-w-2xl">
+              <p className="text-base leading-[1.65] text-[#222] mb-6">
+                Troves is a living catalogue of books about and by architects,
+                designers, critics, historians, and theorists. Each title links
+                to live listings on eBay, deduplicated by ISBN and perceptual
+                image matching so that one book is one entry — no matter how
+                many sellers list it under different names.
+              </p>
+              <p className="text-base leading-[1.65] text-[#222]">
+                Architect biographies draw from Wikipedia where available and
+                are otherwise generated by Claude. Visit the browse view to
+                filter by category, search by name, or jump by letter.
+              </p>
+            </div>
+
+            <dl className="lg:col-span-5 space-y-5 text-sm">
+              <div className="flex gap-8 border-b border-[#E5E5E5] pb-4">
+                <dt className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] w-28 shrink-0 pt-0.5">
+                  Listings
+                </dt>
+                <dd>eBay Browse API</dd>
+              </div>
+              <div className="flex gap-8 border-b border-[#E5E5E5] pb-4">
+                <dt className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] w-28 shrink-0 pt-0.5">
+                  Biographies
+                </dt>
+                <dd>Wikipedia · Claude (Anthropic)</dd>
+              </div>
+              <div className="flex gap-8 border-b border-[#E5E5E5] pb-4">
+                <dt className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] w-28 shrink-0 pt-0.5">
+                  Typography
+                </dt>
+                <dd>Space Grotesk · JetBrains Mono</dd>
+              </div>
+              <div className="flex gap-8 border-b border-[#E5E5E5] pb-4">
+                <dt className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] w-28 shrink-0 pt-0.5">
+                  Catalogue
+                </dt>
+                <dd>{cache.length} cached titles</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <footer className="mx-auto max-w-7xl px-10 py-10 border-t border-black">
+          <div className="flex items-baseline justify-between text-xs uppercase tracking-[0.25em] text-[#555]">
+            <span>Troves · №01 · {new Date().getFullYear()}</span>
+            <Link href="/browse" className="hover:text-black hover:underline">
+              Enter the catalogue →
+            </Link>
+          </div>
+        </footer>
       </main>
     </div>
   );

@@ -39,3 +39,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# data/ is committed — it holds the discover cache that GitHub Actions refreshes 2×/day

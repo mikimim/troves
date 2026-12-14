@@ -1,0 +1,363 @@
+"use client";
+
+import Image from "next/image";
+import { useMemo, useState, useTransition } from "react";
+import { CATEGORIES, type Category } from "@/lib/architects";
+import type { DiscoverEntry } from "@/lib/discover";
+import { deleteEntry, updateEntry } from "./actions";
+
+type EditableFields = {
+  category: Category;
+  title: string;
+  author: string;
+  publisher: string;
+  year: string;
+  isbn: string;
+  image: string;
+  price: string;
+  currency: string;
+};
+
+export function AdminClient({ entries }: { entries: DiscoverEntry[] }) {
+  const [filter, setFilter] = useState("");
+  const [category, setCategory] = useState<Category | "All">("All");
+  const [editingName, setEditingName] = useState<string | null>(null);
+  const [draft, setDraft] = useState<EditableFields | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  const filtered = useMemo(() => {
+    const needle = filter.trim().toLowerCase();
+    return entries.filter((e) => {
+      if (category !== "All" && e.category !== category) return false;
+      if (!needle) return true;
+      return (
+        e.name.toLowerCase().includes(needle) ||
+        e.title.toLowerCase().includes(needle) ||
+        (e.author?.toLowerCase().includes(needle) ?? false) ||
+        (e.publisher?.toLowerCase().includes(needle) ?? false)
+      );
+    });
+  }, [entries, filter, category]);
+
+  const startEdit = (e: DiscoverEntry) => {
+    setEditingName(e.name);
+    setDraft({
+      category: e.category as Category,
+      title: e.title,
+      author: e.author ?? "",
+      publisher: e.publisher ?? "",
+      year: e.year ?? "",
+      isbn: e.isbn ?? "",
+      image: e.image ?? "",
+      price: e.price,
+      currency: e.currency,
+    });
+    setStatus(null);
+  };
+
+  const closeEdit = () => {
+    setEditingName(null);
+    setDraft(null);
+  };
+
+  const submit = () => {
+    if (!editingName || !draft) return;
+    startTransition(async () => {
+      const result = await updateEntry(editingName, {
+        category: draft.category,
+        title: draft.title,
+        author: draft.author.trim() || null,
+        publisher: draft.publisher.trim() || null,
+        year: draft.year.trim() || null,
+        isbn: draft.isbn.trim() || null,
+        image: draft.image.trim() || null,
+        price: draft.price,
+        currency: draft.currency,
+      });
+      if (result.ok) {
+        setStatus(`Saved. Refresh to see updated row.`);
+        closeEdit();
+      } else {
+        setStatus("Save failed — entry not found.");
+      }
+    });
+  };
+
+  const doDelete = (name: string) => {
+    if (!confirm(`Delete "${name}" from the cache? This hides it from the sidebar + homepage until the next warmup.`)) return;
+    startTransition(async () => {
+      const result = await deleteEntry(name);
+      setStatus(result.ok ? `Deleted "${name}". Refresh to update.` : "Delete failed.");
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-white text-[#111]">
+      <main className="mx-auto max-w-7xl px-10 py-16">
+        <div className="mb-12">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-4">
+            Local admin · unprotected
+          </p>
+          <h1 className="text-5xl font-normal leading-[1.05] tracking-tight mb-6">
+            Admin
+          </h1>
+          <p className="text-sm text-[#555] max-w-2xl">
+            Edit or delete entries in the discover cache. Changes are persisted
+            immediately to <code className="font-[family-name:var(--font-mono)]">data/discover-cache.json</code>.
+            Not auth-gated — don&apos;t expose this route in production.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-6 items-end mb-8 pb-6 border-b border-black">
+          <div className="flex-1 min-w-[16rem]">
+            <label className="block text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-2">
+              Search
+            </label>
+            <input
+              type="search"
+              value={filter}
+              onChange={(e) => setFilter(e.target.value)}
+              placeholder="Name, title, author, publisher…"
+              className="w-full bg-transparent border-b border-black px-0 py-2 text-sm placeholder:text-[#9A9A9A] outline-none focus:border-b-2"
+            />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-2">
+              Category
+            </label>
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value as Category | "All")}
+              className="bg-transparent border-b border-black px-0 py-2 text-sm outline-none cursor-pointer"
+            >
+              <option value="All">All · {entries.length}</option>
+              {CATEGORIES.map((cat) => {
+                const n = entries.filter((e) => e.category === cat).length;
+                if (n === 0) return null;
+                return (
+                  <option key={cat} value={cat}>
+                    {cat} · {n}
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+          <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+            {filtered.length} of {entries.length}
+          </p>
+        </div>
+
+        {status && (
+          <p className="mb-6 text-xs uppercase tracking-[0.25em] text-[#555]">
+            {status}
+          </p>
+        )}
+
+        <ul className="border-t border-black">
+          {filtered.map((e) => (
+            <li key={e.name} className="border-b border-[#E5E5E5]">
+              <div className="grid grid-cols-12 gap-4 items-center py-4">
+                <div className="col-span-1">
+                  <div className="w-12 h-16 relative bg-[#F2F2F2]">
+                    {e.image && (
+                      <Image
+                        src={e.image}
+                        alt=""
+                        fill
+                        sizes="48px"
+                        className="object-contain p-0.5"
+                      />
+                    )}
+                  </div>
+                </div>
+                <div className="col-span-3">
+                  <p className="text-sm font-medium">{e.name}</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-[#777]">
+                    {e.category}
+                  </p>
+                </div>
+                <div className="col-span-5">
+                  <p className="text-sm line-clamp-1">{e.title}</p>
+                  <p className="text-xs text-[#555] line-clamp-1">
+                    {[e.author, e.publisher, e.year].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <div className="col-span-2 text-xs text-[#555] font-[family-name:var(--font-mono)]">
+                  {e.isbn || "—"}
+                </div>
+                <div className="col-span-1 flex gap-3 justify-end">
+                  <button
+                    type="button"
+                    onClick={() => startEdit(e)}
+                    className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                  >
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => doDelete(e.name)}
+                    disabled={isPending}
+                    className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </main>
+
+      {editingName && draft && (
+        <div
+          className="fixed inset-0 z-40 bg-black/40 flex items-start justify-center overflow-y-auto"
+          onClick={closeEdit}
+        >
+          <div
+            className="bg-white my-16 w-full max-w-2xl mx-4 p-10"
+            onClick={(ev) => ev.stopPropagation()}
+          >
+            <div className="flex items-baseline justify-between mb-8 pb-4 border-b border-black">
+              <h2 className="text-3xl font-normal leading-tight">
+                Edit {editingName}
+              </h2>
+              <button
+                type="button"
+                onClick={closeEdit}
+                className="text-xs uppercase tracking-[0.25em] text-[#555] hover:text-black hover:underline"
+              >
+                Close ×
+              </button>
+            </div>
+
+            <div className="space-y-6">
+              <Field label="Category">
+                <select
+                  value={draft.category}
+                  onChange={(e) =>
+                    setDraft({ ...draft, category: e.target.value as Category })
+                  }
+                  className="w-full bg-transparent border-b border-black py-2 text-sm outline-none"
+                >
+                  {CATEGORIES.map((cat) => (
+                    <option key={cat} value={cat}>
+                      {cat}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+              <Field label="Title">
+                <TextInput
+                  value={draft.title}
+                  onChange={(v) => setDraft({ ...draft, title: v })}
+                />
+              </Field>
+              <div className="grid grid-cols-2 gap-6">
+                <Field label="Author">
+                  <TextInput
+                    value={draft.author}
+                    onChange={(v) => setDraft({ ...draft, author: v })}
+                  />
+                </Field>
+                <Field label="Publisher">
+                  <TextInput
+                    value={draft.publisher}
+                    onChange={(v) => setDraft({ ...draft, publisher: v })}
+                  />
+                </Field>
+              </div>
+              <div className="grid grid-cols-3 gap-6">
+                <Field label="Year">
+                  <TextInput
+                    value={draft.year}
+                    onChange={(v) => setDraft({ ...draft, year: v })}
+                  />
+                </Field>
+                <Field label="Price">
+                  <TextInput
+                    value={draft.price}
+                    onChange={(v) => setDraft({ ...draft, price: v })}
+                  />
+                </Field>
+                <Field label="Currency">
+                  <TextInput
+                    value={draft.currency}
+                    onChange={(v) => setDraft({ ...draft, currency: v })}
+                  />
+                </Field>
+              </div>
+              <Field label="ISBN (9-digit core)">
+                <TextInput
+                  value={draft.isbn}
+                  onChange={(v) => setDraft({ ...draft, isbn: v })}
+                />
+              </Field>
+              <Field label="Image URL">
+                <TextInput
+                  value={draft.image}
+                  onChange={(v) => setDraft({ ...draft, image: v })}
+                />
+                <p className="text-[10px] text-[#777] mt-1">
+                  Host must be in <code>next.config.ts</code> <code>images.remotePatterns</code> (ebayimg allowed).
+                </p>
+              </Field>
+            </div>
+
+            <div className="mt-10 pt-6 border-t border-[#E5E5E5] flex justify-end gap-6">
+              <button
+                type="button"
+                onClick={closeEdit}
+                className="text-xs uppercase tracking-[0.25em] text-[#555] hover:text-black hover:underline"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={submit}
+                disabled={isPending}
+                className="text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2 disabled:opacity-50"
+              >
+                {isPending ? "Saving…" : "Save changes →"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function Field({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <label className="block text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-2">
+        {label}
+      </label>
+      {children}
+    </div>
+  );
+}
+
+function TextInput({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <input
+      type="text"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      className="w-full bg-transparent border-b border-black py-2 text-sm outline-none focus:border-b-2"
+    />
+  );
+}

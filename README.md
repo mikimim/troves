@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Arch Books
 
-## Getting Started
+A shopping site for architecture books, sourced live from the eBay Browse API.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install deps (already done by the scaffolder):
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Get eBay developer credentials:
+   - Sign up at https://developer.ebay.com
+   - Create a keyset (production or sandbox)
+   - Copy the **App ID (Client ID)** and **Cert ID (Client Secret)**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Fill in `.env.local`:
+   ```
+   EBAY_APP_ID=your-app-id
+   EBAY_CERT_ID=your-cert-id
+   EBAY_ENV=production   # or "sandbox"
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run the dev server:
+   ```bash
+   npm run dev
+   ```
+   Then open http://localhost:3000.
 
-## Learn More
+## How it works
 
-To learn more about Next.js, take a look at the following resources:
+- `lib/ebay.ts` — OAuth 2.0 client-credentials token fetch (cached in memory until expiry), plus `searchArchitectureBooks(query, limit)` that calls the Browse API with category `261186` (Nonfiction Books) filtered to fixed-price items.
+- `app/page.tsx` — server component that runs the search on request and renders a book grid. Search query is read from the `?q=` URL param.
+- `app/api/search/route.ts` — JSON API at `/api/search?q=...` for client-side use.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Next steps to consider
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Cache results** in Postgres (Supabase/Neon) + a nightly cron, instead of hitting eBay on every request
+- **eBay Partner Network affiliate links** — wrap `itemWebUrl` to earn commission
+- **Filters** — era, author, condition, price range
+- **Better category targeting** — eBay's category tree has subcategories like "Architecture" (`171223`) under Nonfiction
