@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { TopNav } from "./_components/TopNav";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TopNav architects={available} />
         </Suspense>
         {children}
+        <Analytics />
       </body>
     </html>
   );
