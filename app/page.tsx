@@ -57,20 +57,27 @@ export default function Home() {
         {/* Hero */}
         <section
           data-pixel-hero
-          className="relative mx-auto max-w-7xl px-10 pt-28 pb-32 border-b border-black"
+          className="relative mx-auto max-w-7xl px-10 pt-32 pb-32 border-b border-black"
         >
-          <h2 className="mb-14">
-            <PixelAssembly text="Troves" />
-          </h2>
-
-          <div className="h-px w-full bg-black mb-12" />
-
-          <div className="grid grid-cols-12 gap-x-10">
-            <p className="col-span-12 lg:col-span-5 lg:col-start-8 text-xl leading-[1.45] text-[#111]">
-              An evolving archive of architecture, design, and theory books —
-              catalogued, cross-referenced, and sourced live from eBay.
+          <div className="flex items-baseline justify-between mb-14">
+            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+              {formatLastPull(updatedAt)}
+            </p>
+            <p className="hidden sm:flex items-baseline gap-2.5 text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+              <span className="text-base font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-normal leading-none">
+                {cache.length.toLocaleString()}
+              </span>
+              <span>Titles in catalogue</span>
             </p>
           </div>
+          <h2 className="mb-16">
+            <PixelAssembly text="Troves" />
+          </h2>
+          <div className="w-16 h-px bg-black mb-10" />
+          <p className="text-xl leading-[1.5] max-w-2xl text-[#222]">
+            An evolving archive of architecture, design, and theory books —
+            catalogued, cross-referenced, and sourced live from eBay.
+          </p>
         </section>
 
         {rows.map((row, i) => (
