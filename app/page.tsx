@@ -83,8 +83,7 @@ export default function Home() {
           </h2>
           <div className="w-16 h-px bg-black mb-10" />
           <p className="text-xl leading-[1.5] max-w-2xl text-[#222]">
-            An evolving archive of architecture, design, and theory books…
-            sourced from eBay.
+            An evolving archive of architecture, design, and theory books…sourced from eBay
           </p>
         </section>
 
