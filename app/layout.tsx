@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { TopNav } from "./_components/TopNav";
@@ -34,7 +35,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#111] font-[family-name:var(--font-sans)]">
-        <TopNav architects={available} />
+        <Suspense fallback={null}>
+          <TopNav architects={available} />
+        </Suspense>
         {children}
       </body>
     </html>
