@@ -24,20 +24,56 @@ export default async function BookPage({
   const { q } = await searchParams;
   const query = q?.trim() || "architecture book";
 
-  const listings = await searchArchitectureBooks(query, 50);
-  const [phashes, details] = await Promise.all([
-    hashImages(listings.map((l) => l.image)),
-    fetchItemDetails(listings.map((l) => l.itemId)),
-  ]);
-  const groups = groupListings(listings, phashes, details);
-  const group = groups.find((g) => g.slug === slug);
-
-  if (!group) notFound();
-
   const cachedNames = readCachedNames();
   const availableArchitects = ARCHITECT_ENTRIES.filter((e) =>
     cachedNames.has(e.name.toLowerCase()),
   );
+
+  let groups: ReturnType<typeof groupListings> = [];
+  let fetchError: string | null = null;
+  try {
+    const listings = await searchArchitectureBooks(query, 50);
+    const [phashes, details] = await Promise.all([
+      hashImages(listings.map((l) => l.image)),
+      fetchItemDetails(listings.map((l) => l.itemId)),
+    ]);
+    groups = groupListings(listings, phashes, details);
+  } catch (err) {
+    fetchError = err instanceof Error ? err.message : "Unknown error";
+  }
+
+  const group = groups.find((g) => g.slug === slug);
+
+  // If we have the error, render a graceful page with the sidebar still visible.
+  if (fetchError) {
+    return (
+      <div className="min-h-screen bg-white text-[#111]">
+        <div className="mx-auto max-w-7xl flex flex-col lg:flex-row gap-12 px-10 py-10">
+          <DetailSidebar architects={availableArchitects} activeName={query} />
+          <main className="flex-1 min-w-0">
+            <Link
+              href={`/browse?q=${encodeURIComponent(query)}`}
+              className="inline-block mb-12 text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+            >
+              ← Back to {query}
+            </Link>
+            <div className="border-t border-b border-black py-10 max-w-2xl">
+              <p className="text-xs uppercase tracking-[0.25em] mb-4">
+                Listings temporarily unavailable
+              </p>
+              <p className="text-base text-[#333] leading-[1.6] mb-4">
+                We couldn&apos;t load live listings for this title right now.
+                This is usually transient — try again in a few minutes.
+              </p>
+              <p className="font-mono text-xs text-[#9A9A9A]">{fetchError}</p>
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  if (!group) notFound();
 
   return (
     <div className="min-h-screen bg-white text-[#111]">
