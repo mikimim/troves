@@ -120,9 +120,6 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
               <span className="ml-1.5 text-[#111]">({shelfCount})</span>
             )}
           </Link>
-          <Link href="/#colophon" className="text-[#555] hover:text-black hover:underline hidden sm:inline">
-            Colophon
-          </Link>
         </nav>
       </div>
 

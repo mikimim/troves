@@ -152,47 +152,6 @@ export default function Home() {
           </section>
         ))}
 
-        {/* Colophon */}
-        <section
-          id="colophon"
-          className="mx-auto max-w-7xl px-10 py-24"
-        >
-          <div className="flex items-baseline justify-between mb-16">
-            <h3 className="text-xs uppercase tracking-[0.3em]">Colophon</h3>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-7 max-w-2xl">
-              <p className="text-base leading-[1.65] text-[#222] mb-6">
-                Troves is a living catalogue of books about and by architects,
-                designers, critics, historians, and theorists. Titles are
-                deduplicated by ISBN and perceptual image matching so that one
-                book is one entry — no matter how many listings surface under
-                different names.
-              </p>
-              <p className="text-base leading-[1.65] text-[#222]">
-                Visit the browse view to filter by category, search by name, or
-                jump by letter.
-              </p>
-            </div>
-
-            <dl className="lg:col-span-5 space-y-5 text-sm">
-              <div className="flex gap-8 border-b border-[#E5E5E5] pb-4">
-                <dt className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] w-28 shrink-0 pt-0.5">
-                  Typography
-                </dt>
-                <dd>Space Grotesk · JetBrains Mono</dd>
-              </div>
-              <div className="flex gap-8 border-b border-[#E5E5E5] pb-4">
-                <dt className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] w-28 shrink-0 pt-0.5">
-                  Catalogue
-                </dt>
-                <dd>{cache.length} cached titles</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
         <footer className="mx-auto max-w-7xl px-10 py-10 border-t border-black">
           <div className="text-xs uppercase tracking-[0.25em] text-[#555]">
             Troves · {formatLastPull(updatedAt)}
