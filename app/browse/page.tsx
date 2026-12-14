@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { searchArchitectureBooks, fetchItemDetails } from "@/lib/ebay";
@@ -7,10 +8,34 @@ import { hashImages } from "@/lib/phash";
 import { fetchBio, type Bio } from "@/lib/bio";
 import { isPublication, listingMatchesPublication } from "@/lib/publication";
 import { FavoriteButton } from "../_components/FavoriteButton";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const ARCHITECT_SET = new Set(ARCHITECTS.map((n) => n.toLowerCase()));
 
 type SearchParams = Promise<{ q?: string }>;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const { q } = await searchParams;
+  const query = q?.trim() || "architecture books";
+  const title = `${query} — books, prices, and listings`;
+  const description = `Browse books by and about ${query}. Live eBay listings aggregated, deduplicated, and cross-referenced with publisher and ISBN data on ${SITE_NAME}.`;
+  const canonical = `/browse?q=${encodeURIComponent(query)}`;
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: `${title} · ${SITE_NAME}`,
+      description,
+      url: `${SITE_URL}${canonical}`,
+      type: "website",
+    },
+  };
+}
 
 export default async function Browse({
   searchParams,

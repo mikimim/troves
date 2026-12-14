@@ -5,6 +5,7 @@ import "./globals.css";
 import { TopNav } from "./_components/TopNav";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
 import { readCachedNames } from "@/lib/discover";
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-sans",
@@ -19,9 +20,40 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Troves — an archive of architecture books",
-  description:
-    "An archive of architecture, design, and theory books — sourced live from eBay.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${SITE_NAME} — an archive of architecture books`,
+    template: `%s · ${SITE_NAME}`,
+  },
+  description: SITE_TAGLINE,
+  keywords: [
+    "architecture books",
+    "design books",
+    "architecture theory",
+    "architect monographs",
+    "second-hand architecture books",
+    "rare architecture books",
+    "Troves",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — an archive of architecture books`,
+    description: SITE_TAGLINE,
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — an archive of architecture books`,
+    description: SITE_TAGLINE,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

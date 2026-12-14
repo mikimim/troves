@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,10 +9,51 @@ import { amazonUrl } from "@/lib/amazon";
 import { FavoriteButton } from "@/app/_components/FavoriteButton";
 import { DetailSidebar } from "@/app/_components/DetailSidebar";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
-import { readCachedNames } from "@/lib/discover";
+import { readCachedNames, readDiscoverCache } from "@/lib/discover";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
 type SearchParams = Promise<{ q?: string }>;
+
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { q } = await searchParams;
+  const query = q?.trim() || "architecture book";
+  // Resolve title from the local discover cache when possible — avoids an
+  // extra eBay call just for metadata.
+  const snapshot = readDiscoverCache().find((e) => e.slug === slug);
+  const title = snapshot?.title ?? slug.replace(/-/g, " ");
+  const author = snapshot?.author;
+  const publisher = snapshot?.publisher;
+  const year = snapshot?.year;
+  const metaTitle = author ? `${title} — ${author}` : title;
+  const descParts = [
+    author ? `by ${author}` : null,
+    publisher,
+    year,
+    `Live price and seller listings on ${SITE_NAME}.`,
+  ].filter(Boolean);
+  const description = `${title}. ${descParts.join(" · ")}`;
+  const canonical = `/book/${encodeURIComponent(slug)}?q=${encodeURIComponent(query)}`;
+  return {
+    title: metaTitle,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: `${metaTitle} · ${SITE_NAME}`,
+      description,
+      url: `${SITE_URL}${canonical}`,
+      type: "article",
+      images: snapshot?.image ? [snapshot.image] : undefined,
+    },
+  };
+}
 
 export default async function BookPage({
   params,
@@ -75,8 +117,36 @@ export default async function BookPage({
 
   if (!group) notFound();
 
+  const bookTitle = group.canonicalTitle ?? group.representativeTitle;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: bookTitle,
+    ...(group.author && { author: { "@type": "Person", name: group.author } }),
+    ...(group.publisher && {
+      publisher: { "@type": "Organization", name: group.publisher },
+    }),
+    ...(group.year && { datePublished: group.year }),
+    ...(group.isbn && { isbn: group.isbn }),
+    ...(group.image && { image: group.image }),
+    url: `${SITE_URL}/book/${encodeURIComponent(slug)}?q=${encodeURIComponent(query)}`,
+    offers: {
+      "@type": "AggregateOffer",
+      offerCount: group.count,
+      priceCurrency: group.currency,
+      lowPrice: group.minPrice.toFixed(2),
+      highPrice: group.maxPrice.toFixed(2),
+      availability: "https://schema.org/InStock",
+      seller: { "@type": "Organization", name: "eBay sellers" },
+    },
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#111]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="mx-auto max-w-7xl flex flex-col lg:flex-row gap-12 px-10 py-10">
         <DetailSidebar architects={availableArchitects} activeName={query} />
         <main className="flex-1 min-w-0">

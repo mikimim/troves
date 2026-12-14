@@ -1,13 +1,46 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { readDiscoverCache, shuffle } from "@/lib/discover";
 import { CATEGORIES, type Category } from "@/lib/architects";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 60;
 
 type SearchParams = Promise<{ category?: string }>;
+
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const { category } = await searchParams;
+  const activeCat =
+    category && (CATEGORIES as readonly string[]).includes(category)
+      ? (category as Category)
+      : null;
+  const title = activeCat
+    ? `Discover ${activeCat.toLowerCase()}`
+    : "Discover — architecture books rotating daily";
+  const description = activeCat
+    ? `A rotating selection of ${activeCat.toLowerCase()} on ${SITE_NAME}. Fresh picks every few hours from an archive of over a thousand titles.`
+    : `A rotating selection of architecture, design, and theory books across nine categories on ${SITE_NAME}. Fresh picks every few hours.`;
+  const canonical = activeCat
+    ? `/discover?category=${encodeURIComponent(activeCat)}`
+    : "/discover";
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: `${title} · ${SITE_NAME}`,
+      description,
+      url: `${SITE_URL}${canonical}`,
+    },
+  };
+}
 
 function isCategory(value: string | undefined): value is Category {
   if (!value) return false;

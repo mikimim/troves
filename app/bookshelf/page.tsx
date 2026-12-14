@@ -1,4 +1,7 @@
 "use client";
+// Note: bookshelf is a per-device localStorage view — noindex is set on the
+// server page at app/bookshelf/metadata via nested layout isn't straightforward
+// in a client page, so robots.ts handles disallowing /bookshelf from crawlers.
 
 import Image from "next/image";
 import Link from "next/link";
