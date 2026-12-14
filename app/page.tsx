@@ -198,7 +198,7 @@ export default function Home() {
 
         <footer className="mx-auto max-w-7xl px-10 py-10 border-t border-black">
           <div className="text-xs uppercase tracking-[0.25em] text-[#555]">
-            Troves · №01 · {new Date().getFullYear()}
+            Troves · {formatLastPull(updatedAt)}
           </div>
         </footer>
       </main>
