@@ -171,10 +171,10 @@ export default function Home() {
                 books you&apos;d like included, get in touch.
               </p>
               <a
-                href="mailto:mimi@spacial.io?subject=Troves%20%E2%80%94%20Collection%20inquiry"
+                href="mailto:mimimail@gmail.com?subject=Troves%20%E2%80%94%20Collection%20inquiry"
                 className="inline-block text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2"
               >
-                mimi@spacial.io →
+                mimimail@gmail.com →
               </a>
             </div>
           </div>
