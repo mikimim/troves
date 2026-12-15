@@ -81,6 +81,7 @@ export default async function BookPage({
     ]);
     groups = groupListings(listings, phashes, details);
   } catch (err) {
+    console.error("[book detail] fetch failed:", err);
     fetchError = err instanceof Error ? err.message : "Unknown error";
   }
 
