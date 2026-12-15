@@ -108,6 +108,10 @@ export default async function BookPage({
                 We couldn&apos;t load listings for this title right now. This
                 is usually transient — try again in a few minutes.
               </p>
+              {/* TEMP DEBUG — remove once root cause is confirmed */}
+              <pre className="mt-6 text-xs text-[#999] whitespace-pre-wrap break-all font-mono">
+                debug: {fetchError}
+              </pre>
             </div>
           </main>
         </div>
