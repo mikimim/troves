@@ -8,9 +8,10 @@ import { FavoriteButton } from "@/app/_components/FavoriteButton";
 import { DetailSidebar } from "@/app/_components/DetailSidebar";
 import { LiveListings } from "@/app/_components/LiveListings";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
-import { readCachedNames, readDiscoverCache } from "@/lib/discover";
+import { readBlocklist, readCachedNames, readDiscoverCache } from "@/lib/discover";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
+import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
 
 type Params = Promise<{ slug: string }>;
 type SearchParams = Promise<{ q?: string }>;
@@ -64,7 +65,40 @@ export default async function BookPage({
   const { q } = await searchParams;
 
   const snapshot = readDiscoverCache().find((e) => e.slug === slug);
-  if (!snapshot) notFound();
+  if (!snapshot) {
+    // Slug not in cache. Check whether it corresponds to something on the
+    // blocklist (slug ≈ titleKey with hyphens for spaces) and, if so, render
+    // a friendly "removed" page instead of a bare 404.
+    const titleKeyFromSlug = slug.replace(/-/g, " ").trim();
+    const blocked = readBlocklist().find(
+      (b) => b.titleKey === titleKeyFromSlug,
+    );
+    if (blocked) {
+      return (
+        <div className="min-h-screen bg-white text-[#111]">
+          <main className="mx-auto max-w-2xl px-10 py-24 text-center">
+            <p className="text-xs uppercase tracking-[0.3em] text-[#9A9A9A] mb-6">
+              Removed
+            </p>
+            <h1 className="text-4xl font-normal leading-[1.1] tracking-tight mb-6">
+              This book is no longer in the archive.
+            </h1>
+            <p className="text-sm text-[#555] mb-10">
+              An editor removed “{blocked.title}” from Troves. Explore other
+              books on the homepage.
+            </p>
+            <Link
+              href="/"
+              className="inline-block text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2"
+            >
+              Back to home →
+            </Link>
+          </main>
+        </div>
+      );
+    }
+    notFound();
+  }
 
   const query = q?.trim() || snapshot.name;
 
@@ -128,6 +162,7 @@ export default async function BookPage({
                 ) : (
                   <BookCoverPlaceholder size="lg" />
                 )}
+                <InlineBlockButton name={snapshot.name} title={snapshot.title} />
               </div>
             </div>
 

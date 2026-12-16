@@ -10,6 +10,7 @@ import {
 } from "@/lib/discover";
 import { PixelAssembly } from "./_components/PixelAssembly";
 import { BookCoverPlaceholder } from "./_components/BookCoverPlaceholder";
+import { InlineBlockButton } from "./_components/InlineBlockButton";
 
 export const dynamic = "force-dynamic";
 
@@ -140,6 +141,7 @@ export default function Home() {
                         ) : (
                           <BookCoverPlaceholder size="sm" />
                         )}
+                        <InlineBlockButton name={e.name} title={e.title} />
                       </div>
                       <h4 className="text-xs leading-[1.3] mb-1 line-clamp-2 group-hover:underline">
                         {e.name}

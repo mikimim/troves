@@ -3,6 +3,8 @@ import { searchArchitectureBooks, fetchItemDetails } from "@/lib/ebay";
 import { groupListings } from "@/lib/group";
 import { hashImages } from "@/lib/phash";
 import { isPublication, listingMatchesPublication } from "@/lib/publication";
+import { readBlocklist } from "@/lib/discover";
+import { normalizeTitle } from "@/lib/normalize";
 
 export const runtime = "nodejs";
 
@@ -22,12 +24,27 @@ export async function GET(req: Request) {
       hashImages(listings.map((l) => l.image)),
       fetchItemDetails(listings.map((l) => l.itemId)),
     ]);
+
+    const blocklist = readBlocklist();
+    const blockedItemIds = new Set(blocklist.map((b) => b.itemId).filter(Boolean) as string[]);
+    const blockedIsbns = new Set(blocklist.map((b) => b.isbn).filter(Boolean) as string[]);
+    const blockedTitleKeys = new Set(blocklist.map((b) => b.titleKey).filter(Boolean));
+
+    const notBlocked = listings.filter((l) => {
+      if (l.itemId && blockedItemIds.has(l.itemId)) return false;
+      const d = details.get(l.itemId);
+      if (d?.isbn && blockedIsbns.has(d.isbn)) return false;
+      const key = normalizeTitle(d?.title ?? l.title);
+      if (key && blockedTitleKeys.has(key)) return false;
+      return true;
+    });
+
     const filteredListings = queryIsPublication
-      ? listings.filter((l) => {
+      ? notBlocked.filter((l) => {
           const d = details.get(l.itemId);
           return listingMatchesPublication(q, d?.publisher, d?.title ?? l.title);
         })
-      : listings;
+      : notBlocked;
     const groups = groupListings(filteredListings, phashes, details);
     const group = groups.find((g) => g.slug === slug) ?? null;
     return NextResponse.json({ group });

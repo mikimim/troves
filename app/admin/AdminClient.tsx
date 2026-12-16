@@ -7,6 +7,7 @@ import { CATEGORIES, type Category } from "@/lib/architects";
 import type { BlockedListing, DiscoverEntry } from "@/lib/discover-types";
 import { ebayLinkForEntry } from "@/lib/ebay-url";
 import { deleteEntry, unblockListing, updateEntry } from "./actions";
+import { useAdminMode } from "@/app/_components/useAdminMode";
 
 type EditableFields = {
   category: Category;
@@ -33,6 +34,7 @@ export function AdminClient({
   const [draft, setDraft] = useState<EditableFields | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const [adminMode, setAdminMode] = useAdminMode();
 
   const filtered = useMemo(() => {
     const needle = filter.trim().toLowerCase();
@@ -135,11 +137,28 @@ export function AdminClient({
           <h1 className="text-5xl font-normal leading-[1.05] tracking-tight mb-6">
             Admin
           </h1>
-          <p className="text-sm text-[#555] max-w-2xl">
+          <p className="text-sm text-[#555] max-w-2xl mb-6">
             Edit or delete entries in the discover cache. Changes are persisted
             immediately to <code className="font-[family-name:var(--font-mono)]">data/discover-cache.json</code>.
             Not auth-gated — don&apos;t expose this route in production.
           </p>
+
+          <label className="inline-flex items-center gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={adminMode}
+              onChange={(e) => setAdminMode(e.target.checked)}
+              className="w-4 h-4 accent-black cursor-pointer"
+            />
+            <span className="text-xs uppercase tracking-[0.25em] text-[#555]">
+              Inline admin mode
+            </span>
+            <span className="text-xs text-[#9A9A9A]">
+              {adminMode
+                ? "ON — × Block button shows on every book card across the site."
+                : "OFF — enable to delete books from homepage, discover, and book detail pages."}
+            </span>
+          </label>
         </div>
 
         <div className="flex flex-wrap gap-6 items-end mb-8 pb-6 border-b border-black">

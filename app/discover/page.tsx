@@ -6,6 +6,7 @@ import { sizedEbayImage } from "@/lib/ebay";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
+import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
 
 export const dynamic = "force-dynamic";
 
@@ -155,6 +156,7 @@ npm run warm:discover`}
                     ) : (
                       <BookCoverPlaceholder size="sm" />
                     )}
+                    <InlineBlockButton name={e.name} title={e.title} />
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A] mb-1 truncate">
                     {e.name}

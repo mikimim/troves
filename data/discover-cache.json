@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:02:54.059Z",
+  "updatedAt": "2026-12-16T16:18:20.428Z",
   "entries": [
     {
       "name": "6a architects",
@@ -8465,19 +8465,6 @@
       "currency": "USD"
     },
     {
-      "name": "Mike Nelson",
-      "category": "Artists",
-      "title": "Mike Nelson's Death Rat! : A Novel",
-      "author": "Michael J. Nelson",
-      "publisher": "HarperCollins",
-      "year": "2003",
-      "image": "https://i.ebayimg.com/images/g/zqUAAeSwptdqlt62/s-l225.jpg",
-      "isbn": "006093472",
-      "slug": "mike-nelson-s-death-rat-a-novel",
-      "price": "6.99",
-      "currency": "USD"
-    },
-    {
       "name": "Miller Hull",
       "category": "Architects",
       "title": "Miller/Hull : Architects of the Pacific Northwest",
@@ -10415,19 +10402,6 @@
       "currency": "USD"
     },
     {
-      "name": "Robert Irwin",
-      "category": "Artists",
-      "title": "Australia  Zoo  Creating a Conservation  Legacy",
-      "author": "Irwin",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/PHgAAeSwpH5rD0fC/s-l225.jpg",
-      "isbn": null,
-      "slug": "australia-zoo-creating-a-conservation-legacy",
-      "price": "40.00",
-      "currency": "USD"
-    },
-    {
       "name": "Robert Konieczny / KWK Promes",
       "category": "Architects",
       "title": "Robert Konieczny: Kwk Promes : Buildings + Ideas",
@@ -11530,19 +11504,6 @@
       "isbn": null,
       "slug": "superflex-curriculum-kit-curriculum-storybook-and",
       "price": "40.33",
-      "currency": "USD"
-    },
-    {
-      "name": "SuperNormal",
-      "category": "Designers",
-      "title": "Supernormal Sleuthing Service #1: the Lost Legacy",
-      "author": "Gwenda Bond, Christopher Rowe",
-      "publisher": "HarperCollins",
-      "year": "2017",
-      "image": "https://i.ebayimg.com/images/g/KW0AAeSwIqNrHfy~/s-l225.jpg",
-      "isbn": "006245994",
-      "slug": "supernormal-sleuthing-service-1-the-lost-legacy",
-      "price": "4.42",
       "currency": "USD"
     },
     {
@@ -15121,19 +15082,6 @@
       "currency": "USD"
     },
     {
-      "name": "Scala Arts & Heritage Publishers",
-      "category": "Publications",
-      "title": "The Houses of Guinness",
-      "author": "Adrian Tinniswood",
-      "publisher": "Scala Arts & Heritage Publishers",
-      "year": "2021",
-      "image": "https://i.ebayimg.com/images/g/5egAAeSwSzBqC8CH/s-l225.jpg",
-      "isbn": null,
-      "slug": "the-houses-of-guinness",
-      "price": "30.00",
-      "currency": "USD"
-    },
-    {
       "name": "Scheidegger & Spiess",
       "category": "Publications",
       "title": "Marcel Gautherot The Monograph",
@@ -15378,19 +15326,6 @@
       "isbn": "832442538",
       "slug": "tectonica-de-placas",
       "price": "38.01",
-      "currency": "USD"
-    },
-    {
-      "name": "Thames & Hudson",
-      "category": "Publications",
-      "title": "Mouse's Wood: A Year in Nature Hardcover by Thames & Hudson",
-      "author": "Thames & Hudson",
-      "publisher": "Thames & Hudson",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/iHAAAeSwIMRqmw-O/s-l225.jpg",
-      "isbn": "050065270",
-      "slug": "mouse-s-wood-a-year-in-nature-by-thames-hudson",
-      "price": "16.95",
       "currency": "USD"
     },
     {
@@ -16098,6 +16033,51 @@
       "title": "Shirley Jones",
       "url": null,
       "blockedAt": "2026-12-16T16:02:54.045Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "050065270",
+      "titleKey": "mouse s wood a year in nature by thames hudson",
+      "name": "Thames & Hudson",
+      "title": "Mouse's Wood: A Year in Nature Hardcover by Thames & Hudson",
+      "url": null,
+      "blockedAt": "2026-12-16T16:16:58.891Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "the houses of guinness",
+      "name": "Scala Arts & Heritage Publishers",
+      "title": "The Houses of Guinness",
+      "url": null,
+      "blockedAt": "2026-12-16T16:17:03.884Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "006093472",
+      "titleKey": "mike nelson s death rat a novel",
+      "name": "Mike Nelson",
+      "title": "Mike Nelson's Death Rat! : A Novel",
+      "url": null,
+      "blockedAt": "2026-12-16T16:17:17.463Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "australia zoo creating a conservation legacy",
+      "name": "Robert Irwin",
+      "title": "Australia  Zoo  Creating a Conservation  Legacy",
+      "url": null,
+      "blockedAt": "2026-12-16T16:17:33.598Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "006245994",
+      "titleKey": "supernormal sleuthing service 1 the lost legacy",
+      "name": "SuperNormal",
+      "title": "Supernormal Sleuthing Service #1: the Lost Legacy",
+      "url": null,
+      "blockedAt": "2026-12-16T16:18:20.413Z"
     }
   ]
 }
