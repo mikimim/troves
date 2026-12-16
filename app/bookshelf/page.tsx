@@ -13,6 +13,7 @@ import {
   removeFavorite,
   type FavoriteBook,
 } from "@/lib/bookshelf";
+import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 
 export default function BookshelfPage() {
   const [hydrated, setHydrated] = useState(false);
@@ -82,9 +83,7 @@ export default function BookshelfPage() {
                           unoptimized
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#9A9A9A]">
-                          No image
-                        </div>
+                        <BookCoverPlaceholder size="md" />
                       )}
                     </div>
                     <h3 className="text-base leading-snug mb-2 line-clamp-2 group-hover:underline">

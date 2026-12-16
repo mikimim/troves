@@ -1,0 +1,37 @@
+// Shared type-only definitions for the discover cache. Kept in a separate
+// file (no runtime imports) so client components can safely reference these
+// types without pulling lib/discover.ts (which uses node:fs) into the client
+// bundle through Turbopack's module graph.
+
+export type DiscoverEntry = {
+  name: string;
+  category: string;
+  title: string;
+  author: string | null;
+  publisher: string | null;
+  year: string | null;
+  image: string | null;
+  isbn: string | null;
+  slug: string;
+  price: string;
+  currency: string;
+  itemId?: string | null;
+  url?: string | null;
+};
+
+export type NoResultMarker = {
+  name: string;
+  category: string;
+  noResult: true;
+  lastTried: string;
+};
+
+export type BlockedListing = {
+  itemId: string | null;
+  isbn: string | null;
+  titleKey: string;
+  name: string;
+  title: string;
+  url: string | null;
+  blockedAt: string;
+};

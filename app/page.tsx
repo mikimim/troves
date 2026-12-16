@@ -9,6 +9,7 @@ import {
   type DiscoverEntry,
 } from "@/lib/discover";
 import { PixelAssembly } from "./_components/PixelAssembly";
+import { BookCoverPlaceholder } from "./_components/BookCoverPlaceholder";
 
 export const dynamic = "force-dynamic";
 
@@ -91,18 +92,20 @@ export default function Home() {
         {rows.map((row, i) => (
           <section
             key={row.category}
-            className="mx-auto max-w-7xl px-10 py-20 border-b border-black"
+            className="mx-auto max-w-7xl px-4 md:px-10 py-20 border-b border-black"
           >
-            <div className="flex items-baseline justify-between mb-10">
-              <div className="flex items-baseline gap-6">
+            <div className="flex items-baseline justify-between gap-4 mb-10">
+              <div className="flex items-baseline gap-3 md:gap-6 min-w-0">
                 <span className="text-xs font-[family-name:var(--font-mono)] text-[#9A9A9A]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-3xl tracking-tight font-normal">{row.category}</h3>
+                <h3 className="text-2xl md:text-3xl tracking-tight font-normal truncate">
+                  {row.category}
+                </h3>
               </div>
               <Link
                 href={`/discover?category=${encodeURIComponent(row.category)}`}
-                className="text-xs uppercase tracking-[0.25em] text-[#555] hover:text-black hover:underline"
+                className="shrink-0 whitespace-nowrap text-xs uppercase tracking-[0.25em] text-[#555] hover:text-black hover:underline"
               >
                 Browse all →
               </Link>
@@ -121,7 +124,7 @@ export default function Home() {
                 {row.entries.map((e) => (
                   <li key={`${row.category}-${e.name}`} className="group">
                     <Link
-                      href={`/browse?q=${encodeURIComponent(e.name)}`}
+                      href={`/book/${e.slug}?q=${encodeURIComponent(e.name)}`}
                       className="block"
                     >
                       <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-3 overflow-hidden">
@@ -135,9 +138,7 @@ export default function Home() {
                             unoptimized
                           />
                         ) : (
-                          <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A]">
-                            No cover
-                          </div>
+                          <BookCoverPlaceholder size="sm" />
                         )}
                       </div>
                       <h4 className="text-xs leading-[1.3] mb-1 line-clamp-2 group-hover:underline">

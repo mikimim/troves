@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T08:15:20.084Z",
+  "updatedAt": "2026-12-16T16:02:54.059Z",
   "entries": [
     {
       "name": "6a architects",
@@ -51,19 +51,6 @@
       "isbn": "050051908",
       "slug": "architecture-matters",
       "price": "6.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Absalon",
-      "category": "Artists",
-      "title": "Absalon, absalon",
-      "author": "William Faulkner",
-      "publisher": null,
-      "year": "1988",
-      "image": "https://i.ebayimg.com/images/g/2v8AAOSwoxJh6G0X/s-l225.jpg",
-      "isbn": "842061305",
-      "slug": "absalon-absalon",
-      "price": "12.99",
       "currency": "USD"
     },
     {
@@ -129,19 +116,6 @@
       "isbn": "156898344",
       "slug": "adalberto-libera",
       "price": "7.54",
-      "currency": "USD"
-    },
-    {
-      "name": "Adam Khan",
-      "category": "Architects",
-      "title": "Self-Help Stuff That Works : How to Become more Effective with Your Actions and Feel Good more Often",
-      "author": "Adam Khan",
-      "publisher": "You Me Works",
-      "year": "1999",
-      "image": "https://i.ebayimg.com/images/g/BvsAAeSwJlNrHqEV/s-l225.jpg",
-      "isbn": "096246567",
-      "slug": "self-help-stuff-that-works-how-to-become-more-effective-with-your-actions-and-fe",
-      "price": "4.91",
       "currency": "USD"
     },
     {
@@ -678,19 +652,6 @@
       "currency": "USD"
     },
     {
-      "name": "Andy MacMillan",
-      "category": "Architects",
-      "title": "A parents' Guide to Raggedy Ann & Andy's Gro- Louis Wolfe, 155802",
-      "author": "lynx-books",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/CGgAAeSwrMhrD-ZZ/s-l225.jpg",
-      "isbn": "155802120",
-      "slug": "a-parents-guide-to-raggedy-ann-andy-s-gro-louis-wolfe-155802",
-      "price": "5.18",
-      "currency": "USD"
-    },
-    {
       "name": "Angelo Bucci",
       "category": "Architects",
       "title": "Sao Paolo, Reasons for Architecture: the Dissolution of Buildings",
@@ -782,19 +743,6 @@
       "currency": "USD"
     },
     {
-      "name": "Ant Farm",
-      "category": "Collectives & Movements",
-      "title": "Ant Farm",
-      "author": "Screamin Calhoun",
-      "publisher": "CreateSpace",
-      "year": "2016",
-      "image": "https://i.ebayimg.com/images/g/qDUAAeSwzjZrHrwN/s-l225.jpg",
-      "isbn": "153295689",
-      "slug": "ant-farm",
-      "price": "6.30",
-      "currency": "USD"
-    },
-    {
       "name": "Anthony Caro",
       "category": "Artists",
       "title": "Anthony Caro",
@@ -805,19 +753,6 @@
       "isbn": "185437509",
       "slug": "anthony-caro",
       "price": "14.29",
-      "currency": "USD"
-    },
-    {
-      "name": "Anthony McCall",
-      "category": "Artists",
-      "title": "Holocaust",
-      "author": "Anthony McCall",
-      "publisher": "Pocket Books",
-      "year": "1968",
-      "image": "https://i.ebayimg.com/images/g/vl4AAeSwWl9qSX5L/s-l225.jpg",
-      "isbn": null,
-      "slug": "holocaust",
-      "price": "3.45",
       "currency": "USD"
     },
     {
@@ -1003,19 +938,6 @@
       "currency": "USD"
     },
     {
-      "name": "ARM Architecture",
-      "category": "Architects",
-      "title": "Computer Systems : Digital Design, Fundamentals of Computer Architecture and Arm Assembly Language",
-      "author": "Ata Elahi",
-      "publisher": "Springer International Publishing A&G",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/ix0AAeSwU0pqEZDo/s-l225.jpg",
-      "isbn": "303093448",
-      "slug": "computer-systems-digital-design-fundamentals-of-computer-architecture-and-arm-as",
-      "price": "22.00",
-      "currency": "USD"
-    },
-    {
       "name": "Armin Linke",
       "category": "Photographers",
       "title": "Hans Hollein",
@@ -1169,19 +1091,6 @@
       "isbn": "048624663",
       "slug": "cut-and-assemble-a-medieval-castle-a-full-color-model-of-caernarvon-castle-in-wa",
       "price": "6.05",
-      "currency": "USD"
-    },
-    {
-      "name": "Atelier 5",
-      "category": "Architects",
-      "title": "Witch Hat Atelier 5",
-      "author": "Shirahama, Kamome",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/qSYAAeSwSMprHrtA/s-l225.jpg",
-      "isbn": "163236929",
-      "slug": "witch-hat-atelier-5",
-      "price": "6.69",
       "currency": "USD"
     },
     {
@@ -1978,19 +1887,6 @@
       "currency": "USD"
     },
     {
-      "name": "Carlos Mijares",
-      "category": "Architects",
-      "title": "Política Con Manzanas",
-      "author": "Mario Raúl Mijares Sánchez",
-      "publisher": "Palibrio",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/GLIAAeSwubhqK8Wh/s-l225.jpg",
-      "isbn": "150654885",
-      "slug": "pol-tica-con-manzanas",
-      "price": "38.39",
-      "currency": "USD"
-    },
-    {
       "name": "Carlos Ott",
       "category": "Architects",
       "title": "A Escola Bahiana de Pintura 1764-1850. Ott, Carlos:",
@@ -2352,19 +2248,6 @@
       "isbn": "949231160",
       "slug": "crafting-character-the-architectural-practice-of-chybik-kristof",
       "price": "113.07",
-      "currency": "USD"
-    },
-    {
-      "name": "CIAM",
-      "category": "Collectives & Movements",
-      "title": "Outrage",
-      "author": "Robert K. Tanenbaum",
-      "publisher": "Pocket Books",
-      "year": "2012",
-      "image": "https://i.ebayimg.com/images/g/VMoAAOSw2gxYojwz/s-l225.jpg",
-      "isbn": "143914927",
-      "slug": "outrage",
-      "price": "5.33",
       "currency": "USD"
     },
     {
@@ -2784,19 +2667,6 @@
       "currency": "USD"
     },
     {
-      "name": "Dan Wood",
-      "category": "Architects",
-      "title": "Straw House, Wood House, Brick House, Blow : Four Novellas by Daniel Nayeri",
-      "author": "Daniel Nayeri",
-      "publisher": "Candlewick Press",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/pdQAAeSw7C5qoOHV/s-l225.jpg",
-      "isbn": "076366343",
-      "slug": "straw-house-wood-house-brick-house-blow-four-novellas-by-daniel-nayeri",
-      "price": "7.72",
-      "currency": "USD"
-    },
-    {
       "name": "Daniel Burnham",
       "category": "Architects",
       "title": "Daniel H. Burnham : Visionary Architect and Planner",
@@ -3093,19 +2963,6 @@
       "isbn": "896303494",
       "slug": "suh-do-ho",
       "price": "94.80",
-      "currency": "USD"
-    },
-    {
-      "name": "Dogma",
-      "category": "Architects",
-      "title": "Holocaust Dogma of Judaism: New World Order",
-      "author": "Ben Weintraub",
-      "publisher": "Ben Weimtraub",
-      "year": "1995",
-      "image": "https://i.ebayimg.com/images/g/7SAAAeSwxaxrHw4M/s-l225.jpg",
-      "isbn": null,
-      "slug": "holocaust-dogma-of-judaism-world-order",
-      "price": "35.22",
       "currency": "USD"
     },
     {
@@ -3421,19 +3278,6 @@
       "currency": "USD"
     },
     {
-      "name": "Elizabeth Plater-Zyberk",
-      "category": "Architects",
-      "title": "I Am Still Alive: Poetry",
-      "author": "Plater-Zyberk, Elizabeth",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/Tv8AAeSwVAJrHq9p/s-l225.jpg",
-      "isbn": "861568471",
-      "slug": "i-am-still-alive-poetry",
-      "price": "15.38",
-      "currency": "USD"
-    },
-    {
       "name": "Ellsworth Kelly",
       "category": "Artists",
       "title": "Ellsworth Kelly : Works on Paper",
@@ -3444,19 +3288,6 @@
       "isbn": "081091213",
       "slug": "ellsworth-kelly-works-on-paper",
       "price": "29.95",
-      "currency": "USD"
-    },
-    {
-      "name": "Elías Torres",
-      "category": "Architects",
-      "title": "Vida y Hechos De Francisco Villa",
-      "author": "Ing. Elías Torres",
-      "publisher": "Editorial Época",
-      "year": "2008",
-      "image": "https://i.ebayimg.com/images/g/qWkAAeSw5o1pzs-S/s-l225.jpg",
-      "isbn": null,
-      "slug": "vida-y-hechos-de-francisco-villa",
-      "price": "7.99",
       "currency": "USD"
     },
     {
@@ -3522,19 +3353,6 @@
       "isbn": "185490190",
       "slug": "eric-owen-moss",
       "price": "24.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Eric Parry",
-      "category": "Architects",
-      "title": "Vegetable Simple: A Cookbook",
-      "author": "Eric Ripert",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/8k8AAeSwQt5rHmhu/s-l225.jpg",
-      "isbn": "052561079",
-      "slug": "vegetable-simple-a-cookbook",
-      "price": "16.99",
       "currency": "USD"
     },
     {
@@ -3655,19 +3473,6 @@
       "currency": "USD"
     },
     {
-      "name": "Esther Choi",
-      "category": "Theorists, Critics & Historians",
-      "title": "Hand Taste : Cook Like a Korean Grandmother",
-      "author": "Esther Choi",
-      "publisher": "Little Brown & Company",
-      "year": "2026",
-      "image": "https://i.ebayimg.com/images/g/UjwAAeSwh0Bq~dkA/s-l225.jpg",
-      "isbn": "031658261",
-      "slug": "hand-taste-cook-like-a-korean-grandmother",
-      "price": "37.77",
-      "currency": "USD"
-    },
-    {
       "name": "Ettore Sottsass",
       "category": "Architects",
       "title": "Memphis",
@@ -3720,32 +3525,6 @@
       "currency": "USD"
     },
     {
-      "name": "Expressionism",
-      "category": "Collectives & Movements",
-      "title": "Atomic Habits",
-      "author": "James Clear",
-      "publisher": "Avery",
-      "year": "2018",
-      "image": "https://i.ebayimg.com/images/g/VnsAAeSw-KZqplUB/s-l225.jpg",
-      "isbn": "059318964",
-      "slug": "atomic-habits",
-      "price": "9.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Eyal Weizman",
-      "category": "Theorists, Critics & Historians",
-      "title": "Ungrounding : The Architecture of Genocide",
-      "author": "Eyal Weizman",
-      "publisher": "Penguin Publishing Group",
-      "year": "2026",
-      "image": "https://i.ebayimg.com/images/g/wrwAAeSwROVq4gH1/s-l225.jpg",
-      "isbn": "059383502",
-      "slug": "ungrounding-the-architecture-of-genocide",
-      "price": "37.32",
-      "currency": "USD"
-    },
-    {
       "name": "Ezra Stoller",
       "category": "Photographers",
       "title": "Ezra Stoller, Photographer",
@@ -3795,19 +3574,6 @@
       "isbn": "156711109",
       "slug": "sears-tower",
       "price": "12.00",
-      "currency": "USD"
-    },
-    {
-      "name": "Fearon Hay",
-      "category": "Architects",
-      "title": "Teacher",
-      "author": "Fearon",
-      "publisher": "Fearon Teacher Aids",
-      "year": "1987",
-      "image": "https://i.ebayimg.com/images/g/orQAAeSwqUtp7nVy/s-l225.jpg",
-      "isbn": null,
-      "slug": "teacher",
-      "price": "3.16",
       "currency": "USD"
     },
     {
@@ -4409,19 +4175,6 @@
       "currency": "USD"
     },
     {
-      "name": "Germán del Sol",
-      "category": "Architects",
-      "title": "L?Grimas Del Sol",
-      "author": "Balbino Pereira, Gilvanize (Author)",
-      "publisher": "World Spiritist Institute",
-      "year": "2023",
-      "image": "https://i.ebayimg.com/images/g/lekAAeSweado3p1d/s-l225.jpg",
-      "isbn": "108818943",
-      "slug": "l-grimas-del-sol",
-      "price": "32.43",
-      "currency": "USD"
-    },
-    {
       "name": "Gerrit Rietveld",
       "category": "Architects",
       "title": "Gerrit Rietveld",
@@ -4669,32 +4422,6 @@
       "currency": "USD"
     },
     {
-      "name": "Global Tools",
-      "category": "Collectives & Movements",
-      "title": "Create a World That Works : Tools for Personal and Global Transformation",
-      "author": "Alan Seale",
-      "publisher": "Red Wheel Weiser",
-      "year": "2011",
-      "image": "https://i.ebayimg.com/images/g/~9IAAOSwc3JnLpuu/s-l225.jpg",
-      "isbn": "157863497",
-      "slug": "create-a-world-that-works-tools-for-personal-and-global-transformation",
-      "price": "4.45",
-      "currency": "USD"
-    },
-    {
-      "name": "Gloria Cabral",
-      "category": "Architects",
-      "title": "Gloria the Gladiator : (Fusion Reader)",
-      "author": "Dale, Katie; Cabral, Clari (ILT)",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/8fwAAeSwmFVrAH3a/s-l225.jpg",
-      "isbn": "183511038",
-      "slug": "gloria-the-gladiator",
-      "price": "14.49",
-      "currency": "USD"
-    },
-    {
       "name": "Go Hasegawa",
       "category": "Architects",
       "title": "Go Hasegawa - Thinking, Building, To live",
@@ -4799,19 +4526,6 @@
       "currency": "USD"
     },
     {
-      "name": "Greg Lynn",
-      "category": "Architects",
-      "title": "Winter Waits",
-      "author": "Lynn Plourde",
-      "publisher": "Simon & Schuster Children's Publishing",
-      "year": "2000",
-      "image": "https://i.ebayimg.com/images/g/ApYAAeSwWf9rHt-S/s-l225.jpg",
-      "isbn": "068983268",
-      "slug": "winter-waits",
-      "price": "43.64",
-      "currency": "USD"
-    },
-    {
       "name": "Gregor Schneider",
       "category": "Artists",
       "title": "Die Familie Schneider",
@@ -4825,32 +4539,6 @@
       "currency": "USD"
     },
     {
-      "name": "Gregory Burgess",
-      "category": "Architects",
-      "title": "Trees Are Majestic : a Salute to Arbor Day",
-      "author": "Hyacinth J. Burgess-Gregory",
-      "publisher": "Xlibris Corporation LLC",
-      "year": "2018",
-      "image": "https://i.ebayimg.com/images/g/rx4AAeSw4PVrBU1-/s-l225.jpg",
-      "isbn": "198457243",
-      "slug": "trees-are-majestic-a-salute-to-arbor-day",
-      "price": "20.97",
-      "currency": "USD"
-    },
-    {
-      "name": "Gruppo 7",
-      "category": "Collectives & Movements",
-      "title": "Nuovi messaggi dal mondo dello spirito",
-      "author": "Gruppo A7",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/lx4AAeSwpxZrCdVa/s-l225.jpg",
-      "isbn": "882720676",
-      "slug": "nuovi-messaggi-dal-mondo-dello-spirito",
-      "price": "20.86",
-      "currency": "USD"
-    },
-    {
       "name": "Gruppo T",
       "category": "Collectives & Movements",
       "title": "Unbranded",
@@ -4861,19 +4549,6 @@
       "isbn": null,
       "slug": "unbranded",
       "price": "54.29",
-      "currency": "USD"
-    },
-    {
-      "name": "Guillermo Vázquez Consuegra",
-      "category": "Architects",
-      "title": "Velázquez",
-      "author": "Norbert Wolf",
-      "publisher": "Taschen",
-      "year": "2011",
-      "image": "https://i.ebayimg.com/images/g/61sAAOSwAkpf~dJ~/s-l225.jpg",
-      "isbn": "383653192",
-      "slug": "vel-zquez",
-      "price": "67.90",
       "currency": "USD"
     },
     {
@@ -5436,19 +5111,6 @@
       "currency": "USD"
     },
     {
-      "name": "Herbst Architects",
-      "category": "Architects",
-      "title": "Keswick Theatre",
-      "author": "Judith Katherine Herbst",
-      "publisher": "Arcadia Publishing",
-      "year": "2004",
-      "image": "https://i.ebayimg.com/images/g/iYsAAeSw371qUJdm/s-l225.jpg",
-      "isbn": "073853561",
-      "slug": "keswick-theatre",
-      "price": "16.24",
-      "currency": "USD"
-    },
-    {
       "name": "Herman Hertzberger",
       "category": "Architects",
       "title": "Space and the Architect: Lessons for Students in Architecture 2",
@@ -5563,19 +5225,6 @@
       "isbn": null,
       "slug": "time-exposed",
       "price": "99.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Hisao Suzuki",
-      "category": "Photographers",
-      "title": "Nanjing Massacre Illusion Akira Suzuki Bungeishunju [TOKO]/Ensign Mukai/Hisao",
-      "author": null,
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/dIgAAeSw8NxrHnFd/s-l225.jpg",
-      "isbn": null,
-      "slug": "nanjing-massacre-illusion-akira-suzuki-bungeishunju-ensign-mukai-hisao",
-      "price": "58.57",
       "currency": "USD"
     },
     {
@@ -6190,19 +5839,6 @@
       "currency": "USD"
     },
     {
-      "name": "Joel Sanders",
-      "category": "Architects",
-      "title": "Various",
-      "author": "joel dicker",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/Q28AAeSwiQdquWRf/s-l225.jpg",
-      "isbn": null,
-      "slug": "various",
-      "price": "17.00",
-      "currency": "USD"
-    },
-    {
       "name": "John Hejduk",
       "category": "Architects",
       "title": "Mask of Medusa",
@@ -6268,19 +5904,6 @@
       "currency": "USD"
     },
     {
-      "name": "John Wardle",
-      "category": "Architects",
-      "title": "Mckeesport",
-      "author": "Not Available",
-      "publisher": "Arcadia Publishing",
-      "year": "2011",
-      "image": "https://i.ebayimg.com/images/g/0NkAAOSwwRpf~b5e/s-l225.jpg",
-      "isbn": "073857564",
-      "slug": "mckeesport",
-      "price": "8.93",
-      "currency": "USD"
-    },
-    {
       "name": "John Wellborn Root",
       "category": "Architects",
       "title": "Architecture of John Wellborn Root",
@@ -6317,19 +5940,6 @@
       "isbn": "083083328",
       "slug": "what-has-christianity-ever-done-for-us-how-it-shaped-the-modern-world",
       "price": "4.86",
-      "currency": "USD"
-    },
-    {
-      "name": "Jones & Jones",
-      "category": "Architects",
-      "title": "Shirley Jones",
-      "author": "Shirley Jones",
-      "publisher": "Gallery Books",
-      "year": "2013",
-      "image": "https://i.ebayimg.com/images/g/vPEAAeSw0S1qt5zT/s-l225.jpg",
-      "isbn": "147672595",
-      "slug": "shirley-jones",
-      "price": "5.44",
       "currency": "USD"
     },
     {
@@ -16224,6 +15834,270 @@
       "slug": "jean-roy-re-d-corateur-paris",
       "price": "400.00",
       "currency": "USD"
+    }
+  ],
+  "noResults": [],
+  "blocklist": [
+    {
+      "itemId": null,
+      "titleKey": "absalon absalon",
+      "name": "Absalon",
+      "title": "Absalon, absalon",
+      "blockedAt": "2026-12-16T02:14:48.100Z"
+    },
+    {
+      "itemId": null,
+      "titleKey": "self help stuff that works how to become more effective with your actions and feel more often",
+      "name": "Adam Khan",
+      "title": "Self-Help Stuff That Works : How to Become more Effective with Your Actions and Feel Good more Often",
+      "blockedAt": "2026-12-16T02:15:14.189Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "155802120",
+      "titleKey": "a parents guide to raggedy ann andy s gro louis wolfe 155802",
+      "name": "Andy MacMillan",
+      "title": "A parents' Guide to Raggedy Ann & Andy's Gro- Louis Wolfe, 155802",
+      "blockedAt": "2026-12-16T02:18:09.926Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "153295689",
+      "titleKey": "ant farm",
+      "name": "Ant Farm",
+      "title": "Ant Farm",
+      "blockedAt": "2026-12-16T02:22:26.652Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "holocaust",
+      "name": "Anthony McCall",
+      "title": "Holocaust",
+      "blockedAt": "2026-12-16T02:22:37.022Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "303093448",
+      "titleKey": "computer systems digital design fundamentals of computer architecture and arm assembly language",
+      "name": "ARM Architecture",
+      "title": "Computer Systems : Digital Design, Fundamentals of Computer Architecture and Arm Assembly Language",
+      "blockedAt": "2026-12-16T02:23:47.019Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "163236929",
+      "titleKey": "witch hat atelier 5",
+      "name": "Atelier 5",
+      "title": "Witch Hat Atelier 5",
+      "blockedAt": "2026-12-16T02:24:17.544Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "150654885",
+      "titleKey": "pol tica con manzanas",
+      "name": "Carlos Mijares",
+      "title": "Política Con Manzanas",
+      "url": null,
+      "blockedAt": "2026-12-16T05:14:59.990Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "143914927",
+      "titleKey": "outrage",
+      "name": "CIAM",
+      "title": "Outrage",
+      "url": null,
+      "blockedAt": "2026-12-16T05:16:14.944Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "076366343",
+      "titleKey": "straw house wood house brick house blow four novellas by daniel nayeri",
+      "name": "Dan Wood",
+      "title": "Straw House, Wood House, Brick House, Blow : Four Novellas by Daniel Nayeri",
+      "url": null,
+      "blockedAt": "2026-12-16T05:19:34.711Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "holocaust dogma of judaism world order",
+      "name": "Dogma",
+      "title": "Holocaust Dogma of Judaism: New World Order",
+      "url": null,
+      "blockedAt": "2026-12-16T05:20:58.508Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "861568471",
+      "titleKey": "i am still alive poetry",
+      "name": "Elizabeth Plater-Zyberk",
+      "title": "I Am Still Alive: Poetry",
+      "url": null,
+      "blockedAt": "2026-12-16T05:22:22.381Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "vida y hechos de francisco villa",
+      "name": "Elías Torres",
+      "title": "Vida y Hechos De Francisco Villa",
+      "url": null,
+      "blockedAt": "2026-12-16T05:23:14.626Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "052561079",
+      "titleKey": "vegetable simple a cookbook",
+      "name": "Eric Parry",
+      "title": "Vegetable Simple: A Cookbook",
+      "url": null,
+      "blockedAt": "2026-12-16T05:23:35.451Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "031658261",
+      "titleKey": "hand taste cook like a korean grandmother",
+      "name": "Esther Choi",
+      "title": "Hand Taste : Cook Like a Korean Grandmother",
+      "url": null,
+      "blockedAt": "2026-12-16T05:23:58.131Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "059318964",
+      "titleKey": "atomic habits",
+      "name": "Expressionism",
+      "title": "Atomic Habits",
+      "url": null,
+      "blockedAt": "2026-12-16T05:24:23.518Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "059383502",
+      "titleKey": "ungrounding the architecture of genocide",
+      "name": "Eyal Weizman",
+      "title": "Ungrounding : The Architecture of Genocide",
+      "url": null,
+      "blockedAt": "2026-12-16T05:24:35.944Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "teacher",
+      "name": "Fearon Hay",
+      "title": "Teacher",
+      "url": null,
+      "blockedAt": "2026-12-16T05:25:17.758Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "108818943",
+      "titleKey": "l grimas del sol",
+      "name": "Germán del Sol",
+      "title": "L?Grimas Del Sol",
+      "url": null,
+      "blockedAt": "2026-12-16T05:26:56.758Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "157863497",
+      "titleKey": "create a world that works tools for personal and global transformation",
+      "name": "Global Tools",
+      "title": "Create a World That Works : Tools for Personal and Global Transformation",
+      "url": null,
+      "blockedAt": "2026-12-16T05:28:14.701Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "183511038",
+      "titleKey": "gloria the gladiator",
+      "name": "Gloria Cabral",
+      "title": "Gloria the Gladiator : (Fusion Reader)",
+      "url": null,
+      "blockedAt": "2026-12-16T05:28:18.831Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "068983268",
+      "titleKey": "winter waits",
+      "name": "Greg Lynn",
+      "title": "Winter Waits",
+      "url": null,
+      "blockedAt": "2026-12-16T05:28:41.116Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "198457243",
+      "titleKey": "trees are majestic a salute to arbor day",
+      "name": "Gregory Burgess",
+      "title": "Trees Are Majestic : a Salute to Arbor Day",
+      "url": null,
+      "blockedAt": "2026-12-16T05:28:54.617Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "882720676",
+      "titleKey": "nuovi messaggi dal mondo dello spirito",
+      "name": "Gruppo 7",
+      "title": "Nuovi messaggi dal mondo dello spirito",
+      "url": null,
+      "blockedAt": "2026-12-16T05:30:06.921Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "383653192",
+      "titleKey": "vel zquez",
+      "name": "Guillermo Vázquez Consuegra",
+      "title": "Velázquez",
+      "url": null,
+      "blockedAt": "2026-12-16T05:30:47.536Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "073853561",
+      "titleKey": "keswick theatre",
+      "name": "Herbst Architects",
+      "title": "Keswick Theatre",
+      "url": null,
+      "blockedAt": "2026-12-16T05:40:38.557Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "nanjing massacre illusion akira suzuki bungeishunju ensign mukai hisao",
+      "name": "Hisao Suzuki",
+      "title": "Nanjing Massacre Illusion Akira Suzuki Bungeishunju [TOKO]/Ensign Mukai/Hisao",
+      "url": null,
+      "blockedAt": "2026-12-16T05:41:31.130Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "various",
+      "name": "Joel Sanders",
+      "title": "Various",
+      "url": null,
+      "blockedAt": "2026-12-16T16:02:23.622Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "073857564",
+      "titleKey": "mckeesport",
+      "name": "John Wardle",
+      "title": "Mckeesport",
+      "url": null,
+      "blockedAt": "2026-12-16T16:02:40.186Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "147672595",
+      "titleKey": "shirley jones",
+      "name": "Jones & Jones",
+      "title": "Shirley Jones",
+      "url": null,
+      "blockedAt": "2026-12-16T16:02:54.045Z"
     }
   ]
 }

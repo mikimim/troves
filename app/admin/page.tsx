@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readDiscoverCache } from "@/lib/discover";
+import { readBlocklist, readDiscoverCache } from "@/lib/discover";
 import { AdminClient } from "./AdminClient";
 
 export const dynamic = "force-dynamic";
@@ -11,5 +11,6 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   const entries = readDiscoverCache();
-  return <AdminClient entries={entries} />;
+  const blocklist = readBlocklist();
+  return <AdminClient entries={entries} blocklist={blocklist} />;
 }

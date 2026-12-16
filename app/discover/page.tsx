@@ -5,6 +5,7 @@ import { readDiscoverCache, shuffle } from "@/lib/discover";
 import { sizedEbayImage } from "@/lib/ebay";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 
 export const dynamic = "force-dynamic";
 
@@ -152,9 +153,7 @@ npm run warm:discover`}
                         unoptimized
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A]">
-                        No cover
-                      </div>
+                      <BookCoverPlaceholder size="sm" />
                     )}
                   </div>
                   <p className="text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A] mb-1 truncate">

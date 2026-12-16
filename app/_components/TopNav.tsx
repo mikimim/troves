@@ -12,13 +12,6 @@ function isCategory(value: string | null | undefined): value is Category {
   return (CATEGORIES as readonly string[]).includes(value);
 }
 
-function normalize(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "");
-}
-
 function firstLetter(name: string): string {
   const c = name[0]?.toUpperCase() ?? "";
   return /[A-Z]/.test(c) ? c : "#";
@@ -42,6 +35,7 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
   };
 
   const [openLetter, setOpenLetter] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [shelfCount, setShelfCount] = useState<number | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -66,33 +60,53 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
     return map;
   }, [scoped]);
 
+  // Esc closes the deepest open layer first (letter → overlay).
   useEffect(() => {
-    if (!openLetter) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenLetter(null);
+      if (e.key !== "Escape") return;
+      if (openLetter) setOpenLetter(null);
+      else if (mobileOpen) setMobileOpen(false);
     };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openLetter, mobileOpen]);
+
+  // Desktop-only: click outside the sticky nav closes the letter panel.
+  // Skipped while the mobile overlay is open (the overlay is its own full-
+  // screen surface and manages its own closing).
+  useEffect(() => {
+    if (!openLetter || mobileOpen) return;
     const onClick = (e: MouseEvent) => {
       if (!panelRef.current) return;
       if (panelRef.current.contains(e.target as Node)) return;
       setOpenLetter(null);
     };
-    document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onClick);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onClick);
-    };
-  }, [openLetter]);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [openLetter, mobileOpen]);
+
+  // Close the mobile dropdown on route change (safety net; name links also
+  // close it explicitly in their onClick).
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenLetter(null);
+  }, [pathname]);
 
   const openList = openLetter ? byLetter.get(openLetter) ?? [] : [];
 
+  const closeMobile = () => {
+    setMobileOpen(false);
+    setOpenLetter(null);
+  };
+
   return (
     <div ref={panelRef} className="sticky top-0 z-30 bg-white border-b border-black">
-      <div className="mx-auto max-w-7xl px-10 py-4 flex items-center justify-between gap-6">
+      <div className="mx-auto max-w-7xl px-4 md:px-10 py-4 flex items-center justify-between gap-4 md:gap-6">
         <Link href="/" className="text-xs uppercase tracking-[0.3em] font-medium shrink-0">
           Troves
         </Link>
 
+        {/* Desktop inline search */}
         <form action="/browse" method="get" className="hidden md:flex items-center flex-1 max-w-md mx-6">
           <input
             name="q"
@@ -107,7 +121,7 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
           </button>
         </form>
 
-        <nav className="flex items-center gap-6 text-xs uppercase tracking-[0.25em] shrink-0">
+        <nav className="flex items-center gap-4 md:gap-6 text-xs uppercase tracking-[0.25em] shrink-0">
           <Link href="/discover" className="text-[#555] hover:text-black hover:underline">
             Discover
           </Link>
@@ -123,7 +137,41 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
         </nav>
       </div>
 
-      <div className="mx-auto max-w-7xl px-10 py-2 border-t border-[#E5E5E5] flex items-center gap-6 overflow-x-auto">
+      {/* Mobile-only: persistent search bar. Focus opens the A–Z dropdown. */}
+      <div className="md:hidden px-4 py-2.5 border-t border-[#E5E5E5]">
+        <form action="/browse" method="get" className="flex items-center border-b border-black">
+          <input
+            name="q"
+            placeholder="Search architect or title"
+            onFocus={() => setMobileOpen(true)}
+            className="flex-1 min-w-0 bg-transparent px-0 py-1.5 text-sm placeholder:text-[#9A9A9A] outline-none"
+          />
+          <button
+            type="submit"
+            aria-label="Search"
+            className="shrink-0 p-1.5 -mr-1.5 text-[#111]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      {/* Desktop persistent category + alphabet row */}
+      <div className="hidden md:flex mx-auto max-w-7xl px-10 py-2 border-t border-[#E5E5E5] items-center gap-6 overflow-x-auto">
         <select
           value={category}
           onChange={(e) => {
@@ -174,8 +222,9 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
         </div>
       </div>
 
-      {openLetter && (
-        <div className="border-t border-[#E5E5E5] bg-white">
+      {/* Desktop: letter panel appears inline below the sticky nav */}
+      {openLetter && !mobileOpen && (
+        <div className="hidden md:block border-t border-[#E5E5E5] bg-white">
           <div className="mx-auto max-w-7xl px-10 py-8">
             <div className="flex items-baseline justify-between mb-6">
               <h4 className="text-5xl leading-none tracking-tight font-normal">
@@ -210,6 +259,87 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
               ))}
             </ul>
           </div>
+        </div>
+      )}
+
+      {/* Mobile dropdown: opens below the search bar when the input is focused.
+          Keeps the search bar visible/typable while the user browses A–Z. */}
+      {mobileOpen && (
+        <div className="md:hidden absolute left-0 right-0 top-full bg-white border-b border-black shadow-sm max-h-[70vh] overflow-y-auto">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-[#E5E5E5]">
+            {openLetter ? (
+              <button
+                type="button"
+                onClick={() => setOpenLetter(null)}
+                className="text-xs uppercase tracking-[0.25em] text-[#555] hover:text-black hover:underline"
+              >
+                ← A–Z
+              </button>
+            ) : (
+              <span className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+                Browse A–Z
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={closeMobile}
+              aria-label="Close"
+              className="text-2xl leading-none text-[#555] hover:text-black px-2 -mr-2"
+            >
+              ×
+            </button>
+          </div>
+
+          {openLetter === null ? (
+            <div className="px-4 py-6">
+              <div className="grid grid-cols-5 gap-x-4 gap-y-6 justify-items-center">
+                {ALPHABET.map((letter) => {
+                  const count = byLetter.get(letter)?.length ?? 0;
+                  const enabled = count > 0;
+                  return (
+                    <button
+                      key={letter}
+                      type="button"
+                      disabled={!enabled}
+                      onClick={() => setOpenLetter(letter)}
+                      className={
+                        "text-3xl font-normal leading-none transition-opacity " +
+                        (enabled
+                          ? "text-[#111] active:opacity-40"
+                          : "text-[#CCC] cursor-default")
+                      }
+                    >
+                      {letter}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <div className="px-4 py-4">
+              <div className="flex items-baseline justify-between mb-4">
+                <h4 className="text-4xl leading-none tracking-tight font-normal">
+                  {openLetter}
+                </h4>
+                <span className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+                  {openList.length} {openList.length === 1 ? "name" : "names"}
+                </span>
+              </div>
+              <ul>
+                {openList.map((entry) => (
+                  <li key={entry.name}>
+                    <Link
+                      href={`/browse?q=${encodeURIComponent(entry.name)}`}
+                      onClick={closeMobile}
+                      className="block py-3 text-base border-b border-[#E5E5E5] text-[#111]"
+                    >
+                      {entry.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       )}
     </div>

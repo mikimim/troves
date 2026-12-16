@@ -4,8 +4,9 @@ import Image from "next/image";
 import { sizedEbayImage } from "@/lib/ebay";
 import { useMemo, useState, useTransition } from "react";
 import { CATEGORIES, type Category } from "@/lib/architects";
-import type { DiscoverEntry } from "@/lib/discover";
-import { deleteEntry, updateEntry } from "./actions";
+import type { BlockedListing, DiscoverEntry } from "@/lib/discover-types";
+import { ebayLinkForEntry } from "@/lib/ebay-url";
+import { deleteEntry, unblockListing, updateEntry } from "./actions";
 
 type EditableFields = {
   category: Category;
@@ -19,7 +20,13 @@ type EditableFields = {
   currency: string;
 };
 
-export function AdminClient({ entries }: { entries: DiscoverEntry[] }) {
+export function AdminClient({
+  entries,
+  blocklist,
+}: {
+  entries: DiscoverEntry[];
+  blocklist: BlockedListing[];
+}) {
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
   const [editingName, setEditingName] = useState<string | null>(null);
@@ -86,10 +93,35 @@ export function AdminClient({ entries }: { entries: DiscoverEntry[] }) {
   };
 
   const doDelete = (name: string) => {
-    if (!confirm(`Delete "${name}" from the cache? This hides it from the sidebar + homepage until the next warmup.`)) return;
+    if (
+      !confirm(
+        `Delete "${name}" and block this listing from re-appearing on the next warmup? Unblock later from the Blocked section if you change your mind.`,
+      )
+    )
+      return;
     startTransition(async () => {
       const result = await deleteEntry(name);
-      setStatus(result.ok ? `Deleted "${name}". Refresh to update.` : "Delete failed.");
+      setStatus(
+        result.ok
+          ? `Deleted "${name}" and added to blocklist. Refresh to update.`
+          : "Delete failed.",
+      );
+    });
+  };
+
+  const doUnblock = (b: BlockedListing) => {
+    startTransition(async () => {
+      const result = await unblockListing({
+        itemId: b.itemId,
+        isbn: b.isbn,
+        titleKey: b.titleKey,
+        name: b.name,
+      });
+      setStatus(
+        result.ok
+          ? `Unblocked "${b.title}". Will be eligible again on the next warmup.`
+          : "Unblock failed.",
+      );
     });
   };
 
@@ -155,6 +187,69 @@ export function AdminClient({ entries }: { entries: DiscoverEntry[] }) {
           </p>
         )}
 
+        {blocklist.length > 0 && (
+          <details className="mb-10 border border-[#E5E5E5]" open>
+            <summary className="cursor-pointer px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] hover:bg-[#FAFAFA]">
+              Blocked listings · {blocklist.length}
+            </summary>
+            <ul>
+              {blocklist.map((b) => (
+                <li
+                  key={`${b.name}:${b.itemId ?? b.isbn ?? b.titleKey}`}
+                  className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-t border-[#E5E5E5]"
+                >
+                  <div className="col-span-3">
+                    <p className="text-sm font-medium">{b.name}</p>
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#777] font-[family-name:var(--font-mono)]">
+                      {[
+                        b.itemId && `itemId ${b.itemId}`,
+                        b.isbn && `isbn ${b.isbn}`,
+                        !b.itemId && !b.isbn && "title match (legacy)",
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  </div>
+                  <div className="col-span-7">
+                    <p className="text-sm line-clamp-1">{b.title}</p>
+                    <p className="text-[10px] text-[#777] font-[family-name:var(--font-mono)]">
+                      blocked {new Date(b.blockedAt).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <div className="col-span-2 flex gap-3 justify-end items-center">
+                    {(() => {
+                      const link = ebayLinkForEntry({
+                        url: b.url,
+                        itemId: b.itemId,
+                        title: b.title,
+                        author: null,
+                      });
+                      return link ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                        >
+                          {link.exact ? "View ↗" : "Search ↗"}
+                        </a>
+                      ) : null;
+                    })()}
+                    <button
+                      type="button"
+                      onClick={() => doUnblock(b)}
+                      disabled={isPending}
+                      className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                    >
+                      Unblock
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
         <ul className="border-t border-black">
           {filtered.map((e) => (
             <li key={e.name} className="border-b border-[#E5E5E5]">
@@ -185,10 +280,23 @@ export function AdminClient({ entries }: { entries: DiscoverEntry[] }) {
                     {[e.author, e.publisher, e.year].filter(Boolean).join(" · ")}
                   </p>
                 </div>
-                <div className="col-span-2 text-xs text-[#555] font-[family-name:var(--font-mono)]">
+                <div className="col-span-1 text-xs text-[#555] font-[family-name:var(--font-mono)]">
                   {e.isbn || "—"}
                 </div>
-                <div className="col-span-1 flex gap-3 justify-end">
+                <div className="col-span-2 flex gap-3 justify-end items-center">
+                  {(() => {
+                    const link = ebayLinkForEntry(e);
+                    return link ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                      >
+                        {link.exact ? "View ↗" : "Search ↗"}
+                      </a>
+                    ) : null;
+                  })()}
                   <button
                     type="button"
                     onClick={() => startEdit(e)}
