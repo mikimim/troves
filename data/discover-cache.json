@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:18:20.428Z",
+  "updatedAt": "2026-12-16T16:43:38.225Z",
   "entries": [
     {
       "name": "6a architects",
@@ -14471,19 +14471,6 @@
       "currency": "USD"
     },
     {
-      "name": "Luster",
-      "category": "Publications",
-      "title": "Luster : a Novel",
-      "author": "Raven Leilani",
-      "publisher": "Farrar, Straus & Giroux",
-      "year": "2020",
-      "image": "https://i.ebayimg.com/images/g/8jYAAOSwA0hhcBFD/s-l225.jpg",
-      "isbn": "037419432",
-      "slug": "luster-a-novel",
-      "price": "4.22",
-      "currency": "USD"
-    },
-    {
       "name": "Marsilio",
       "category": "Publications",
       "title": "Meditations on the Soul : Selected Letters of Marsilio Ficino",
@@ -16078,6 +16065,15 @@
       "title": "Supernormal Sleuthing Service #1: the Lost Legacy",
       "url": null,
       "blockedAt": "2026-12-16T16:18:20.413Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "037419432",
+      "titleKey": "luster a novel",
+      "name": "Luster",
+      "title": "Luster : a Novel",
+      "url": null,
+      "blockedAt": "2026-12-16T16:43:38.208Z"
     }
   ]
 }
