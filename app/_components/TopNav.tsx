@@ -139,7 +139,24 @@ export function TopNav({ architects }: { architects: readonly ArchitectEntry[] }
 
       {/* Mobile-only: persistent search bar. Focus opens the A–Z dropdown. */}
       <div className="md:hidden px-4 py-2.5 border-t border-[#E5E5E5]">
-        <form action="/browse" method="get" className="flex items-center border-b border-black">
+        <form
+          action="/browse"
+          method="get"
+          onSubmit={(e) => {
+            // Tapping the magnifier (or hitting enter) with an empty field
+            // used to submit "?q=" and land on a default search. Instead,
+            // open the A–Z dropdown so the user can pick an architect.
+            const input = e.currentTarget.elements.namedItem("q");
+            const value =
+              input instanceof HTMLInputElement ? input.value.trim() : "";
+            if (!value) {
+              e.preventDefault();
+              setMobileOpen(true);
+              input instanceof HTMLInputElement && input.focus();
+            }
+          }}
+          className="flex items-center border-b border-black"
+        >
           <input
             name="q"
             placeholder="Search architect or title"
