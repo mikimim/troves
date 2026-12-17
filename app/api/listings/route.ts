@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { searchArchitectureBooks, fetchItemDetails } from "@/lib/ebay";
+import { searchArchitectureBooks } from "@/lib/ebay";
 import { groupListings } from "@/lib/group";
-import { hashImages } from "@/lib/phash";
+import { hashAndFetchDetailsClustered } from "@/lib/pre-cluster";
 import { isPublication, listingMatchesPublication } from "@/lib/publication";
 import { readBlocklist } from "@/lib/discover";
 import { normalizeTitle } from "@/lib/normalize";
@@ -20,10 +20,9 @@ export async function GET(req: Request) {
   try {
     const queryIsPublication = isPublication(q);
     const listings = await searchArchitectureBooks(q, queryIsPublication ? 100 : 50);
-    const [phashes, details] = await Promise.all([
-      hashImages(listings.map((l) => l.image)),
-      fetchItemDetails(listings.map((l) => l.itemId)),
-    ]);
+    // Cluster by cover first; fetch details only for one representative per
+    // unique book. ~5x fewer eBay calls per live-listings load.
+    const { phashes, details } = await hashAndFetchDetailsClustered(listings);
 
     const blocklist = readBlocklist();
     const blockedItemIds = new Set(blocklist.map((b) => b.itemId).filter(Boolean) as string[]);

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { searchArchitectureBooks, fetchItemDetails } from "@/lib/ebay";
+import { searchArchitectureBooks } from "@/lib/ebay";
 import { groupListings } from "@/lib/group";
-import { hashImages } from "@/lib/phash";
+import { hashAndFetchDetailsClustered } from "@/lib/pre-cluster";
 import { isPublication, listingMatchesPublication } from "@/lib/publication";
 import { readBlocklist } from "@/lib/discover";
 import { normalizeTitle } from "@/lib/normalize";
@@ -19,10 +19,9 @@ export async function GET(req: Request) {
     const queryIsPublication = isPublication(q);
     const fetchLimit = queryIsPublication ? 100 : 50;
     const listings = await searchArchitectureBooks(q, fetchLimit);
-    const [phashes, details] = await Promise.all([
-      hashImages(listings.map((l) => l.image)),
-      fetchItemDetails(listings.map((l) => l.itemId)),
-    ]);
+    // Cluster by cover first so we only fetch details for one representative
+    // per unique book — cuts ~50 Item API calls per request down to ~10.
+    const { phashes, details } = await hashAndFetchDetailsClustered(listings);
 
     // Drop any listing that matches the admin blocklist. A listing is blocked
     // if its itemId, its ISBN (from details), or its normalized title (from
