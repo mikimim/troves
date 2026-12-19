@@ -1,18 +1,18 @@
 "use server";
 
 // Dynamic imports inside each action keep lib/discover (which uses node:fs)
-// out of Turbopack's static module graph for the client bundle. Without this,
-// AdminClient.tsx → ./actions → @/lib/discover pulls fs into the browser
-// chunk and Turbopack errors with "chunking context does not support external
-// modules". Static import of revalidatePath is fine — it's a Next.js server
-// primitive and Turbopack treats it correctly.
+// out of Turbopack's static module graph for the client bundle. Static import
+// of revalidatePath is fine — Turbopack treats Next.js server primitives
+// correctly.
 
 import { revalidatePath } from "next/cache";
 import type { DiscoverEntry } from "@/lib/discover-types";
 
 type UpdatePayload = Partial<Omit<DiscoverEntry, "name">>;
 
-export async function deleteEntry(name: string): Promise<{ ok: boolean }> {
+export async function deleteEntry(
+  name: string,
+): Promise<{ ok: boolean; title?: string }> {
   const {
     addToBlocklist,
     deleteCacheEntry,
@@ -26,7 +26,7 @@ export async function deleteEntry(name: string): Promise<{ ok: boolean }> {
   );
   if (!entry) return { ok: false };
 
-  // Block before delete, so the next warmup won't re-pick this listing.
+  // Block the book so no future warmup re-picks it.
   addToBlocklist({
     itemId: entry.itemId ?? null,
     isbn: entry.isbn ?? null,
@@ -43,7 +43,7 @@ export async function deleteEntry(name: string): Promise<{ ok: boolean }> {
     revalidatePath("/discover");
     revalidatePath("/admin");
   }
-  return { ok };
+  return { ok, title: entry.title };
 }
 
 export async function unblockListing(signature: {

@@ -26,12 +26,12 @@ export function InlineBlockButton({
   const onClick = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!confirm(`Block "${title}" (${name})?`)) return;
+    if (!confirm(`Block "${title}"?`)) return;
     startTransition(async () => {
       try {
         const result = await deleteEntry(name);
         if (!result.ok) {
-          alert(`Block failed — entry "${name}" not found in cache.`);
+          alert(`Block failed — entry not found in cache.`);
           return;
         }
         router.refresh();

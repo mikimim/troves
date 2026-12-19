@@ -94,18 +94,13 @@ export function AdminClient({
     });
   };
 
-  const doDelete = (name: string) => {
-    if (
-      !confirm(
-        `Delete "${name}" and block this listing from re-appearing on the next warmup? Unblock later from the Blocked section if you change your mind.`,
-      )
-    )
-      return;
+  const doDelete = (name: string, title: string) => {
+    if (!confirm(`Block "${title}"?`)) return;
     startTransition(async () => {
       const result = await deleteEntry(name);
       setStatus(
         result.ok
-          ? `Deleted "${name}" and added to blocklist. Refresh to update.`
+          ? `Blocked "${result.title ?? title}". Refresh to update.`
           : "Delete failed.",
       );
     });
@@ -325,7 +320,7 @@ export function AdminClient({
                   </button>
                   <button
                     type="button"
-                    onClick={() => doDelete(e.name)}
+                    onClick={() => doDelete(e.name, e.title)}
                     disabled={isPending}
                     className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
                   >

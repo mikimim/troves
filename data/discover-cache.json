@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T22:52:39.385Z",
+  "updatedAt": "2026-12-18T16:36:54.235Z",
   "entries": [
     {
       "name": "6a architects",
@@ -2378,19 +2378,6 @@
       "isbn": "021689633",
       "slug": "portmeirion",
       "price": "24.75",
-      "currency": "USD"
-    },
-    {
-      "name": "Cobe",
-      "category": "Architects",
-      "title": "In the Beginning : after Cobe and before the Big Bang",
-      "author": "John Gribbin",
-      "publisher": "Little Brown & Company",
-      "year": "1993",
-      "image": "https://i.ebayimg.com/images/g/r-AAAeSwNuBq-tUF/s-l225.jpg",
-      "isbn": "031632833",
-      "slug": "in-the-beginning-after-cobe-and-before-the-big-bang",
-      "price": "4.15",
       "currency": "USD"
     },
     {
@@ -12807,19 +12794,6 @@
       "currency": "USD"
     },
     {
-      "name": "Any",
-      "category": "Publications",
-      "title": "French Vintage Décor : Easy and Elegant Diy Projects for Any Home",
-      "author": "Jamie Lundstrom",
-      "publisher": "Page Street Publishing Company",
-      "year": "2018",
-      "image": "https://i.ebayimg.com/images/g/0oEAAeSw6gRqJMhl/s-l225.jpg",
-      "isbn": "162414542",
-      "slug": "french-d-cor-easy-and-elegant-diy-projects-for-any-home",
-      "price": "5.28",
-      "currency": "USD"
-    },
-    {
       "name": "Archibooks",
       "category": "Publications",
       "title": "Dunkerque",
@@ -12999,19 +12973,6 @@
       "isbn": null,
       "slug": "contemporary-danish-illustration",
       "price": "20.00",
-      "currency": "USD"
-    },
-    {
-      "name": "Ashgate",
-      "category": "Publications",
-      "title": "Orlando Gibbons and the Gibbons Family of Musicians",
-      "author": "John Harley",
-      "publisher": "Ashgate Publishing Limited",
-      "year": "1999",
-      "image": "https://i.ebayimg.com/images/g/TvYAAeSwFytrHcGP/s-l225.jpg",
-      "isbn": null,
-      "slug": "orlando-gibbons-and-the-gibbons-family-of-musicians",
-      "price": "55.00",
       "currency": "USD"
     },
     {
@@ -13249,32 +13210,6 @@
       "currency": "USD"
     },
     {
-      "name": "Chronicle Books",
-      "category": "Publications",
-      "title": "Anne Taintor 2027 Wall Calendar",
-      "author": "Chronicle Books",
-      "publisher": "Chronicle Books",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/yuwAAeSw3yxq08vE/s-l225.jpg",
-      "isbn": null,
-      "slug": "anne-taintor-wall-calendar",
-      "price": "17.46",
-      "currency": "USD"
-    },
-    {
-      "name": "Circa Press",
-      "category": "Publications",
-      "title": "Family Passover Haggadah",
-      "author": "Michel S. Schwartz (Design  Artwork)",
-      "publisher": "Circa Press, Inc.",
-      "year": "1999",
-      "image": "https://i.ebayimg.com/images/g/HAwAAeSwdYBqz-vd/s-l225.jpg",
-      "isbn": null,
-      "slug": "family-passover-haggadah",
-      "price": "39.99",
-      "currency": "USD"
-    },
-    {
       "name": "Cooper Hewitt",
       "category": "Publications",
       "title": "Rococo : the Continuing Curve, 1730-2008",
@@ -13405,19 +13340,6 @@
       "currency": "USD"
     },
     {
-      "name": "Dover Publications",
-      "category": "Publications",
-      "title": "Burst of Light : and Other Essays",
-      "author": "Audre. Lorde",
-      "publisher": "Dover Publications, Incorporated",
-      "year": "2017",
-      "image": "https://i.ebayimg.com/images/g/zBYAAeSwTQVrHE~q/s-l225.jpg",
-      "isbn": "048681899",
-      "slug": "burst-of-light-and-other-essays",
-      "price": "8.61",
-      "currency": "USD"
-    },
-    {
       "name": "Ediciones Asimétricas",
       "category": "Publications",
       "title": "GEGO. GEOMETRÍA IMPURA",
@@ -13483,19 +13405,6 @@
       "currency": "USD"
     },
     {
-      "name": "Editorial Blume",
-      "category": "Publications",
-      "title": "Grand Prix En Las Carreras",
-      "author": "Michael Frewin",
-      "publisher": "Editorial Blume",
-      "year": "1968",
-      "image": "https://i.ebayimg.com/images/g/MWgAAeSwFFJq~2gm/s-l225.jpg",
-      "isbn": null,
-      "slug": "grand-prix-en-las-carreras",
-      "price": "21.21",
-      "currency": "USD"
-    },
-    {
       "name": "Editorial Gustavo Gili",
       "category": "Publications",
       "title": "Santiago Calatrava",
@@ -13506,19 +13415,6 @@
       "isbn": null,
       "slug": "santiago-calatrava",
       "price": "20.20",
-      "currency": "USD"
-    },
-    {
-      "name": "Editorial Reverté",
-      "category": "Publications",
-      "title": "Los Primeros 90 Días (The First 90 Days, Updated and Expanded Edition Spanish Edition)",
-      "author": "Michael D. Watkins",
-      "publisher": "Editorial Reverté",
-      "year": "2017",
-      "image": "https://i.ebayimg.com/images/g/XL4AAeSwWtVq6Jec/s-l225.jpg",
-      "isbn": "849460661",
-      "slug": "los-primeros-90-d-as",
-      "price": "19.99",
       "currency": "USD"
     },
     {
@@ -13756,19 +13652,6 @@
       "currency": "USD"
     },
     {
-      "name": "Gibbs Smith",
-      "category": "Publications",
-      "title": "The Call of the Wild",
-      "author": "Jack London",
-      "publisher": "Gibbs Smith",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/wWQAAeSwqBRrGbCb/s-l225.jpg",
-      "isbn": "142365322",
-      "slug": "the-call-of-the-wild",
-      "price": "9.99",
-      "currency": "USD"
-    },
-    {
       "name": "Gingko Press",
       "category": "Publications",
       "title": "Juxtapoz Car Culture",
@@ -13805,19 +13688,6 @@
       "isbn": "385676108",
       "slug": "buch-meili-mailand-und-das-hochhaus-das-centro-svizzero-52-gta-verlag",
       "price": "24.79",
-      "currency": "USD"
-    },
-    {
-      "name": "Hannibal Books",
-      "category": "Publications",
-      "title": "War with Hannibal : Books Xxi-Xxx of the History of Rome from Its Foundation",
-      "author": "Titus Livy",
-      "publisher": "Penguin Publishing Group",
-      "year": "1965",
-      "image": "https://i.ebayimg.com/images/g/k54AAeSwauxqDTpc/s-l225.jpg",
-      "isbn": "014044145",
-      "slug": "war-with-hannibal-books-xxi-xxx-of-the-history-of-rome-from-its-foundation",
-      "price": "8.21",
       "currency": "USD"
     },
     {
@@ -13899,19 +13769,6 @@
       "currency": "USD"
     },
     {
-      "name": "Historic England",
-      "category": "Publications",
-      "title": "Historic England: Bath : Unique Images from the Archives of Historic England",
-      "author": "Simon Mcneill-Ritchie",
-      "publisher": "Amberley Publishing",
-      "year": "2017",
-      "image": "https://i.ebayimg.com/images/g/Ed8AAOSwyHNf~bR5/s-l225.jpg",
-      "isbn": "144567606",
-      "slug": "historic-england-bath-unique-images-from-the-archives-of-historic-england",
-      "price": "16.72",
-      "currency": "USD"
-    },
-    {
       "name": "Hochparterre",
       "category": "Publications",
       "title": "Buch: St. Gallen baut, Huber, Werner, 2014, Edition Hochparterre, sehr gut",
@@ -13935,19 +13792,6 @@
       "isbn": "882031100",
       "slug": "lexicon-abbreviaturarum-dizionario-di-abbreviature-latine-ed-ita",
       "price": "99.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Horizon Press",
-      "category": "Publications",
-      "title": "Those Drinking Days: Myself and Other Writers",
-      "author": "Donald Newlove",
-      "publisher": "Horizon Press",
-      "year": "1981",
-      "image": "https://i.ebayimg.com/images/g/heEAAeSw~9FrEBKI/s-l225.jpg",
-      "isbn": null,
-      "slug": "those-drinking-days-myself-and-other-writers",
-      "price": "28.00",
       "currency": "USD"
     },
     {
@@ -14237,19 +14081,6 @@
       "currency": "USD"
     },
     {
-      "name": "Marsilio",
-      "category": "Publications",
-      "title": "Meditations on the Soul : Selected Letters of Marsilio Ficino",
-      "author": "Clement Salaman",
-      "publisher": "Inner Traditions International, The Limited",
-      "year": "1997",
-      "image": "https://i.ebayimg.com/images/g/AskAAeSwIqNrIQIM/s-l225.jpg",
-      "isbn": "089281658",
-      "slug": "meditations-on-the-soul-selected-letters-of-marsilio-ficino",
-      "price": "5.96",
-      "currency": "USD"
-    },
-    {
       "name": "MAXXI",
       "category": "Publications",
       "title": "Zaha Hadid Architects. MAXXI",
@@ -14354,19 +14185,6 @@
       "currency": "USD"
     },
     {
-      "name": "Nikkei BP",
-      "category": "Publications",
-      "title": "Koseicho Taishitsu ni Naru",
-      "author": "Nikkei BP",
-      "publisher": "Nikkei BP",
-      "year": "2025",
-      "image": "https://i.ebayimg.com/images/g/iVgAAeSwDlFrHyWP/s-l225.jpg",
-      "isbn": "429620971",
-      "slug": "koseicho-taishitsu-ni-naru",
-      "price": "42.83",
-      "currency": "USD"
-    },
-    {
       "name": "Officina Edizioni",
       "category": "Publications",
       "title": "ERWIN PISCATOR",
@@ -14377,32 +14195,6 @@
       "isbn": null,
       "slug": "erwin-piscator",
       "price": "40.50",
-      "currency": "USD"
-    },
-    {
-      "name": "Orfeu Negro",
-      "category": "Publications",
-      "title": "Orfeu Negro",
-      "author": null,
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/gOYAAOSw0aBkZ1Ho/s-l225.jpg",
-      "isbn": null,
-      "slug": "orfeu-negro",
-      "price": "17.08",
-      "currency": "USD"
-    },
-    {
-      "name": "Orion Press",
-      "category": "Publications",
-      "title": "Songs of Innocence and Experience",
-      "author": "William Blake",
-      "publisher": "Orion Press",
-      "year": "1967",
-      "image": "https://i.ebayimg.com/images/g/oawAAeSwICVp~M6i/s-l225.jpg",
-      "isbn": null,
-      "slug": "songs-of-innocence-and-experience",
-      "price": "55.99",
       "currency": "USD"
     },
     {
@@ -14429,19 +14221,6 @@
       "isbn": "981245470",
       "slug": "universality",
       "price": "80.00",
-      "currency": "USD"
-    },
-    {
-      "name": "Pallas Athene",
-      "category": "Publications",
-      "title": "In the Kitchens of Castile",
-      "author": "Gijs Van Hensbergen",
-      "publisher": "Pallas Athene",
-      "year": "2003",
-      "image": "https://i.ebayimg.com/images/g/wQgAAeSwf2lp2yNL/s-l225.jpg",
-      "isbn": "187342904",
-      "slug": "in-the-kitchens-of-castile",
-      "price": "9.01",
       "currency": "USD"
     },
     {
@@ -14585,32 +14364,6 @@
       "isbn": null,
       "slug": "the-italian-cinema",
       "price": "45.47",
-      "currency": "USD"
-    },
-    {
-      "name": "Praxis",
-      "category": "Publications",
-      "title": "Praxis Core Study Guide 2024-2025: 5 Full-Length Practice Tests,",
-      "author": "Bowling, Matthew",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/bqoAAOSwjStmmF4M/s-l225.jpg",
-      "isbn": "151672421",
-      "slug": "praxis-core-study-guide-5-full-length-practice-tests",
-      "price": "8.47",
-      "currency": "USD"
-    },
-    {
-      "name": "Preservation Press",
-      "category": "Publications",
-      "title": "Assorted",
-      "author": "Various Contributors",
-      "publisher": "The Preservation Press",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/F~UAAeSw95dqxoZp/s-l225.jpg",
-      "isbn": null,
-      "slug": "assorted",
-      "price": "19.99",
       "currency": "USD"
     },
     {
@@ -14796,19 +14549,6 @@
       "currency": "USD"
     },
     {
-      "name": "Routledge",
-      "category": "Publications",
-      "title": "Actor Prepares",
-      "author": "Constantin Stanislavski",
-      "publisher": "Routledge",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/gEQAAeSwBzFrHofW/s-l225.jpg",
-      "isbn": "087830001",
-      "slug": "actor-prepares",
-      "price": "8.47",
-      "currency": "USD"
-    },
-    {
       "name": "Ruby Press",
       "category": "Publications",
       "title": "the Materials Book",
@@ -14900,19 +14640,6 @@
       "currency": "USD"
     },
     {
-      "name": "Skira",
-      "category": "Publications",
-      "title": "Add \"Genieve Figgis\"",
-      "author": "Skira Rizzoli",
-      "publisher": "Skira Rizzoli",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/A6kAAeSwcKBrAfLE/s-l225.jpg",
-      "isbn": "084786064",
-      "slug": "add-genieve-figgis",
-      "price": "175.00",
-      "currency": "USD"
-    },
-    {
       "name": "Source Books in Architecture",
       "category": "Publications",
       "title": "Morphosis- Diamond Ranch High School : Source Books in Architecture",
@@ -14988,19 +14715,6 @@
       "isbn": "193410569",
       "slug": "solution-239-246-finland-the-welfare-game",
       "price": "7.88",
-      "currency": "USD"
-    },
-    {
-      "name": "Stichting Kunstboek",
-      "category": "Publications",
-      "title": "International Floral Art 2016/2017",
-      "author": "Stichting Kunstboek",
-      "publisher": "Stichting Kunstboek",
-      "year": "2016",
-      "image": "https://i.ebayimg.com/images/g/8jYAAeSwOAhrAgGg/s-l225.jpg",
-      "isbn": null,
-      "slug": "international-floral-art",
-      "price": "15.00",
       "currency": "USD"
     },
     {
@@ -15082,19 +14796,6 @@
       "currency": "USD"
     },
     {
-      "name": "Thames & Hudson Australia",
-      "category": "Publications",
-      "title": "Cosmic Numerology: How to Harness Your Full Potential Using the P",
-      "author": "King, Jenn",
-      "publisher": "Thames & Hudson Australia",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/Y9gAAeSwbZNol7iS/s-l225.jpg",
-      "isbn": "176076247",
-      "slug": "cosmic-numerology-how-to-harness-your-full-potential-using-the-p",
-      "price": "11.39",
-      "currency": "USD"
-    },
-    {
       "name": "The Monacelli Press",
       "category": "Publications",
       "title": "Living Traditions : Interiors by Matthew Patrick Smyth",
@@ -15105,19 +14806,6 @@
       "isbn": null,
       "slug": "living-traditions-interiors-by-matthew-patrick-smyth",
       "price": "25.00",
-      "currency": "USD"
-    },
-    {
-      "name": "Thresholds",
-      "category": "Publications",
-      "title": "Thresholds : How to Thrive Through Life's Transitions to Live Fearlessly and Regret-Free",
-      "author": "Sherre Hirsch",
-      "publisher": "Potter/Ten SPEED/Harmony/Rodale",
-      "year": "2015",
-      "image": "https://i.ebayimg.com/images/g/NKkAAOSwstJZQVUY/s-l225.jpg",
-      "isbn": "030759083",
-      "slug": "thresholds-how-to-thrive-through-life-s-transitions-to-live-fearlessly-and-regre",
-      "price": "5.03",
       "currency": "USD"
     },
     {
@@ -15199,45 +14887,6 @@
       "currency": "USD"
     },
     {
-      "name": "Universe Publishing",
-      "category": "Publications",
-      "title": "Spanish Splendor",
-      "author": "Roberto Schezen, Universe Publishing Staff",
-      "publisher": "Universe Publishing",
-      "year": "1995",
-      "image": "https://i.ebayimg.com/images/g/iukAAeSwZl5qUfL5/s-l225.jpg",
-      "isbn": "078930013",
-      "slug": "spanish-splendor",
-      "price": "21.77",
-      "currency": "USD"
-    },
-    {
-      "name": "University of California Press",
-      "category": "Publications",
-      "title": "Henry VIII",
-      "author": "J. J. Scarisbrick",
-      "publisher": "University of California Press",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/L7MAAeSw6VRrIgAb/s-l225.jpg",
-      "isbn": null,
-      "slug": "henry-viii",
-      "price": "8.99",
-      "currency": "USD"
-    },
-    {
-      "name": "University of Chicago Press",
-      "category": "Publications",
-      "title": "Journal Of Law And Courts",
-      "author": "Various",
-      "publisher": "University of Chicago Press",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/VWYAAeSw-XNoXtV8/s-l225.jpg",
-      "isbn": null,
-      "slug": "journal-of-law-and-courts",
-      "price": "6.74",
-      "currency": "USD"
-    },
-    {
       "name": "University of Minnesota Press",
       "category": "Publications",
       "title": "Manifestly Haraway",
@@ -15248,19 +14897,6 @@
       "isbn": "081665048",
       "slug": "manifestly-haraway",
       "price": "5.78",
-      "currency": "USD"
-    },
-    {
-      "name": "University of Pennsylvania Press",
-      "category": "Publications",
-      "title": "The Philadelphia Negro",
-      "author": "W. E. B. Du Bois",
-      "publisher": "University of Pennsylvania Press",
-      "year": "1996",
-      "image": "https://i.ebayimg.com/images/g/0FYAAeSwxIFrFAmK/s-l225.jpg",
-      "isbn": "081221573",
-      "slug": "the-philadelphia-negro",
-      "price": "11.04",
       "currency": "USD"
     },
     {
@@ -15287,19 +14923,6 @@
       "isbn": null,
       "slug": "being-public-how-art-creates-the-public",
       "price": "20.00",
-      "currency": "USD"
-    },
-    {
-      "name": "Van Nostrand Reinhold",
-      "category": "Publications",
-      "title": "Jade",
-      "author": "Roger Keverne",
-      "publisher": "Van Nostrand Reinhold",
-      "year": "1991",
-      "image": "https://i.ebayimg.com/images/g/dVoAAeSw5mFrIORg/s-l225.jpg",
-      "isbn": "044230847",
-      "slug": "jade",
-      "price": "24.99",
       "currency": "USD"
     },
     {
@@ -15342,19 +14965,6 @@
       "currency": "USD"
     },
     {
-      "name": "Verso",
-      "category": "Publications",
-      "title": "Jo Verso's Complete Cross Stitch Course",
-      "author": "Jo Verso",
-      "publisher": "Reader's Digest Association, Incorporated, T.H.E.",
-      "year": "1997",
-      "image": "https://i.ebayimg.com/images/g/c0sAAOSw3UpmncSt/s-l225.jpg",
-      "isbn": "089577943",
-      "slug": "jo-verso-s-complete-cross-stitch-course",
-      "price": "3.40",
-      "currency": "USD"
-    },
-    {
       "name": "Viction:ary",
       "category": "Publications",
       "title": "viction:ary Tattoo Icons Dictionary 3 gebunden Englisch Buch mit Schuber",
@@ -15378,19 +14988,6 @@
       "isbn": null,
       "slug": "nike-form-follows-motion",
       "price": "59.00",
-      "currency": "USD"
-    },
-    {
-      "name": "W. W. Norton",
-      "category": "Publications",
-      "title": "Lot",
-      "author": "Patrick O'Brian",
-      "publisher": "W. W. Norton & Company",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/xC8AAeSwm7NrIbem/s-l225.jpg",
-      "isbn": null,
-      "slug": "lot",
-      "price": "29.99",
       "currency": "USD"
     },
     {
@@ -15430,19 +15027,6 @@
       "isbn": null,
       "slug": "charles-moore",
       "price": "32.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Yale University Press",
-      "category": "Publications",
-      "title": "Collected Studies on the Pathology of War Gas Poisoning",
-      "author": "Yale University Press, Publisher, Department of Pathology, Bacteriology, Medical Science Sec ....",
-      "publisher": "Yale University Press",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/nugAAeSws41pJFfC/s-l225.jpg",
-      "isbn": null,
-      "slug": "collected-studies-on-the-pathology-of-war-gas-poisoning",
-      "price": "59.00",
       "currency": "USD"
     },
     {
@@ -15998,6 +15582,294 @@
       "title": "Labios de cristal Spanish Edition Selene Ortega",
       "url": null,
       "blockedAt": "2026-12-16T22:52:39.369Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "151672421",
+      "titleKey": "praxis core study guide 5 full length practice tests",
+      "name": "Praxis",
+      "title": "Praxis Core Study Guide 2024-2025: 5 Full-Length Practice Tests,",
+      "url": null,
+      "blockedAt": "2026-12-17T00:19:14.918Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "family passover haggadah",
+      "name": "Circa Press",
+      "title": "Family Passover Haggadah",
+      "url": null,
+      "blockedAt": "2026-12-17T00:19:22.580Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "014044145",
+      "titleKey": "war with hannibal books xxi xxx of the history of rome from its foundation",
+      "name": "Hannibal Books",
+      "title": "War with Hannibal : Books Xxi-Xxx of the History of Rome from Its Foundation",
+      "url": null,
+      "blockedAt": "2026-12-17T00:20:01.328Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "849460661",
+      "titleKey": "los primeros 90 d as",
+      "name": "Editorial Reverté",
+      "title": "Los Primeros 90 Días (The First 90 Days, Updated and Expanded Edition Spanish Edition)",
+      "url": null,
+      "blockedAt": "2026-12-17T00:20:08.886Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "162414542",
+      "titleKey": "french d cor easy and elegant diy projects for any home",
+      "name": "Any",
+      "title": "French Vintage Décor : Easy and Elegant Diy Projects for Any Home",
+      "url": null,
+      "blockedAt": "2026-12-17T00:20:20.434Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "journal of law and courts",
+      "name": "University of Chicago Press",
+      "title": "Journal Of Law And Courts",
+      "url": null,
+      "blockedAt": "2026-12-17T00:23:20.005Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "lot",
+      "name": "W. W. Norton",
+      "title": "Lot",
+      "url": null,
+      "blockedAt": "2026-12-17T00:24:06.786Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "orlando gibbons and the gibbons family of musicians",
+      "name": "Ashgate",
+      "title": "Orlando Gibbons and the Gibbons Family of Musicians",
+      "url": null,
+      "blockedAt": "2026-12-17T00:24:32.484Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "collected studies on the pathology of war gas poisoning",
+      "name": "Yale University Press",
+      "title": "Collected Studies on the Pathology of War Gas Poisoning",
+      "url": null,
+      "blockedAt": "2026-12-17T00:25:03.104Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "anne taintor wall calendar",
+      "name": "Chronicle Books",
+      "title": "Anne Taintor 2027 Wall Calendar",
+      "url": null,
+      "blockedAt": "2026-12-17T00:25:15.290Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "grand prix en las carreras",
+      "name": "Editorial Blume",
+      "title": "Grand Prix En Las Carreras",
+      "url": null,
+      "blockedAt": "2026-12-17T00:28:53.934Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "142365322",
+      "titleKey": "the call of the wild",
+      "name": "Gibbs Smith",
+      "title": "The Call of the Wild",
+      "url": null,
+      "blockedAt": "2026-12-17T00:28:59.650Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "048681899",
+      "titleKey": "burst of light and other essays",
+      "name": "Dover Publications",
+      "title": "Burst of Light : and Other Essays",
+      "url": null,
+      "blockedAt": "2026-12-17T00:29:41.278Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "044230847",
+      "titleKey": "jade",
+      "name": "Van Nostrand Reinhold",
+      "title": "Jade",
+      "url": null,
+      "blockedAt": "2026-12-17T00:31:53.590Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "031632833",
+      "titleKey": "in the beginning after cobe and before the big bang",
+      "name": "Cobe",
+      "title": "In the Beginning : after Cobe and before the Big Bang",
+      "url": null,
+      "blockedAt": "2026-12-17T00:37:12.777Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "081221573",
+      "titleKey": "the philadelphia negro",
+      "name": "University of Pennsylvania Press",
+      "title": "The Philadelphia Negro",
+      "url": null,
+      "blockedAt": "2026-12-17T00:41:43.751Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "089577943",
+      "titleKey": "jo verso s complete cross stitch course",
+      "name": "Verso",
+      "title": "Jo Verso's Complete Cross Stitch Course",
+      "url": null,
+      "blockedAt": "2026-12-18T16:17:54.400Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "henry viii",
+      "name": "University of California Press",
+      "title": "Henry VIII",
+      "url": null,
+      "blockedAt": "2026-12-18T16:31:35.103Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "078930013",
+      "titleKey": "spanish splendor",
+      "name": "Universe Publishing",
+      "title": "Spanish Splendor",
+      "url": null,
+      "blockedAt": "2026-12-18T16:31:37.424Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "030759083",
+      "titleKey": "thresholds how to thrive through life s transitions to live fearlessly and regret free",
+      "name": "Thresholds",
+      "title": "Thresholds : How to Thrive Through Life's Transitions to Live Fearlessly and Regret-Free",
+      "url": null,
+      "blockedAt": "2026-12-18T16:31:45.569Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "176076247",
+      "titleKey": "cosmic numerology how to harness your full potential using the p",
+      "name": "Thames & Hudson Australia",
+      "title": "Cosmic Numerology: How to Harness Your Full Potential Using the P",
+      "url": null,
+      "blockedAt": "2026-12-18T16:31:49.758Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "international floral art",
+      "name": "Stichting Kunstboek",
+      "title": "International Floral Art 2016/2017",
+      "url": null,
+      "blockedAt": "2026-12-18T16:32:03.218Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "084786064",
+      "titleKey": "add genieve figgis",
+      "name": "Skira",
+      "title": "Add \"Genieve Figgis\"",
+      "url": null,
+      "blockedAt": "2026-12-18T16:32:33.795Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "087830001",
+      "titleKey": "actor prepares",
+      "name": "Routledge",
+      "title": "Actor Prepares",
+      "url": null,
+      "blockedAt": "2026-12-18T16:32:59.199Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "assorted",
+      "name": "Preservation Press",
+      "title": "Assorted",
+      "url": null,
+      "blockedAt": "2026-12-18T16:34:26.422Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "187342904",
+      "titleKey": "in the kitchens of castile",
+      "name": "Pallas Athene",
+      "title": "In the Kitchens of Castile",
+      "url": null,
+      "blockedAt": "2026-12-18T16:34:55.617Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "songs of innocence and experience",
+      "name": "Orion Press",
+      "title": "Songs of Innocence and Experience",
+      "url": null,
+      "blockedAt": "2026-12-18T16:35:13.355Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "orfeu negro",
+      "name": "Orfeu Negro",
+      "title": "Orfeu Negro",
+      "url": null,
+      "blockedAt": "2026-12-18T16:35:20.311Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "429620971",
+      "titleKey": "koseicho taishitsu ni naru",
+      "name": "Nikkei BP",
+      "title": "Koseicho Taishitsu ni Naru",
+      "url": null,
+      "blockedAt": "2026-12-18T16:35:39.321Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "089281658",
+      "titleKey": "meditations on the soul selected letters of marsilio ficino",
+      "name": "Marsilio",
+      "title": "Meditations on the Soul : Selected Letters of Marsilio Ficino",
+      "url": null,
+      "blockedAt": "2026-12-18T16:36:02.171Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "those drinking days myself and other writers",
+      "name": "Horizon Press",
+      "title": "Those Drinking Days: Myself and Other Writers",
+      "url": null,
+      "blockedAt": "2026-12-18T16:36:48.110Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "144567606",
+      "titleKey": "historic england bath unique images from the archives of historic england",
+      "name": "Historic England",
+      "title": "Historic England: Bath : Unique Images from the Archives of Historic England",
+      "url": null,
+      "blockedAt": "2026-12-18T16:36:54.218Z"
     }
   ]
 }
