@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T02:31:18.935Z",
+  "updatedAt": "2026-12-20T02:51:31.956Z",
   "entries": [
     {
       "name": "6a architects",
@@ -2690,19 +2690,6 @@
       "isbn": null,
       "slug": "el-croquis",
       "price": "150.00",
-      "currency": "USD"
-    },
-    {
-      "name": "David Harvey",
-      "category": "Theorists, Critics & Historians",
-      "title": "Spaces of Global Capitalism : a Theory of Uneven Geographical Development",
-      "author": "David Harvey",
-      "publisher": "Verso Books",
-      "year": "2006",
-      "image": "https://i.ebayimg.com/images/g/WhIAAeSwo29qx3r8/s-l225.jpg",
-      "isbn": "184467550",
-      "slug": "spaces-of-global-capitalism-a-theory-of-uneven-geographical-development",
-      "price": "5.03",
       "currency": "USD"
     },
     {
@@ -6944,19 +6931,6 @@
       "currency": "USD"
     },
     {
-      "name": "Li Xiaodong",
-      "category": "Architects",
-      "title": "Modern Emergency Management – Jie Cao, Xiaodong Zhu, He Han, Li Zhu",
-      "author": null,
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/V~YAAeSw8XZrHDkq/s-l225.jpg",
-      "isbn": "981105719",
-      "slug": "modern-emergency-management-jie-cao-xiaodong-zhu-he-han-li-zhu",
-      "price": "201.94",
-      "currency": "USD"
-    },
-    {
       "name": "Liam Gillick",
       "category": "Artists",
       "title": "Liam Gillick: Half a Complex",
@@ -7750,19 +7724,6 @@
       "currency": "USD"
     },
     {
-      "name": "Marshall Berman",
-      "category": "Theorists, Critics & Historians",
-      "title": "Adventures in Marxism",
-      "author": "Marshall Berman",
-      "publisher": "Verso Books",
-      "year": "2001",
-      "image": "https://i.ebayimg.com/images/g/xjgAAeSw3c5qpnZM/s-l225.jpg",
-      "isbn": "185984309",
-      "slug": "adventures-in-marxism",
-      "price": "11.69",
-      "currency": "USD"
-    },
-    {
       "name": "Marshall McLuhan",
       "category": "Theorists, Critics & Historians",
       "title": "Mechanical Bride",
@@ -8049,19 +8010,6 @@
       "currency": "USD"
     },
     {
-      "name": "Metabolism",
-      "category": "Collectives & Movements",
-      "title": "Guide",
-      "author": "Ben Azadi",
-      "publisher": "Hay House Inc",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/qIcAAeSwDSJpLVkw/s-l225.jpg",
-      "isbn": null,
-      "slug": "guide",
-      "price": "9.98",
-      "currency": "USD"
-    },
-    {
       "name": "Michael Asher",
       "category": "Artists",
       "title": "Public Knowledge : Selected Writings by Michael Asher",
@@ -8163,19 +8111,6 @@
       "isbn": null,
       "slug": "roto-architecture-still-points",
       "price": "20.32",
-      "currency": "USD"
-    },
-    {
-      "name": "Michael Scott",
-      "category": "Architects",
-      "title": "Entertaining",
-      "author": "Michael Scott",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/LzYAAeSwu1Jqw6Rl/s-l225.jpg",
-      "isbn": "051754419",
-      "slug": "entertaining",
-      "price": "22.97",
       "currency": "USD"
     },
     {
@@ -9037,19 +8972,6 @@
       "currency": "USD"
     },
     {
-      "name": "Patterson Associates",
-      "category": "Architects",
-      "title": "The Philosophy of William Ellery Channing",
-      "author": "Robert Lee Patterson",
-      "publisher": "Bookman Associates",
-      "year": "1952",
-      "image": "https://i.ebayimg.com/images/g/oYIAAeSwv9NpERNn/s-l225.jpg",
-      "isbn": null,
-      "slug": "the-philosophy-of-william-ellery-channing",
-      "price": "9.99",
-      "currency": "USD"
-    },
-    {
       "name": "Paul Andreu",
       "category": "Architects",
       "title": "The Cross-Channel Terminal",
@@ -9570,19 +9492,6 @@
       "currency": "USD"
     },
     {
-      "name": "Pierre Koenig",
-      "category": "Architects",
-      "title": "Bolt Action: Armies of France: Third Edition",
-      "author": "Warlord Games",
-      "publisher": "Bloomsbury Publishing",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/UvAAAeSwCchqssR8/s-l225.jpg",
-      "isbn": "147286411",
-      "slug": "bolt-action-armies-of-france",
-      "price": "34.00",
-      "currency": "USD"
-    },
-    {
       "name": "Piet Blom",
       "category": "Architects",
       "title": "PIET BLOM",
@@ -9697,19 +9606,6 @@
       "isbn": "185669250",
       "slug": "contested-symmetries-the-architecture-of-preston-scott-cohen",
       "price": "44.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Public Works",
-      "category": "Collectives & Movements",
-      "title": "Follow image 2 to get 20% off",
-      "author": "Andrea C. Dawson",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/0MoAAeSwUmdrHFAN/s-l225.jpg",
-      "isbn": "899758740",
-      "slug": "follow-image-2-to-get-20-off",
-      "price": "21.55",
       "currency": "USD"
     },
     {
@@ -10324,19 +10220,6 @@
       "currency": "USD"
     },
     {
-      "name": "Robin Evans",
-      "category": "Theorists, Critics & Historians",
-      "title": "Sun Gods in Exile: Secrets of the Dzopa of Tibet Karyl Robin-Evan",
-      "author": "See description",
-      "publisher": "God",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/-tkAAeSwllxq-0gP/s-l225.jpg",
-      "isbn": "072217417",
-      "slug": "sun-gods-in-exile-secrets-of-the-dzopa-of-tibet-karyl-robin-evan",
-      "price": "289.99",
-      "currency": "USD"
-    },
-    {
       "name": "Rocco Yim",
       "category": "Architects",
       "title": "Rocco Yim",
@@ -10659,19 +10542,6 @@
       "isbn": "031639660",
       "slug": "white-road",
       "price": "4.96",
-      "currency": "USD"
-    },
-    {
-      "name": "Sarah Wigglesworth",
-      "category": "Architects",
-      "title": "Smith Wigglesworth: The Power Of Faith",
-      "author": "WIGGLESWORTH SM",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/YqwAAeSwpGlol~Pi/s-l225.jpg",
-      "isbn": "088368608",
-      "slug": "smith-wigglesworth-the-power-of-faith",
-      "price": "5.79",
       "currency": "USD"
     },
     {
@@ -11114,19 +10984,6 @@
       "isbn": "190615587",
       "slug": "stanton-williams",
       "price": "25.99",
-      "currency": "USD"
-    },
-    {
-      "name": "Stefan Antoni",
-      "category": "Architects",
-      "title": "Muslim Family's Chair for the Pope : a True Story from Bosnia and Herzegovina",
-      "author": "Stefan Salinas",
-      "publisher": "Camelopardalis",
-      "year": "2017",
-      "image": "https://i.ebayimg.com/images/g/u1wAAeSw0lVrHo6c/s-l225.jpg",
-      "isbn": "099860880",
-      "slug": "muslim-family-s-chair-for-the-pope-a-true-story-from-bosnia-and-herzegovina",
-      "price": "5.93",
       "currency": "USD"
     },
     {
@@ -13106,19 +12963,6 @@
       "currency": "USD"
     },
     {
-      "name": "Casabella",
-      "category": "Publications",
-      "title": "Casabella",
-      "author": "J. S. Thomas",
-      "publisher": "CreateSpace",
-      "year": "2013",
-      "image": "https://i.ebayimg.com/images/g/4xcAAOSwMQBfhWAB/s-l225.jpg",
-      "isbn": "149108816",
-      "slug": "casabella",
-      "price": "12.38",
-      "currency": "USD"
-    },
-    {
       "name": "Centre Pompidou",
       "category": "Publications",
       "title": "50 Chefs-d'Œuvre des Collections Modernes du Centre Pompidou",
@@ -15073,21 +14917,6 @@
       "url": "https://www.ebay.com/itm/275125028882?_skw=Absalon&hash=item400ebac812:g:2v8AAOSwoxJh6G0X"
     },
     {
-      "name": "Adam Khan",
-      "category": "Architects",
-      "title": "Secret of the Himalayas",
-      "author": "Adam Gidwitz, Hena Khan",
-      "publisher": "Penguin Young Readers Group",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/k94AAeSwa6JrJnOJ/s-l225.jpg",
-      "isbn": "073523147",
-      "slug": "secret-of-the-himalayas",
-      "price": "4.95",
-      "currency": "USD",
-      "itemId": "v1|406805681838|0",
-      "url": "https://www.ebay.com/itm/406805681838?_skw=Adam+Khan&hash=item5eb78216ae:g:k94AAeSwa6JrJnOJ"
-    },
-    {
       "name": "Alexey Brodovitch",
       "category": "Designers",
       "title": "Alexey Brodovitch: Astonish Me",
@@ -15131,21 +14960,6 @@
       "currency": "USD",
       "itemId": "v1|143515363867|0",
       "url": "https://www.ebay.com/itm/143515363867?_skw=Ant+Farm&hash=item216a2eaa1b:g:1CwAAOSw6YtZORXt&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJQcCMIsvWpV7kzMAcRfS6RJASgktDLXyevA1A52iZZQZc8IRE%2FZ0R9OyqsrbUCAowNDGcgbxumFL%2BX3odlcGF23Rr0xVEraDGHC6EGjd4oK8z%2BMBBzXSWtnqrYnjlVgSOOZreAThtZC0dS8hFCcocgdKTc5C4pAHtoCg6jWo%2FjMSfh%2Fd2UxV0ouqoWTIkvl4k5%2FsLFroNhpxrWLXYg3EfdipAXvrMeJly%2BxLuRm3htwbb%2FUNcrwq4o72Tj6%2FY%2FY1IKTV1r3vZoYrD2IHUFj9swTEZND%2Bj%2F5PjF2FvzNWWv3g%3D%3D"
-    },
-    {
-      "name": "Anthony McCall",
-      "category": "Artists",
-      "title": "Holocaust",
-      "author": "Anthony McCall",
-      "publisher": "Pocket Books",
-      "year": "1968",
-      "image": "https://i.ebayimg.com/images/g/vl4AAeSwWl9qSX5L/s-l225.jpg",
-      "isbn": null,
-      "slug": "holocaust",
-      "price": "3.45",
-      "currency": "USD",
-      "itemId": "v1|840155159108|0",
-      "url": "https://www.ebay.com/itm/840155159108?_skw=Anthony+McCall&hash=itemc39d265a44:g:vl4AAeSwWl9qSX5L"
     },
     {
       "name": "ARM Architecture",
@@ -15298,21 +15112,6 @@
       "url": "https://www.ebay.com/itm/227567675347?_skw=Circa+Press&hash=item34fc1727d3:g:HAwAAeSwdYBqz-vd&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiK%2F1BIhxPKszWC6a6mHsWNsY8NNZNzHnvUmW0wTkFi5rbCQ4O26leYADl9%2BTgVbUNQV%2BR7lwwsfcLUfEu%2Fe4MLyqu5%2B96X15prpRIDxAwUpnoIh5gHjLHiRsbASc%2BPrBIKBsm53bhYbG1VTLxvFYvzOu60J36Dlc2bEpMicyBgTL%2FfcbOeI7baS432shNGamxs9phxK4qQALiV0nugqbQJvqFyiUb9LEnV%2FueHBSpHp2tsuEjfSjyb14EPbevmQPdwNV6F3IDxvYFOnhegoHI%2Fd1uvk0bvSsCKWIGTF5XOAOg%3D%3D"
     },
     {
-      "name": "Cobe",
-      "category": "Architects",
-      "title": "Stay Close Doubleday Large Print Home Library Edition Harlan Cobe",
-      "author": "Harlan Coben",
-      "publisher": null,
-      "year": "2012",
-      "image": "https://i.ebayimg.com/images/g/a5gAAeSweq5pVV4u/s-l225.jpg",
-      "isbn": "161793707",
-      "slug": "stay-close-doubleday-home-library-harlan-cobe",
-      "price": "6.83",
-      "currency": "USD",
-      "itemId": "v1|227154481674|0",
-      "url": "https://www.ebay.com/itm/227154481674?_skw=Cobe&hash=item34e376520a:g:a5gAAeSweq5pVV4u"
-    },
-    {
       "name": "Dan Wood",
       "category": "Architects",
       "title": "Study Guide For: Wood and Wood: The World Of Psychology: Fourth E",
@@ -15386,21 +15185,6 @@
       "currency": "USD",
       "itemId": "v1|900105219024|0",
       "url": "https://www.ebay.com/itm/900105219024?_skw=Editorial+Blume&hash=itemd19273abd0:g:MWgAAeSwFFJq~2gm"
-    },
-    {
-      "name": "Editorial Reverté",
-      "category": "Publications",
-      "title": "Humanocracia (Humanocracy, Spanish Edition) : Creando Organizaciones Tan Increíbles Como Las Personas Que Las Componen",
-      "author": "Gary Hamel",
-      "publisher": "Editorial Reverté",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/7HYAAeSwAT1rJsTg/s-l225.jpg",
-      "isbn": "841796345",
-      "slug": "humanocracia-creando-organizaciones-tan-incre-bles-como-las-personas-que-las-com",
-      "price": "6.22",
-      "currency": "USD",
-      "itemId": "v1|198575932715|0",
-      "url": "https://www.ebay.com/itm/198575932715?_skw=Editorial+Revert%C3%A9&hash=item2e3c0c452b:g:7HYAAeSwAT1rJsTg"
     },
     {
       "name": "Elizabeth Plater-Zyberk",
@@ -15808,21 +15592,6 @@
       "url": "https://www.ebay.com/itm/257899409156?_skw=Kenya+Hara&hash=item3c0c00af04:g:BssAAeSwX25rIWU4"
     },
     {
-      "name": "Kuldip Singh",
-      "category": "Architects",
-      "title": "Folk Medicine of Himalaya",
-      "author": "Kuldip Singh Gulia",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/~XwAAOSwMyVnfRjx/s-l225.jpg",
-      "isbn": null,
-      "slug": "folk-medicine-of-himalaya",
-      "price": "25.84",
-      "currency": "USD",
-      "itemId": "v1|146319633117|0",
-      "url": "https://www.ebay.com/itm/146319633117?_skw=Kuldip+Singh&hash=item2211546add:g:~XwAAOSwMyVnfRjx&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLeZ3sHrhmXX381zlGBt33Eswm4FVjYgYATJF9dzEdc%2BDFgsZ%2Fh%2FheiQ1HvpoOq9%2BaZUh%2FM55axWuKQI%2FaybTcshyFMXUrMQmciqYaSq2j9HgfLRpuXCo%2FqXfRxUoIeuOOFvQyLuMZTkxX7lqYCCmyCBNEmVx7Pix3djtd%2BYZVZZvu4oBjMgMDazDV9y%2BJhNR3G7OmcDOCNOOyUn4%2BaHvMoWv1K56nL1wXH3a2O3LdVJYhf7i8eOq%2BoanyK1O49SU3ad068ijiPfV6oHd5hPZ2k64Mu36vS4it8C%2FMW4y6LSg%3D%3D"
-    },
-    {
       "name": "Ladislav Sutnar",
       "category": "Designers",
       "title": "ladislav sutnar",
@@ -16198,21 +15967,6 @@
       "url": "https://www.ebay.com/itm/801062297285?_skw=Routledge&hash=itemba83089ec5:g:o8wAAeSwLJ1rJyK7"
     },
     {
-      "name": "Sam Jacob",
-      "category": "Architects",
-      "title": "Kind Folks Finish First : the Considerate Path to Success in Business and Life",
-      "author": "Sam Jacobs",
-      "publisher": "Wiley & Sons, Incorporated, John",
-      "year": "2022",
-      "image": "https://i.ebayimg.com/images/g/ujwAAeSwjh9rIgpb/s-l225.jpg",
-      "isbn": "111998300",
-      "slug": "kind-folks-finish-first-the-considerate-path-to-success-in-business-and-life",
-      "price": "3.40",
-      "currency": "USD",
-      "itemId": "v1|266043222200|0",
-      "url": "https://www.ebay.com/itm/266043222200?_skw=Sam+Jacob&hash=item3df16968b8:g:ujwAAeSwjh9rIgpb&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiJpM2j47YEDoaIH10HvzEKmuXCnhaIf%2FbSqPaaUl%2B0vo%2BTxLWuaZCF%2F4epFOd7egaLFEY%2Bp56C3PWsFzwwyLw3in825QnM%2Bbs7hnhUuloQoUoPglWzkF%2F2PF0uA9b7UoXweLpQjLvpzveonBvQ%2FujNSGALPEJEuphqX4%2FtqvQM0559KDi49kunD6%2B60hwfDXawstey8RojVhvul5N347OBQ06GFncOeySoLUUyxmyAbbPQzFMtuNr2%2BbJ2a2Icqj9cvtr7pYEMETSGjUbEkeOUK"
-    },
-    {
       "name": "Saul Bass",
       "category": "Designers",
       "title": "Saul Bass : A Life in Film and Design",
@@ -16556,21 +16310,6 @@
       "currency": "USD",
       "itemId": "v1|117513721630|0",
       "url": "https://www.ebay.com/itm/117513721630?_skw=Wim+Crouwel&hash=item1b5c5d171e:g:o2AAAeSwXhlq8smC"
-    },
-    {
-      "name": "Yale University Press",
-      "category": "Publications",
-      "title": "Republic of Letters",
-      "author": "Marc Fumaroli",
-      "publisher": "Yale University Press",
-      "year": "2018",
-      "image": "https://i.ebayimg.com/images/g/MpIAAeSwhg5rJtQu/s-l225.jpg",
-      "isbn": "030022160",
-      "slug": "republic-of-letters",
-      "price": "24.00",
-      "currency": "USD",
-      "itemId": "v1|138018531538|0",
-      "url": "https://www.ebay.com/itm/138018531538?_skw=Yale+University+Press&hash=item20228ba8d2:g:MpIAAeSwhg5rJtQu"
     }
   ],
   "noResults": [
@@ -18738,6 +18477,177 @@
       "title": "Superflex Curriculum 2nd Edition Kit Curriculum, Storybook, and",
       "url": null,
       "blockedAt": "2026-12-20T02:31:18.919Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "099860880",
+      "titleKey": "muslim family s chair for the pope a true story from bosnia and herzegovina",
+      "name": "Stefan Antoni",
+      "title": "Muslim Family's Chair for the Pope : a True Story from Bosnia and Herzegovina",
+      "url": null,
+      "blockedAt": "2026-12-20T02:44:30.087Z"
+    },
+    {
+      "itemId": "v1|406805681838|0",
+      "isbn": "073523147",
+      "titleKey": "secret of the himalayas",
+      "name": "Adam Khan",
+      "title": "Secret of the Himalayas",
+      "url": "https://www.ebay.com/itm/406805681838?_skw=Adam+Khan&hash=item5eb78216ae:g:k94AAeSwa6JrJnOJ",
+      "blockedAt": "2026-12-20T02:44:35.325Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "051754419",
+      "titleKey": "entertaining",
+      "name": "Michael Scott",
+      "title": "Entertaining",
+      "url": null,
+      "blockedAt": "2026-12-20T02:44:39.436Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "072217417",
+      "titleKey": "sun gods in exile secrets of the dzopa of tibet karyl robin evan",
+      "name": "Robin Evans",
+      "title": "Sun Gods in Exile: Secrets of the Dzopa of Tibet Karyl Robin-Evan",
+      "url": null,
+      "blockedAt": "2026-12-20T02:44:48.911Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "088368608",
+      "titleKey": "smith wigglesworth the power of faith",
+      "name": "Sarah Wigglesworth",
+      "title": "Smith Wigglesworth: The Power Of Faith",
+      "url": null,
+      "blockedAt": "2026-12-20T02:45:12.191Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "981105719",
+      "titleKey": "modern emergency management jie cao xiaodong zhu he han li zhu",
+      "name": "Li Xiaodong",
+      "title": "Modern Emergency Management – Jie Cao, Xiaodong Zhu, He Han, Li Zhu",
+      "url": null,
+      "blockedAt": "2026-12-20T02:45:23.403Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "147286411",
+      "titleKey": "bolt action armies of france",
+      "name": "Pierre Koenig",
+      "title": "Bolt Action: Armies of France: Third Edition",
+      "url": null,
+      "blockedAt": "2026-12-20T02:45:32.861Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "the philosophy of william ellery channing",
+      "name": "Patterson Associates",
+      "title": "The Philosophy of William Ellery Channing",
+      "url": null,
+      "blockedAt": "2026-12-20T02:45:38.472Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "185984309",
+      "titleKey": "adventures in marxism",
+      "name": "Marshall Berman",
+      "title": "Adventures in Marxism",
+      "url": null,
+      "blockedAt": "2026-12-20T02:45:42.822Z"
+    },
+    {
+      "itemId": "v1|840155159108|0",
+      "isbn": null,
+      "titleKey": "holocaust",
+      "name": "Anthony McCall",
+      "title": "Holocaust",
+      "url": "https://www.ebay.com/itm/840155159108?_skw=Anthony+McCall&hash=itemc39d265a44:g:vl4AAeSwWl9qSX5L",
+      "blockedAt": "2026-12-20T02:45:47.190Z"
+    },
+    {
+      "itemId": "v1|227154481674|0",
+      "isbn": "161793707",
+      "titleKey": "stay close doubleday home library harlan cobe",
+      "name": "Cobe",
+      "title": "Stay Close Doubleday Large Print Home Library Edition Harlan Cobe",
+      "url": "https://www.ebay.com/itm/227154481674?_skw=Cobe&hash=item34e376520a:g:a5gAAeSweq5pVV4u",
+      "blockedAt": "2026-12-20T02:46:07.061Z"
+    },
+    {
+      "itemId": "v1|146319633117|0",
+      "isbn": null,
+      "titleKey": "folk medicine of himalaya",
+      "name": "Kuldip Singh",
+      "title": "Folk Medicine of Himalaya",
+      "url": "https://www.ebay.com/itm/146319633117?_skw=Kuldip+Singh&hash=item2211546add:g:~XwAAOSwMyVnfRjx&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLeZ3sHrhmXX381zlGBt33Eswm4FVjYgYATJF9dzEdc%2BDFgsZ%2Fh%2FheiQ1HvpoOq9%2BaZUh%2FM55axWuKQI%2FaybTcshyFMXUrMQmciqYaSq2j9HgfLRpuXCo%2FqXfRxUoIeuOOFvQyLuMZTkxX7lqYCCmyCBNEmVx7Pix3djtd%2BYZVZZvu4oBjMgMDazDV9y%2BJhNR3G7OmcDOCNOOyUn4%2BaHvMoWv1K56nL1wXH3a2O3LdVJYhf7i8eOq%2BoanyK1O49SU3ad068ijiPfV6oHd5hPZ2k64Mu36vS4it8C%2FMW4y6LSg%3D%3D",
+      "blockedAt": "2026-12-20T02:46:23.222Z"
+    },
+    {
+      "itemId": "v1|198575932715|0",
+      "isbn": "841796345",
+      "titleKey": "humanocracia creando organizaciones tan incre bles como las personas que las componen",
+      "name": "Editorial Reverté",
+      "title": "Humanocracia (Humanocracy, Spanish Edition) : Creando Organizaciones Tan Increíbles Como Las Personas Que Las Componen",
+      "url": "https://www.ebay.com/itm/198575932715?_skw=Editorial+Revert%C3%A9&hash=item2e3c0c452b:g:7HYAAeSwAT1rJsTg",
+      "blockedAt": "2026-12-20T02:46:48.575Z"
+    },
+    {
+      "itemId": "v1|266043222200|0",
+      "isbn": "111998300",
+      "titleKey": "kind folks finish first the considerate path to success in business and life",
+      "name": "Sam Jacob",
+      "title": "Kind Folks Finish First : the Considerate Path to Success in Business and Life",
+      "url": "https://www.ebay.com/itm/266043222200?_skw=Sam+Jacob&hash=item3df16968b8:g:ujwAAeSwjh9rIgpb&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiJpM2j47YEDoaIH10HvzEKmuXCnhaIf%2FbSqPaaUl%2B0vo%2BTxLWuaZCF%2F4epFOd7egaLFEY%2Bp56C3PWsFzwwyLw3in825QnM%2Bbs7hnhUuloQoUoPglWzkF%2F2PF0uA9b7UoXweLpQjLvpzveonBvQ%2FujNSGALPEJEuphqX4%2FtqvQM0559KDi49kunD6%2B60hwfDXawstey8RojVhvul5N347OBQ06GFncOeySoLUUyxmyAbbPQzFMtuNr2%2BbJ2a2Icqj9cvtr7pYEMETSGjUbEkeOUK",
+      "blockedAt": "2026-12-20T02:47:45.180Z"
+    },
+    {
+      "itemId": "v1|138018531538|0",
+      "isbn": "030022160",
+      "titleKey": "republic of letters",
+      "name": "Yale University Press",
+      "title": "Republic of Letters",
+      "url": "https://www.ebay.com/itm/138018531538?_skw=Yale+University+Press&hash=item20228ba8d2:g:MpIAAeSwhg5rJtQu",
+      "blockedAt": "2026-12-20T02:49:23.049Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "149108816",
+      "titleKey": "casabella",
+      "name": "Casabella",
+      "title": "Casabella",
+      "url": null,
+      "blockedAt": "2026-12-20T02:50:11.585Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "899758740",
+      "titleKey": "follow image 2 to get 20 off",
+      "name": "Public Works",
+      "title": "Follow image 2 to get 20% off",
+      "url": null,
+      "blockedAt": "2026-12-20T02:50:24.044Z"
+    },
+    {
+      "itemId": null,
+      "isbn": "184467550",
+      "titleKey": "spaces of global capitalism a theory of uneven geographical development",
+      "name": "David Harvey",
+      "title": "Spaces of Global Capitalism : a Theory of Uneven Geographical Development",
+      "url": null,
+      "blockedAt": "2026-12-20T02:50:32.238Z"
+    },
+    {
+      "itemId": null,
+      "isbn": null,
+      "titleKey": "guide",
+      "name": "Metabolism",
+      "title": "Guide",
+      "url": null,
+      "blockedAt": "2026-12-20T02:51:31.937Z"
     }
   ],
   "volume": 1,

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { readDiscoverCache, shuffle } from "@/lib/discover";
+import { readDiscoverCache, readPublication, shuffle } from "@/lib/discover";
 import { sizedEbayImage } from "@/lib/ebay";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 
 const PAGE_SIZE = 60;
 
-type SearchParams = Promise<{ category?: string }>;
+type SearchParams = Promise<{ category?: string; page?: string }>;
 
 export async function generateMetadata({
   searchParams,
@@ -26,10 +26,10 @@ export async function generateMetadata({
       : null;
   const title = activeCat
     ? `Discover ${activeCat.toLowerCase()}`
-    : "Discover — architecture books rotating daily";
+    : "Discover — browse the archive";
   const description = activeCat
-    ? `A rotating selection of ${activeCat.toLowerCase()} on ${SITE_NAME}. Fresh picks every few hours from an archive of over a thousand titles.`
-    : `A rotating selection of architecture, design, and theory books across nine categories on ${SITE_NAME}. Fresh picks every few hours.`;
+    ? `Browse ${activeCat.toLowerCase()} in the ${SITE_NAME} archive, one page at a time.`
+    : `Browse the full ${SITE_NAME} archive of architecture, design, and theory books across nine categories, one page at a time.`;
   const canonical = activeCat
     ? `/discover?category=${encodeURIComponent(activeCat)}`
     : "/discover";
@@ -55,12 +55,13 @@ export default async function Discover({
 }: {
   searchParams: SearchParams;
 }) {
-  const { category: categoryParam } = await searchParams;
+  const { category: categoryParam, page: pageParam } = await searchParams;
   const activeCategory: Category | "All" = isCategory(categoryParam)
     ? categoryParam
     : "All";
 
   const entries = readDiscoverCache();
+  const { volume } = readPublication();
 
   const counts = new Map<string, number>();
   for (const e of entries) counts.set(e.category, (counts.get(e.category) ?? 0) + 1);
@@ -70,15 +71,31 @@ export default async function Discover({
       ? entries
       : entries.filter((e) => e.category === activeCategory);
 
-  const seed = Math.floor(Date.now() / 1000 / 300); // reshuffle every 5 min
-  const shuffled = shuffle(filtered, seed).slice(0, PAGE_SIZE);
+  // Order is deterministic per issue: shuffle seed = volume, so the sequence
+  // stays stable across pages and reloads within a week, then refreshes when
+  // the warmup publishes a new issue.
+  const ordered = shuffle(filtered, volume);
+
+  const totalPages = Math.max(1, Math.ceil(ordered.length / PAGE_SIZE));
+  const rawPage = Number.parseInt(pageParam ?? "1", 10);
+  const page = Number.isFinite(rawPage)
+    ? Math.min(Math.max(rawPage, 1), totalPages)
+    : 1;
+  const start = (page - 1) * PAGE_SIZE;
+  const visible = ordered.slice(start, start + PAGE_SIZE);
+
+  const baseQuery = activeCategory === "All" ? "" : `category=${encodeURIComponent(activeCategory)}`;
+  const pageHref = (p: number) => {
+    const parts = [baseQuery, p > 1 ? `page=${p}` : ""].filter(Boolean);
+    return parts.length > 0 ? `/discover?${parts.join("&")}` : "/discover";
+  };
 
   return (
     <div className="min-h-screen bg-white text-[#111]">
       <main className="mx-auto max-w-7xl px-10 py-16">
         <div className="mb-10">
           <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-4">
-            A rotating selection
+            The full archive
           </p>
           <h1 className="text-5xl font-normal leading-[1.05] tracking-tight mb-6">
             Discover
@@ -86,8 +103,8 @@ export default async function Discover({
           <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
             {entries.length > 0
               ? activeCategory === "All"
-                ? `${Math.min(PAGE_SIZE, filtered.length)} of ${filtered.length} cached titles — reshuffled every 5 minutes`
-                : `${Math.min(PAGE_SIZE, filtered.length)} of ${filtered.length} in ${activeCategory} — reshuffled every 5 minutes`
+                ? `${start + 1}–${start + visible.length} of ${filtered.length} titles · Page ${page} of ${totalPages}`
+                : `${start + 1}–${start + visible.length} of ${filtered.length} in ${activeCategory} · Page ${page} of ${totalPages}`
               : "Cache empty"}
           </p>
         </div>
@@ -131,13 +148,13 @@ export default async function Discover({
 npm run warm:discover`}
             </pre>
           </div>
-        ) : shuffled.length === 0 ? (
+        ) : visible.length === 0 ? (
           <p className="text-sm text-[#555] py-10">
             No cached titles in {activeCategory}.
           </p>
         ) : (
           <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-x-4 gap-y-10">
-            {shuffled.map((e) => (
+            {visible.map((e) => (
               <li key={`${e.name}-${e.slug}`} className="group">
                 <Link
                   href={`/book/${e.slug}?q=${encodeURIComponent(e.name)}`}
@@ -169,6 +186,46 @@ npm run warm:discover`}
               </li>
             ))}
           </ul>
+        )}
+
+        {totalPages > 1 && (
+          <nav
+            aria-label="Pagination"
+            className="mt-20 pt-6 border-t border-black flex items-baseline justify-between text-xs uppercase tracking-[0.25em]"
+          >
+            {page > 1 ? (
+              <Link
+                href={pageHref(page - 1)}
+                className="text-[#555] hover:text-black hover:underline"
+                rel="prev"
+              >
+                ← Previous
+              </Link>
+            ) : (
+              <span className="text-[#CCC]">← Previous</span>
+            )}
+            <span className="text-[#9A9A9A]">
+              Page{" "}
+              <span className="text-[#111] font-[family-name:var(--font-mono)] tracking-normal">
+                {page}
+              </span>{" "}
+              of{" "}
+              <span className="text-[#111] font-[family-name:var(--font-mono)] tracking-normal">
+                {totalPages}
+              </span>
+            </span>
+            {page < totalPages ? (
+              <Link
+                href={pageHref(page + 1)}
+                className="text-[#555] hover:text-black hover:underline"
+                rel="next"
+              >
+                Next →
+              </Link>
+            ) : (
+              <span className="text-[#CCC]">Next →</span>
+            )}
+          </nav>
         )}
       </main>
     </div>
