@@ -5,6 +5,7 @@ import {
   readBlocklist,
   readDiscoverCache,
   readNoResults,
+  readPublication,
   writeDiscoverCache,
 } from "../lib/discover.ts";
 import { normalizeTitle, slugify } from "../lib/group.ts";
@@ -203,9 +204,17 @@ async function main() {
     }
   }
 
-  writeDiscoverCache(results, [...noResultsByName.values()]);
+  // Bump the publication: a warmup run = a new issue. Checkpoint writes
+  // above left publication unchanged (no third arg); only this final write
+  // advances the volume.
+  const prev = readPublication();
+  const nextPublication = {
+    volume: prev.volume + 1,
+    publishedAt: new Date().toISOString(),
+  };
+  writeDiscoverCache(results, [...noResultsByName.values()], nextPublication);
   console.log(
-    `\nDone. Cache holds ${results.length} entries and ${noResultsByName.size} no-result markers.`,
+    `\nDone. Cache holds ${results.length} entries and ${noResultsByName.size} no-result markers. Published as Vol. ${nextPublication.volume}.`,
   );
   if (errored > 0) {
     console.log(

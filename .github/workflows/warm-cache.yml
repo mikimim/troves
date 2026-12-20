@@ -1,11 +1,12 @@
 name: Warm discover cache
 
 on:
-  # Scheduled runs disabled while eBay daily quota recovers. To re-enable,
-  # uncomment the schedule block and start with ONE run per day, not two.
-  # schedule:
-  #   - cron: "0 6 * * *"
-  #   - cron: "0 18 * * *"
+  # Weekly publication: one issue per week, Mondays 06:00 UTC. Each run bumps
+  # the volume number in data/discover-cache.json (see readPublication /
+  # writeDiscoverCache). Keeps eBay usage low enough to stay well under the
+  # Browse API daily quota.
+  schedule:
+    - cron: "0 6 * * 1"
   workflow_dispatch: {} # allow manual runs from GitHub UI
 
 jobs:

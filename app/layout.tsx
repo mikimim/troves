@@ -4,9 +4,15 @@ import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { TopNav } from "./_components/TopNav";
+import { CollectionCTA } from "./_components/CollectionCTA";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
-import { readCachedNames } from "@/lib/discover";
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
+import { readCachedNames, readPublication } from "@/lib/discover";
+import {
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_URL,
+  formatPublication,
+} from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-sans",
@@ -62,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   const available = ARCHITECT_ENTRIES.filter((e) =>
     cached.has(e.name.toLowerCase()),
   );
+  const publication = readPublication();
   return (
     <html
       lang="en"
@@ -72,6 +79,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <TopNav architects={available} />
         </Suspense>
         {children}
+        <CollectionCTA />
+        <footer className="mt-auto border-t border-black">
+          <div className="mx-auto max-w-7xl px-6 md:px-10 py-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+            <div className="text-xs uppercase tracking-[0.25em] text-[#555]">
+              {SITE_NAME} ·{" "}
+              {formatPublication(publication.volume, publication.publishedAt)}
+            </div>
+            <div className="text-[11px] italic text-[#777] leading-[1.5] sm:text-right">
+              This website and its content are built and maintained with AI
+              tools, under human review.
+            </div>
+          </div>
+        </footer>
         <Analytics />
       </body>
     </html>

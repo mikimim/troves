@@ -5,11 +5,13 @@ export type {
   BlockedListing,
   DiscoverEntry,
   NoResultMarker,
+  Publication,
 } from "./discover-types";
 import type {
   BlockedListing,
   DiscoverEntry,
   NoResultMarker,
+  Publication,
 } from "./discover-types";
 
 export function titleKeyFor(title: string): string {
@@ -30,10 +32,20 @@ type CacheFile = {
   noResults: NoResultMarker[];
   blocklist: BlockedListing[];
   updatedAt: string | null;
+  // "Publication" metadata — only the weekly warmup bumps these.
+  volume: number;
+  publishedAt: string | null;
 };
 
 function emptyCache(): CacheFile {
-  return { entries: [], noResults: [], blocklist: [], updatedAt: null };
+  return {
+    entries: [],
+    noResults: [],
+    blocklist: [],
+    updatedAt: null,
+    volume: 1,
+    publishedAt: null,
+  };
 }
 
 function readCacheFile(): CacheFile {
@@ -50,6 +62,19 @@ function readCacheFile(): CacheFile {
         noResults: Array.isArray(parsed.noResults) ? parsed.noResults : [],
         blocklist: Array.isArray(parsed.blocklist) ? parsed.blocklist : [],
         updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : null,
+        // Backfill: pre-publication caches default to Vol. 1 and inherit
+        // the previous updatedAt as their publication date so the site has
+        // something meaningful to show until the next weekly warmup.
+        volume:
+          typeof parsed.volume === "number" && parsed.volume >= 1
+            ? parsed.volume
+            : 1,
+        publishedAt:
+          typeof parsed.publishedAt === "string"
+            ? parsed.publishedAt
+            : typeof parsed.updatedAt === "string"
+              ? parsed.updatedAt
+              : null,
       };
     }
     return emptyCache();
@@ -64,6 +89,11 @@ export function readDiscoverCache(): DiscoverEntry[] {
 
 export function readDiscoverCacheUpdatedAt(): string | null {
   return readCacheFile().updatedAt;
+}
+
+export function readPublication(): Publication {
+  const file = readCacheFile();
+  return { volume: file.volume, publishedAt: file.publishedAt };
 }
 
 export function readNoResults(): NoResultMarker[] {
@@ -156,17 +186,21 @@ export function deleteCacheEntry(name: string): boolean {
 export function writeDiscoverCache(
   entries: DiscoverEntry[],
   noResults?: NoResultMarker[],
+  publication?: Publication,
 ): void {
   const dir = path.dirname(CACHE_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  // Preserve whatever isn't passed — admin edits/deletes touch only entries;
-  // warmup touches entries + noResults. Blocklist is managed independently.
+  // Preserve whatever isn't passed. Admin edits touch only entries; the
+  // weekly warmup touches entries + noResults + publication. Blocklist is
+  // managed independently via add/removeFromBlocklist.
   const current = readCacheFile();
   const payload: CacheFile = {
     updatedAt: new Date().toISOString(),
     entries,
     noResults: noResults ?? current.noResults,
     blocklist: current.blocklist,
+    volume: publication?.volume ?? current.volume,
+    publishedAt: publication?.publishedAt ?? current.publishedAt,
   };
   fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
 }

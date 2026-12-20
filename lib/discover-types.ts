@@ -35,3 +35,11 @@ export type BlockedListing = {
   url: string | null;
   blockedAt: string;
 };
+
+// The "publication" metadata: incremented by the weekly warm-cache run so
+// the site can brand itself as issue-based ("Vol. 3 · Published Dec 20").
+// Admin edits touch `updatedAt` but NOT these fields.
+export type Publication = {
+  volume: number;
+  publishedAt: string | null;
+};
