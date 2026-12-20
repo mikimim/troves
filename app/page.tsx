@@ -47,19 +47,22 @@ export default function Home() {
           data-pixel-hero
           className="relative mx-auto max-w-7xl px-10 pt-32 pb-32 border-b border-black"
         >
-          <div className="flex items-baseline justify-between mb-14">
-            <div className="flex items-baseline gap-3">
-              <span className="text-base font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-normal leading-none">
+          <div className="flex items-baseline justify-between mb-14 text-[11px] uppercase tracking-[0.3em] text-[#9A9A9A]">
+            <p className="flex items-baseline gap-3">
+              <span className="font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-[0.1em]">
                 Vol. {volume}
               </span>
               {publishedDate && (
-                <span className="text-[10px] uppercase tracking-[0.3em] text-[#9A9A9A] leading-none">
-                  Published {publishedDate}
-                </span>
+                <>
+                  <span aria-hidden>·</span>
+                  <span>Weekly</span>
+                  <span aria-hidden>·</span>
+                  <span>{publishedDate}</span>
+                </>
               )}
-            </div>
-            <p className="hidden sm:flex items-baseline gap-2.5 text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
-              <span className="text-base font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-normal leading-none">
+            </p>
+            <p className="hidden sm:flex items-baseline gap-3">
+              <span className="font-[family-name:var(--font-mono)] text-[#111] tabular-nums tracking-[0.1em]">
                 {cache.length.toLocaleString()}
               </span>
               <span>Titles in catalogue</span>

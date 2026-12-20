@@ -6,8 +6,16 @@ export default function robots(): MetadataRoute.Robots {
   // — Basic-auth 401s would already stop them, but making it explicit avoids
   // confusing index reports later.
   if (process.env.SITE_PASSWORD) {
+    // Site is password-gated, but policy pages stay public and indexable so
+    // crawlers (and prospective visitors) can review them before engaging.
     return {
-      rules: [{ userAgent: "*", disallow: "/" }],
+      rules: [
+        {
+          userAgent: "*",
+          allow: ["/privacy", "/terms", "/do-not-sell"],
+          disallow: "/",
+        },
+      ],
       host: SITE_URL,
     };
   }

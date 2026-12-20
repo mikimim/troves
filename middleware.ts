@@ -38,13 +38,20 @@ export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const isAdmin = pathname.startsWith("/admin");
   const isSignin = pathname === "/signin" || pathname.startsWith("/signin/");
+  // Policy pages are intentionally accessible without signing in — users
+  // should be able to review our privacy practices before deciding to
+  // enter the preview.
+  const isPolicy =
+    pathname === "/privacy" ||
+    pathname === "/terms" ||
+    pathname === "/do-not-sell";
 
   // Site-wide cookie gate. Basic auth is unreliable on mobile browsers
   // (they often render the 401 body instead of popping a prompt), so this
   // redirects unauthenticated visitors to /signin, which hosts a normal
   // form. The cookie's value is sha256(SITE_PASSWORD), so rotating the
   // password invalidates all outstanding cookies.
-  if (sitePw && !isSignin) {
+  if (sitePw && !isSignin && !isPolicy) {
     const cookie = request.cookies.get(AUTH_COOKIE_NAME)?.value ?? "";
     const expected = await sessionToken(sitePw);
     if (cookie !== expected) {
