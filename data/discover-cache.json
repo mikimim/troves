@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:36:54.235Z",
+  "updatedAt": "2026-12-20T02:03:23.140Z",
   "entries": [
     {
       "name": "6a architects",
@@ -15093,9 +15093,2935 @@
       "slug": "jean-roy-re-d-corateur-paris",
       "price": "400.00",
       "currency": "USD"
+    },
+    {
+      "name": "A.M. Cassandre",
+      "category": "Designers",
+      "title": "A.M. Cassandre",
+      "author": "Alain Weill",
+      "publisher": "Tokyo Museum Art",
+      "year": "1991",
+      "image": "https://i.ebayimg.com/images/g/hdEAAeSwAj9pv~eM/s-l225.jpg",
+      "isbn": null,
+      "slug": "a-m-cassandre",
+      "price": "99.00",
+      "currency": "USD",
+      "itemId": "v1|237131193336|0",
+      "url": "https://www.ebay.com/itm/237131193336?_skw=A.M.+Cassandre&hash=item37361edbf8:g:hdEAAeSwAj9pv~eM"
+    },
+    {
+      "name": "Absalon",
+      "category": "Artists",
+      "title": "Absalon, absalon",
+      "author": "William Faulkner",
+      "publisher": null,
+      "year": "1988",
+      "image": "https://i.ebayimg.com/images/g/2v8AAOSwoxJh6G0X/s-l225.jpg",
+      "isbn": "842061305",
+      "slug": "absalon-absalon",
+      "price": "12.99",
+      "currency": "USD",
+      "itemId": "v1|275125028882|0",
+      "url": "https://www.ebay.com/itm/275125028882?_skw=Absalon&hash=item400ebac812:g:2v8AAOSwoxJh6G0X"
+    },
+    {
+      "name": "Adam Khan",
+      "category": "Architects",
+      "title": "Secret of the Himalayas",
+      "author": "Adam Gidwitz, Hena Khan",
+      "publisher": "Penguin Young Readers Group",
+      "year": "2022",
+      "image": "https://i.ebayimg.com/images/g/k94AAeSwa6JrJnOJ/s-l225.jpg",
+      "isbn": "073523147",
+      "slug": "secret-of-the-himalayas",
+      "price": "4.95",
+      "currency": "USD",
+      "itemId": "v1|406805681838|0",
+      "url": "https://www.ebay.com/itm/406805681838?_skw=Adam+Khan&hash=item5eb78216ae:g:k94AAeSwa6JrJnOJ"
+    },
+    {
+      "name": "Alan Fletcher",
+      "category": "Designers",
+      "title": "Irish Preaching 700-1700",
+      "author": "Alan J. Fletcher, Raymond Gillespie",
+      "publisher": "Four Courts Press",
+      "year": "2001",
+      "image": "https://i.ebayimg.com/images/g/pFwAAeSwraZrJuw7/s-l225.jpg",
+      "isbn": null,
+      "slug": "irish-preaching-700-1700",
+      "price": "60.00",
+      "currency": "USD",
+      "itemId": "v1|900182739304|0",
+      "url": "https://www.ebay.com/itm/900182739304?_skw=Alan+Fletcher&hash=itemd197128968:g:pFwAAeSwraZrJuw7"
+    },
+    {
+      "name": "Alexey Brodovitch",
+      "category": "Designers",
+      "title": "Alexey Brodovitch: Astonish Me",
+      "author": "Wan, Katy",
+      "publisher": "Barnes Foundation",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/jrUAAeSwQ1tqstDl/s-l225.jpg",
+      "isbn": "030027619",
+      "slug": "alexey-brodovitch-astonish-me",
+      "price": "34.99",
+      "currency": "USD",
+      "itemId": "v1|336807711678|0",
+      "url": "https://www.ebay.com/itm/336807711678?_skw=Alexey+Brodovitch&hash=item4e6b4dd3be:g:jrUAAeSwQ1tqstDl"
+    },
+    {
+      "name": "Alvin Lustig",
+      "category": "Designers",
+      "title": "Selected Poems",
+      "author": "Ezra Pound",
+      "publisher": "New Directions",
+      "year": "1949",
+      "image": "https://i.ebayimg.com/images/g/emwAAeSwARRq6jif/s-l225.jpg",
+      "isbn": null,
+      "slug": "selected-poems",
+      "price": "38.00",
+      "currency": "USD",
+      "itemId": "v1|237161395396|0",
+      "url": "https://www.ebay.com/itm/237161395396?_skw=Alvin+Lustig&hash=item3737ebb4c4:g:emwAAeSwARRq6jif"
+    },
+    {
+      "name": "Andy MacMillan",
+      "category": "Architects",
+      "title": "Raggedy Dog's Bone Raggedy Ann & Andy's Grow and Learn Library, 1",
+      "author": "Grow &amp; Learn Library",
+      "publisher": null,
+      "year": "1988",
+      "image": "https://i.ebayimg.com/images/g/UxQAAeSwzMJpl4Fx/s-l225.jpg",
+      "isbn": "155802110",
+      "slug": "raggedy-dog-s-bone-raggedy-ann-andy-s-grow-and-learn-library-1",
+      "price": "7.52",
+      "currency": "USD",
+      "itemId": "v1|227224033351|0",
+      "url": "https://www.ebay.com/itm/227224033351?_skw=Andy+MacMillan&hash=item34e79b9847:g:UxQAAeSwzMJpl4Fx"
+    },
+    {
+      "name": "Ant Farm",
+      "category": "Collectives & Movements",
+      "title": "Ant Farm : and Other Desperate Situations",
+      "author": "Simon Rich",
+      "publisher": "Random House Publishing Group",
+      "year": "2007",
+      "image": "https://i.ebayimg.com/images/g/1CwAAOSw6YtZORXt/s-l225.jpg",
+      "isbn": "140006588",
+      "slug": "ant-farm-and-other-desperate-situations",
+      "price": "4.61",
+      "currency": "USD",
+      "itemId": "v1|143515363867|0",
+      "url": "https://www.ebay.com/itm/143515363867?_skw=Ant+Farm&hash=item216a2eaa1b:g:1CwAAOSw6YtZORXt&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJQcCMIsvWpV7kzMAcRfS6RJASgktDLXyevA1A52iZZQZc8IRE%2FZ0R9OyqsrbUCAowNDGcgbxumFL%2BX3odlcGF23Rr0xVEraDGHC6EGjd4oK8z%2BMBBzXSWtnqrYnjlVgSOOZreAThtZC0dS8hFCcocgdKTc5C4pAHtoCg6jWo%2FjMSfh%2Fd2UxV0ouqoWTIkvl4k5%2FsLFroNhpxrWLXYg3EfdipAXvrMeJly%2BxLuRm3htwbb%2FUNcrwq4o72Tj6%2FY%2FY1IKTV1r3vZoYrD2IHUFj9swTEZND%2Bj%2F5PjF2FvzNWWv3g%3D%3D"
+    },
+    {
+      "name": "Anthony McCall",
+      "category": "Artists",
+      "title": "Holocaust",
+      "author": "Anthony McCall",
+      "publisher": "Pocket Books",
+      "year": "1968",
+      "image": "https://i.ebayimg.com/images/g/vl4AAeSwWl9qSX5L/s-l225.jpg",
+      "isbn": null,
+      "slug": "holocaust",
+      "price": "3.45",
+      "currency": "USD",
+      "itemId": "v1|840155159108|0",
+      "url": "https://www.ebay.com/itm/840155159108?_skw=Anthony+McCall&hash=itemc39d265a44:g:vl4AAeSwWl9qSX5L"
+    },
+    {
+      "name": "ARM Architecture",
+      "category": "Architects",
+      "title": "Military",
+      "author": "History",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/pBoAAeSwOIJqKdn~/s-l225.jpg",
+      "isbn": null,
+      "slug": "military",
+      "price": "13.99",
+      "currency": "USD",
+      "itemId": "v1|237234311638|0",
+      "url": "https://www.ebay.com/itm/237234311638?_skw=ARM+Architecture&hash=item373c4451d6:g:pBoAAeSwOIJqKdn~&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIiMNYF%2FVqU812BsCiSFbYK4PRwS7qdfjbNxKTb3GDPL%2BwWG7qhJkcK3MYcEuINItDTVu6WMCg4rwskOmRpdRyf260QZ5lJiIhes1OyCxFUS67Xp7VmmK9tEHuLmj3NSbH4%2FIgk2D9lHIqVf0tq4HyYh1ig7tmfO89T7WkTzjIXFWwweQMd5%2B4ukBNjcKF59civURlI8mEIdFWJ%2BFpfGhzAPQIsUVeruiM5N6Rli1%2B8imRNuLv0IjpqVWZ7jDRRU75mGliRR2TkZmtW%2FqruY%2FakXXohMP2J%2BHwmnwcrTD9IhQ%3D%3D"
+    },
+    {
+      "name": "Armin Hofmann",
+      "category": "Designers",
+      "title": "Graphic Design Manual: Principles and Practice",
+      "author": "Armin Hofmann",
+      "publisher": "Van Nostrand Reinhold Company, New York",
+      "year": "1965",
+      "image": "https://i.ebayimg.com/images/g/efsAAeSwXVNrEtkr/s-l225.jpg",
+      "isbn": "044211111",
+      "slug": "graphic-design-manual-principles-and-practice",
+      "price": "20.76",
+      "currency": "USD",
+      "itemId": "v1|117556754187|0",
+      "url": "https://www.ebay.com/itm/117556754187?_skw=Armin+Hofmann&hash=item1b5eedb70b:g:efsAAeSwXVNrEtkr"
+    },
+    {
+      "name": "Ashgate",
+      "category": "Publications",
+      "title": "Ashgate Research Companion to Women and Gender in Early Modern Eu",
+      "author": "Poska, Allyson M. (EDT); Couchman, Jane (EDT); McIver, Katherine",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/uUMAAeSwrV9pnclR/s-l225.jpg",
+      "isbn": "140941817",
+      "slug": "ashgate-research-companion-to-women-and-gender-in-early-modern-eu",
+      "price": "57.98",
+      "currency": "USD",
+      "itemId": "v1|376988838443|0",
+      "url": "https://www.ebay.com/itm/376988838443?_skw=Ashgate&hash=item57c6492a2b:g:uUMAAeSwrV9pnclR"
+    },
+    {
+      "name": "Atelier 5",
+      "category": "Architects",
+      "title": "Atelier Marie and Elie Zarlburg Alchemist Vol. 4",
+      "author": "Yoshihiko Ochi",
+      "publisher": "Tokyopop",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/YT0AAeSwm~FqvpHo/s-l225.jpg",
+      "isbn": null,
+      "slug": "atelier-marie-and-elie-zarlburg-alchemist-4",
+      "price": "99.99",
+      "currency": "USD",
+      "itemId": "v1|227547807700|0",
+      "url": "https://www.ebay.com/itm/227547807700?_skw=Atelier+5&hash=item34fae7ffd4:g:YT0AAeSwm~FqvpHo"
+    },
+    {
+      "name": "Bedford Press",
+      "category": "Publications",
+      "title": "The Motown Story",
+      "author": "Adam White",
+      "publisher": "Bedford Press",
+      "year": "1985",
+      "image": "https://i.ebayimg.com/images/g/LG0AAOSw6OJoLUDJ/s-l225.jpg",
+      "isbn": null,
+      "slug": "the-motown-story",
+      "price": "14.99",
+      "currency": "USD",
+      "itemId": "v1|146596253498|0",
+      "url": "https://www.ebay.com/itm/146596253498?_skw=Bedford+Press&hash=item2221d14f3a:g:LG0AAOSw6OJoLUDJ"
+    },
+    {
+      "name": "Carlos Mijares",
+      "category": "Architects",
+      "title": "Mezclill",
+      "author": "Mario Raul Mijares Sanchez",
+      "publisher": "Palibrio",
+      "year": "2011",
+      "image": "https://i.ebayimg.com/images/g/FgQAAeSwG5Vp~wKy/s-l225.jpg",
+      "isbn": "146330504",
+      "slug": "mezclill",
+      "price": "43.46",
+      "currency": "USD",
+      "itemId": "v1|318274754416|0",
+      "url": "https://www.ebay.com/itm/318274754416?_skw=Carlos+Mijares&hash=item4a1aa75770:g:FgQAAeSwG5Vp~wKy"
+    },
+    {
+      "name": "Chronicle Books",
+      "category": "Publications",
+      "title": "Anne Taintor 2027 Wall Calendar",
+      "author": "Chronicle Books",
+      "publisher": "Chronicle Books",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/yuwAAeSw3yxq08vE/s-l225.jpg",
+      "isbn": null,
+      "slug": "anne-taintor-wall-calendar",
+      "price": "17.46",
+      "currency": "USD",
+      "itemId": "v1|366605477389|0",
+      "url": "https://www.ebay.com/itm/366605477389?_skw=Chronicle+Books&hash=item555b63a60d:g:yuwAAeSw3yxq08vE"
+    },
+    {
+      "name": "CIAM",
+      "category": "Collectives & Movements",
+      "title": "Infamy",
+      "author": "Robert K. Tanenbaum",
+      "publisher": "Gallery Books",
+      "year": "2016",
+      "image": "https://i.ebayimg.com/images/g/uF8AAOSwfVpYrMI8/s-l225.jpg",
+      "isbn": "147679319",
+      "slug": "infamy",
+      "price": "5.23",
+      "currency": "USD",
+      "itemId": "v1|307338019178|0",
+      "url": "https://www.ebay.com/itm/307338019178?_skw=CIAM&hash=item478ec6016a:g:uF8AAOSwfVpYrMI8"
+    },
+    {
+      "name": "Cipe Pineles",
+      "category": "Designers",
+      "title": "Cipe Pineles: A Life of Design",
+      "author": "Martha Scotford, Cipe Golden",
+      "publisher": "Norton & Company, Incorporated, W. W.",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/WmUAAeSwmuBqsFwj/s-l225.jpg",
+      "isbn": null,
+      "slug": "cipe-pineles-a-life-of-design",
+      "price": "42.00",
+      "currency": "USD",
+      "itemId": "v1|318896742823|0",
+      "url": "https://www.ebay.com/itm/318896742823?_skw=Cipe+Pineles&hash=item4a3fba21a7:g:WmUAAeSwmuBqsFwj"
+    },
+    {
+      "name": "Circa Press",
+      "category": "Publications",
+      "title": "Family Passover Haggadah",
+      "author": "Michel S. Schwartz (Design  Artwork)",
+      "publisher": "Circa Press, Inc.",
+      "year": "1999",
+      "image": "https://i.ebayimg.com/images/g/HAwAAeSwdYBqz-vd/s-l225.jpg",
+      "isbn": null,
+      "slug": "family-passover-haggadah",
+      "price": "39.99",
+      "currency": "USD",
+      "itemId": "v1|227567675347|0",
+      "url": "https://www.ebay.com/itm/227567675347?_skw=Circa+Press&hash=item34fc1727d3:g:HAwAAeSwdYBqz-vd&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiK%2F1BIhxPKszWC6a6mHsWNsY8NNZNzHnvUmW0wTkFi5rbCQ4O26leYADl9%2BTgVbUNQV%2BR7lwwsfcLUfEu%2Fe4MLyqu5%2B96X15prpRIDxAwUpnoIh5gHjLHiRsbASc%2BPrBIKBsm53bhYbG1VTLxvFYvzOu60J36Dlc2bEpMicyBgTL%2FfcbOeI7baS432shNGamxs9phxK4qQALiV0nugqbQJvqFyiUb9LEnV%2FueHBSpHp2tsuEjfSjyb14EPbevmQPdwNV6F3IDxvYFOnhegoHI%2Fd1uvk0bvSsCKWIGTF5XOAOg%3D%3D"
+    },
+    {
+      "name": "Cobe",
+      "category": "Architects",
+      "title": "Stay Close Doubleday Large Print Home Library Edition Harlan Cobe",
+      "author": "Harlan Coben",
+      "publisher": null,
+      "year": "2012",
+      "image": "https://i.ebayimg.com/images/g/a5gAAeSweq5pVV4u/s-l225.jpg",
+      "isbn": "161793707",
+      "slug": "stay-close-doubleday-home-library-harlan-cobe",
+      "price": "6.83",
+      "currency": "USD",
+      "itemId": "v1|227154481674|0",
+      "url": "https://www.ebay.com/itm/227154481674?_skw=Cobe&hash=item34e376520a:g:a5gAAeSweq5pVV4u"
+    },
+    {
+      "name": "Dan Wood",
+      "category": "Architects",
+      "title": "Study Guide For: Wood and Wood: The World Of Psychology: Fourth E",
+      "author": "Dan Kelts; Guy Aylward",
+      "publisher": "Allyn and Bacon",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/SowAAeSwgIRrJf5V/s-l225.jpg",
+      "isbn": "020534368",
+      "slug": "study-guide-for-wood-and-wood-the-world-of-psychology-fourth-e",
+      "price": "13.92",
+      "currency": "USD",
+      "itemId": "v1|147734313151|0",
+      "url": "https://www.ebay.com/itm/147734313151?_skw=Dan+Wood&hash=item2265a6b8bf:g:SowAAeSwgIRrJf5V"
+    },
+    {
+      "name": "Dogma",
+      "category": "Architects",
+      "title": "Freemasonry",
+      "author": "Albert Pike",
+      "publisher": "The Roberts Publishing Company",
+      "year": "1966",
+      "image": "https://i.ebayimg.com/images/g/O-0AAeSw4KhrIDdk/s-l225.jpg",
+      "isbn": null,
+      "slug": "freemasonry",
+      "price": "39.95",
+      "currency": "USD",
+      "itemId": "v1|147729490366|0",
+      "url": "https://www.ebay.com/itm/147729490366?_skw=Dogma&hash=item22655d21be:g:O-0AAeSw4KhrIDdk"
+    },
+    {
+      "name": "Dover Publications",
+      "category": "Publications",
+      "title": "Snow Crystals",
+      "author": "W. A. Bentley, W. J. Humphreys",
+      "publisher": "Dover Publications, Incorporated",
+      "year": "1962",
+      "image": "https://i.ebayimg.com/images/g/wVIAAOSwd49gaD5v/s-l225.jpg",
+      "isbn": "048620287",
+      "slug": "snow-crystals",
+      "price": "22.67",
+      "currency": "USD",
+      "itemId": "v1|363343611285|0",
+      "url": "https://www.ebay.com/itm/363343611285?_skw=Dover+Publications&hash=item5498f78595:g:wVIAAOSwd49gaD5v"
+    },
+    {
+      "name": "Edition Selene",
+      "category": "Publications",
+      "title": "Paul Divjak : Eisenbirne / edition selene, Wien 1999 (1. Aufl.)  / gut",
+      "author": null,
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/UYkAAOSwYZVkVprP/s-l225.jpg",
+      "isbn": "385266103",
+      "slug": "paul-divjak-eisenbirne-selene-wien-gut",
+      "price": "21.33",
+      "currency": "USD",
+      "itemId": "v1|204328509248|0",
+      "url": "https://www.ebay.com/itm/204328509248?_skw=Edition+Selene&hash=item2f92ed9f40:g:UYkAAOSwYZVkVprP"
+    },
+    {
+      "name": "Editorial Blume",
+      "category": "Publications",
+      "title": "Grand Prix En Las Carreras",
+      "author": "Michael Frewin",
+      "publisher": "Editorial Blume",
+      "year": "1968",
+      "image": "https://i.ebayimg.com/images/g/MWgAAeSwFFJq~2gm/s-l225.jpg",
+      "isbn": null,
+      "slug": "grand-prix-en-las-carreras",
+      "price": "21.21",
+      "currency": "USD",
+      "itemId": "v1|900105219024|0",
+      "url": "https://www.ebay.com/itm/900105219024?_skw=Editorial+Blume&hash=itemd19273abd0:g:MWgAAeSwFFJq~2gm"
+    },
+    {
+      "name": "Editorial Reverté",
+      "category": "Publications",
+      "title": "Humanocracia (Humanocracy, Spanish Edition) : Creando Organizaciones Tan Increíbles Como Las Personas Que Las Componen",
+      "author": "Gary Hamel",
+      "publisher": "Editorial Reverté",
+      "year": "2022",
+      "image": "https://i.ebayimg.com/images/g/7HYAAeSwAT1rJsTg/s-l225.jpg",
+      "isbn": "841796345",
+      "slug": "humanocracia-creando-organizaciones-tan-incre-bles-como-las-personas-que-las-com",
+      "price": "6.22",
+      "currency": "USD",
+      "itemId": "v1|198575932715|0",
+      "url": "https://www.ebay.com/itm/198575932715?_skw=Editorial+Revert%C3%A9&hash=item2e3c0c452b:g:7HYAAeSwAT1rJsTg"
+    },
+    {
+      "name": "Elizabeth Plater-Zyberk",
+      "category": "Architects",
+      "title": "Suburban Nation : the Rise of Sprawl and the Decline of the American Dream",
+      "author": "Jeff Speck, Andres Duany, Elizabeth Plater-Zyberk",
+      "publisher": "Farrar, Straus & Giroux",
+      "year": "2000",
+      "image": "https://i.ebayimg.com/images/g/948AAeSwjh9rIBro/s-l225.jpg",
+      "isbn": "086547557",
+      "slug": "suburban-nation-the-rise-of-sprawl-and-the-decline-of-the-american-dream",
+      "price": "10.00",
+      "currency": "USD",
+      "itemId": "v1|840220642369|0",
+      "url": "https://www.ebay.com/itm/840220642369?_skw=Elizabeth+Plater-Zyberk&hash=itemc3a10d8c41:g:948AAeSwjh9rIBro"
+    },
+    {
+      "name": "Ellen Lupton",
+      "category": "Designers",
+      "title": "Thinking with Type, 2nd Revised Ed : a Critical Guide for Designers, Writers, Editors, and Students",
+      "author": "Ellen Lupton",
+      "publisher": "Princeton Architectural Press",
+      "year": "2010",
+      "image": "https://i.ebayimg.com/images/g/ATYAAeSwllxq9P3t/s-l225.jpg",
+      "isbn": "156898969",
+      "slug": "thinking-with-type-2nd-revised-ed-a-critical-guide-for-designers-writers-editors",
+      "price": "4.24",
+      "currency": "USD",
+      "itemId": "v1|264628032171|0",
+      "url": "https://www.ebay.com/itm/264628032171?_skw=Ellen+Lupton&hash=item3d9d0f52ab:g:ATYAAeSwllxq9P3t"
+    },
+    {
+      "name": "Elías Torres",
+      "category": "Architects",
+      "title": "Vida y Hechos De Francisco Villa",
+      "author": "Ing. Elías Torres",
+      "publisher": "Editorial Época",
+      "year": "2008",
+      "image": "https://i.ebayimg.com/images/g/qWkAAeSw5o1pzs-S/s-l225.jpg",
+      "isbn": null,
+      "slug": "vida-y-hechos-de-francisco-villa",
+      "price": "7.99",
+      "currency": "USD",
+      "itemId": "v1|198249836582|0",
+      "url": "https://www.ebay.com/itm/198249836582?_skw=El%C3%ADas+Torres&hash=item2e289c7026:g:qWkAAeSw5o1pzs-S"
+    },
+    {
+      "name": "Emil Ruder",
+      "category": "Designers",
+      "title": "Typography: A Manual of Design",
+      "author": "Emil Ruder",
+      "publisher": "Hasting House Publisher",
+      "year": "1981",
+      "image": "https://i.ebayimg.com/images/g/z7QAAeSwx8VqyT09/s-l225.jpg",
+      "isbn": null,
+      "slug": "typography-a-manual-of-design",
+      "price": "48.99",
+      "currency": "USD",
+      "itemId": "v1|366873549448|0",
+      "url": "https://www.ebay.com/itm/366873549448?_skw=Emil+Ruder&hash=item556b5e1a88:g:z7QAAeSwx8VqyT09"
+    },
+    {
+      "name": "Eric Parry",
+      "category": "Architects",
+      "title": "Vegetable Simple: a Cookbook",
+      "author": "Eric Ripert",
+      "publisher": "Random House Publishing Group",
+      "year": "2021",
+      "image": "https://i.ebayimg.com/images/g/72AAAeSwZoJqn2hQ/s-l225.jpg",
+      "isbn": "059313248",
+      "slug": "vegetable-simple-a-cookbook",
+      "price": "7.35",
+      "currency": "USD",
+      "itemId": "v1|298654747725|0",
+      "url": "https://www.ebay.com/itm/298654747725?_skw=Eric+Parry&hash=item458935cc4d:g:72AAAeSwZoJqn2hQ&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiISZ84VRMdhUEm9iLxPLUi1gThCi2tboKf4ElyU193cd%2B289kgJ3636PEhvbEjDm6CZN14eT419liiq0L51vVbuGRWbGEMfy8ynCp2lcYuM66CMq6tIxlrabftcKQ0C%2FTEgnrSah0Bq7HUmUkdBcwvmLMP7OpZV9tKKU6BUum6MOkuAgoXEuIPH%2FtjqQDzPWh09WZ0NzEkXhyNM1fuVQlayL2VUB6%2FAtMj5ZRcuyDjQpjj%2FCbPR6WkIuN1EkvlCimfDg3fynAOX%2FMDCYmYTSN1zqhdp%2ByWOnBmQjHhAM7al%2FQ%3D%3D"
+    },
+    {
+      "name": "Erik Spiekermann",
+      "category": "Designers",
+      "title": "Stop Stealing Sheep & find out how type works (4th edition)",
+      "author": "Erik Spiekermann",
+      "publisher": "TOC Publishing",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/P6oAAeSwdwxrJfwn/s-l225.jpg",
+      "isbn": "394916403",
+      "slug": "stop-stealing-sheep-find-out-how-type-works",
+      "price": "24.44",
+      "currency": "USD",
+      "itemId": "v1|407426053808|0",
+      "url": "https://www.ebay.com/itm/407426053808?_skw=Erik+Spiekermann&hash=item5edc7c36b0:g:P6oAAeSwdwxrJfwn"
+    },
+    {
+      "name": "Esther Choi",
+      "category": "Theorists, Critics & Historians",
+      "title": "Corbuffet : Edible Art and Design Classics",
+      "author": "Esther Choi",
+      "publisher": "Prestel Gmbh & Co KG.",
+      "year": "2019",
+      "image": "https://i.ebayimg.com/images/g/SAgAAeSwMCZrJqKI/s-l225.jpg",
+      "isbn": "379138472",
+      "slug": "corbuffet-edible-art-and-design-classics",
+      "price": "14.83",
+      "currency": "USD",
+      "itemId": "v1|336890575022|0",
+      "url": "https://www.ebay.com/itm/336890575022?_skw=Esther+Choi&hash=item4e703e38ae:g:SAgAAeSwMCZrJqKI&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIHAG%2Ft0TCou%2FBrtUOy2CNaUhMKLGOwuZNEBgr9lVebQqI3rANeJOIG2AWYDMwC8%2FGjH2FP%2BiCnJb7zUbUj7k0yPBdWqMwEiLW2a3iHTCcxA7hTr6%2BdZ2%2BG8K7%2FeiQoJpl8ufVNMyg0xEzK79WvzEINyBY6woluQLCvnRm5pNmJjGH7jUAfgGC3nvq0jFVVXocIBDFWuenOTZNfXCTa03lIEc9k6dcHM%2B%2FVXiRfeyy%2BkbXw0IowtyMVLOWHaAwS3AXeckLiPk4%2B%2B4atkMKgd%2BFSf03mBpUDvp17T6gBHG3d4g%3D%3D"
+    },
+    {
+      "name": "Expressionism",
+      "category": "Collectives & Movements",
+      "title": "German Expressionism : Primitivism and Modernity",
+      "author": "Jill Lloyd",
+      "publisher": "Yale University Press",
+      "year": "1991",
+      "image": "https://i.ebayimg.com/images/g/CpMAAeSwqANrEJTw/s-l225.jpg",
+      "isbn": "030004373",
+      "slug": "german-expressionism-primitivism-and-modernity",
+      "price": "120.00",
+      "currency": "USD",
+      "itemId": "v1|198840997228|0",
+      "url": "https://www.ebay.com/itm/198840997228?_skw=Expressionism&hash=item2e4bd8d56c:g:CpMAAeSwqANrEJTw&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLLeH59HZrsoJJ4RhEeEgufNcPJMUt48qO3PIghlqJGHG6YPkDNZhBv1ct9JUcATfwZG1yBqVHAt3hCRWmDEceKerXlsIFQAlWK5%2BfntTIenfAg1XDvI7GT6Z4bl%2FsPSZpe0hzpf1DxIdVO3i%2F8eMOQjCnzHRo3xX1Hp1%2FQZQzkqpreTAKKyYqFRWJ2Zs5l4rMuKAckJ4KGNqZq5l5%2BTz1opMPd5%2FJG2ZahkjgQbCqWTRSpJoK8p5tEFDvxPIK48e96kTZJZmNjObcrcWO5aRbR0opUnUbL4hbHHHOMXfDUJg%3D%3D"
+    },
+    {
+      "name": "Eyal Weizman",
+      "category": "Theorists, Critics & Historians",
+      "title": "Hollow Land : Israel's Architecture of Occupation",
+      "author": "Eyal Weizman",
+      "publisher": "Verso Books",
+      "year": "2007",
+      "image": "https://i.ebayimg.com/images/g/PesAAeSwhLBqI6Jq/s-l225.jpg",
+      "isbn": "184467125",
+      "slug": "hollow-land-israel-s-architecture-of-occupation",
+      "price": "22.50",
+      "currency": "USD",
+      "itemId": "v1|147355021320|0",
+      "url": "https://www.ebay.com/itm/147355021320?_skw=Eyal+Weizman&hash=item224f0b3008:g:PesAAeSwhLBqI6Jq&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLNJIO7wDhk1PyB7lAnePSV%2BObnv%2B6TgCI8ZxXXEHMZdzD1aJsi5U%2F0v%2FozwBzaVgjQGZBgzdb%2F%2B4dVxd%2Bt0i1cf5gnGzErCNSda7LQjXBNNDF0jicu4VK%2BaTJFcUN5tH7grkHq2p2DgzOHWAkrtwr4pQ16WooiCtSlfN2H%2FDtbYaPExwboQ7PEQg8TSsnnsMWDtY9pHwf3YkbT5Q%2ByqoljZoOVW0%2FmczWTNDdIKRBaO3I8Fq0T6HsrEzQ9mOQpYbq40r2GBIOGexfWI3OuYovRto83Soq4OkPfAjPIseOAcw%3D%3D"
+    },
+    {
+      "name": "Francis Soler",
+      "category": "Architects",
+      "title": "Towards Identity in the Psychoanalytic Encounter",
+      "author": "Colette Soler, Chantal Degril, Camille Germanos, David Kirkman",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/TtUAAeSwv1FrD7RR/s-l225.jpg",
+      "isbn": "103264549",
+      "slug": "towards-identity-in-the-psychoanalytic-encounter",
+      "price": "216.00",
+      "currency": "USD",
+      "itemId": "v1|960177378890|0",
+      "url": "https://www.ebay.com/itm/960177378890?_skw=Francis+Soler&hash=itemdf8f08164a:g:TtUAAeSwv1FrD7RR&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLXy34V%2B2QFw%2BjxTNF2F9CSzSFrURkbErohSVRklDpuQrN%2FUWHWk5%2FgpLZEGlTU%2Ft%2F27kEv17i9aQKk%2FOSHo6lZF4y0D%2BSj7yyIW1wW6kCF%2BSG0TX7j9ACMTjX5DS2fs2H1JMIigmCd0j5zQk868FUqWiQ1sXBQ%2FgS4LXWH%2FPNSYHpF4cSCY3tzeoci2f3O31MYg9SjgK2saqIUmfc41ynE4ZhEiARCW5rJfPSwXydBE%2BHGpQn%2B2lO2GAJlnavMN38V4BXCPkQcEpgCHp3Wb6cFS87%2FmG6IUwVezKN56t6vYg%3D%3D"
+    },
+    {
+      "name": "Gautam Bhatia",
+      "category": "Architects",
+      "title": "The Sentence/Gautam Bhatia",
+      "author": "Gautam Bhatia",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/eGwAAOSwBZBnMeAR/s-l225.jpg",
+      "isbn": null,
+      "slug": "the-sentence-gautam-bhatia",
+      "price": "30.35",
+      "currency": "USD",
+      "itemId": "v1|157906270648|0",
+      "url": "https://www.ebay.com/itm/157906270648?_skw=Gautam+Bhatia&hash=item24c3f279b8:g:eGwAAOSwBZBnMeAR&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLZMnufrfCLz891UTSvC6BcjLjCc56OO5t2%2FrKfpkp5Y1aR44kY0y7SMQCjKgD%2FoELA%2BVFfE3z%2BLJRN%2FdldUQBTa0EVVzZJiV%2BaG6BzvXM%2F3aDAqLfATZRml37ZASwwh8XfgmXUbG4ugn4OCbnlR0lLu4uR%2BgNx83Fo3LNNCyemdanI09tXJbL9YU9I8Odg325%2BgDDZW%2FaGXfusnuwkqtZI228fSsayghG%2F3naJu2qbm91In2TUNZSxf7W0plNZCz1TpZI6pcYOZMFV9ZmDjFmdnEksp3QK6bsnc3NhCUlTOQ%3D%3D"
+    },
+    {
+      "name": "Gibbs Smith",
+      "category": "Publications",
+      "title": "John Muir Wilderness Collection",
+      "author": "John Muir",
+      "publisher": "Gibbs Smith",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/HcoAAeSwPVFrEKkD/s-l225.jpg",
+      "isbn": null,
+      "slug": "john-muir-wilderness-collection",
+      "price": "15.00",
+      "currency": "USD",
+      "itemId": "v1|206742732903|0",
+      "url": "https://www.ebay.com/itm/206742732903?_skw=Gibbs+Smith&hash=item3022d3c067:g:HcoAAeSwPVFrEKkD&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLumiidx9Lomcz5mwtRQLKqXJUKfvC5dMwt8rkQbOfvx%2FXHrLx0i8MvntgMLSIjma9ShIS5EVRu2ALIFmqDkALQw%2B4%2FOEQrME0c2UkQ2L1kiRQkePB9oII2vsDwTTbu5y%2BMBv8LBNmtGFCmjmkOqyEYCUgml1kcuKJBOrb7kwKiE9stO0vw14PKxYAjwbVihh3v7c3AnQAfSQM7hOSNz1SCrR2pH5EfpbyuNxp61YE1e0HdRrUhduQUCN7SpbytQTOK9VM91cw%2BmfSUNcVB56xxqpi%2FhxID3OHMbnlq206t2g%3D%3D"
+    },
+    {
+      "name": "Global Tools",
+      "category": "Collectives & Movements",
+      "title": "Design Of Machinery 6th Global Edition Paperback",
+      "author": "Robert L. Norton",
+      "publisher": "McGraw-Hill Companies, T.H.E.",
+      "year": "2018",
+      "image": "https://i.ebayimg.com/images/g/lNAAAeSweUhqoHvb/s-l225.jpg",
+      "isbn": null,
+      "slug": "design-of-machinery-6th-global",
+      "price": "64.55",
+      "currency": "USD",
+      "itemId": "v1|327348975293|0",
+      "url": "https://www.ebay.com/itm/327348975293?_skw=Global+Tools&hash=item4c3784f6bd:g:lNAAAeSweUhqoHvb&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiI8nIrJjj24EHa7JWkFsT1ttQTQKlLqkLAmDGhzZbYzngJycFYMBZBVEVTOq%2BzBFxMtZu0k85dhCvir2tKkQwLn7xlLEbHcIzYuozNqNEn1cYAkJ4tgIs7A34qHgxjvSoa%2B5owkZEhoGB2tmN%2ByvNJ14YxhFpDgY0BVAfE56nM4TxJ4PWzIUQgKNXEKXyNwlfCMlu7JQOcWLZj430AtXOWSpZsSoV3GXwGca2P27QRLFpYbplXGzY0mUvzBtIqeEXcP5IGW1ix3VY3AO%2Bzn9WmUkYcRPENgFZM67cqguoxcnA%3D%3D"
+    },
+    {
+      "name": "Greg Lynn",
+      "category": "Architects",
+      "title": "Animate Form",
+      "author": "Greg Lynn",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/8vUAAeSwsjVq3lgy/s-l225.jpg",
+      "isbn": "156898083",
+      "slug": "animate-form",
+      "price": "15.00",
+      "currency": "USD",
+      "itemId": "v1|820276988842|0",
+      "url": "https://www.ebay.com/itm/820276988842?_skw=Greg+Lynn&hash=itembefc518baa:g:8vUAAeSwsjVq3lgy&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLccN47Er0qLwe8gq35AQWrgKEdNmb4J%2Bf2j%2BEgH3lUFynXy0o4Dw3r%2BfP329YKdmPU9jOYLVDJtNzzUqRjPhYjDt90rnLljYk7IZkkaWjd1Hae66WqWGmXKvTMRSbU5SlDvXB80GWbaamPj5XqQDQK80gaer9neKWSgQ8XR4h3Axy7OfTZiYdB53yu4vdx0KtdZVNqWaEsNfF0eELCxbW8yDz4Ht1rg7fcGLAPZJh49RnvWW%2BEo3DYszfkkMdGrR194HJOPrBR1OFkNRazgMVNE7Gb8nuy7Acafjwav1Hkuw%3D%3D"
+    },
+    {
+      "name": "Gregory Burgess",
+      "category": "Architects",
+      "title": "Holy Spirit : Medieval Roman Catholic and Reformation Traditions, 6th-16th Centuries",
+      "author": "Stanley M. Burgess",
+      "publisher": "Hendrickson Publishers Marketing, LLC",
+      "year": "1997",
+      "image": "https://i.ebayimg.com/images/g/zaQAAeSwbgRrJyqW/s-l225.jpg",
+      "isbn": "156563139",
+      "slug": "holy-spirit-medieval-roman-catholic-and-reformation-traditions-6th-16th-centurie",
+      "price": "12.90",
+      "currency": "USD",
+      "itemId": "v1|800929735328|0",
+      "url": "https://www.ebay.com/itm/800929735328?_skw=Gregory+Burgess&hash=itemba7b21e2a0:g:zaQAAeSwbgRrJyqW&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJ9KwiTGYdhlArFpxWDH9SxeVdt8eVqMKAvs%2FPhGWWPF5S1soohZ4iD6zfZN7nbaKxXQHkTZ8s6Mu1yWUJKn6jILSGRZpjxvC3FQnzmf2w22k90KsnSL%2BVXCG7%2FkZ25ZDSy%2B318RNM1eh3lv0RS%2BhMxySuSKJTbChURVbR2apS1EEpXwtWrSjw41auAOKIUqcU2vOpBQ9MDziP5HKaiNVWVcuqnQnQlrCJ3Xa%2BwpEtQBnsvxc%2BdQ5qD5SRunGg0EFIMmsTM2a4rW6%2FlCz7C5egasxuOOHUghOrCyKJECwxAkA%3D%3D"
+    },
+    {
+      "name": "Herb Lubalin",
+      "category": "Designers",
+      "title": "Herb Lubalin: American Graphic Designer 1918-81",
+      "author": "Adrian Shaughnessy",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/foUAAeSwcTxrIta0/s-l225.jpg",
+      "isbn": null,
+      "slug": "herb-lubalin-american-graphic-designer-81",
+      "price": "131.99",
+      "currency": "USD",
+      "itemId": "v1|960319976057|0",
+      "url": "https://www.ebay.com/itm/960319976057?_skw=Herb+Lubalin&hash=itemdf9787f279:g:foUAAeSwcTxrIta0"
+    },
+    {
+      "name": "Herbert Matter",
+      "category": "Designers",
+      "title": "God Matters",
+      "author": "Herbert Mccabe",
+      "publisher": "Bloomsbury Publishing",
+      "year": "2005",
+      "image": "https://i.ebayimg.com/images/g/wgAAAeSwsvVrJr8r/s-l225.jpg",
+      "isbn": "082647668",
+      "slug": "god-matters",
+      "price": "17.46",
+      "currency": "USD",
+      "itemId": "v1|206758909604|0",
+      "url": "https://www.ebay.com/itm/206758909604?_skw=Herbert+Matter&hash=item3023ca96a4:g:wgAAAeSwsvVrJr8r"
+    },
+    {
+      "name": "Hisao Suzuki",
+      "category": "Photographers",
+      "title": "Hisao Kohyama Works 1970-2025",
+      "author": "Hisao Kohyama",
+      "publisher": "Sayusha",
+      "year": "2026",
+      "image": "https://i.ebayimg.com/images/g/2cQAAeSwJ~1q-qzf/s-l225.jpg",
+      "isbn": null,
+      "slug": "hisao-kohyama-works",
+      "price": "325.48",
+      "currency": "USD",
+      "itemId": "v1|800923954719|0",
+      "url": "https://www.ebay.com/itm/800923954719?_skw=Hisao+Suzuki&hash=itemba7ac9ae1f:g:2cQAAeSwJ~1q-qzf&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJjI75ZS7%2BKnXiAT40FygU1b1qMwfJNLQ1%2BH%2BgNY3QBCiCSwWKEMuwTKVGyyefIjKsUBHJs6D6bq%2FchfaHCbyNhm2IRZj0G1N3Zg6yyywrGOO6VEbMihzTBDTFl8LtBUqv9Uhh2LXBJpowJVR0PJRdix0X4ioWnGPuummXJ8TOD3HPkUeZuKZuRdxM5qpYagvRhYo40NS1YcNaalOwDHctShuJemqpPRzo%2BHPJsg1G%2FoX7OP3wkr4QquAWRenBGVVdUFfz3oHLRIM398sfOvoN506ZyTg0fVumSXqjsZNXoIg%3D%3D"
+    },
+    {
+      "name": "Historic England",
+      "category": "Publications",
+      "title": "Historic England: Manchester : Unique Images from the Archives of Historic England",
+      "author": "Jean Bradburn",
+      "publisher": "Amberley Publishing",
+      "year": "2017",
+      "image": "https://i.ebayimg.com/images/g/QiUAAeSwEr1rF8b3/s-l225.jpg",
+      "isbn": "144567536",
+      "slug": "historic-england-manchester-unique-images-from-the-archives-of-historic-england",
+      "price": "20.55",
+      "currency": "USD",
+      "itemId": "v1|920231277870|0",
+      "url": "https://www.ebay.com/itm/920231277870?_skw=Historic+England&hash=itemd6420ef52e:g:QiUAAeSwEr1rF8b3"
+    },
+    {
+      "name": "Horizon Press",
+      "category": "Publications",
+      "title": "The Natural House",
+      "author": "Frank Lloyd Wright",
+      "publisher": "Horizon Press Inc.",
+      "year": "1954",
+      "image": "https://i.ebayimg.com/images/g/H8MAAeSwpuJrJXJc/s-l225.jpg",
+      "isbn": null,
+      "slug": "the-natural-house",
+      "price": "30.00",
+      "currency": "USD",
+      "itemId": "v1|940178607471|0",
+      "url": "https://www.ebay.com/itm/940178607471?_skw=Horizon+Press&hash=itemdae7030d6f:g:H8MAAeSwpuJrJXJc"
+    },
+    {
+      "name": "Jan Tschichold",
+      "category": "Designers",
+      "title": "Jan Tschichold and the New Typography : Graphic Design between the World Wars",
+      "author": "Paul Stirton",
+      "publisher": "Yale University Press",
+      "year": "2019",
+      "image": "https://i.ebayimg.com/images/g/cB8AAOSwxGlgAA1A/s-l225.jpg",
+      "isbn": "030024395",
+      "slug": "jan-tschichold-and-the-typography-graphic-design-between-the-world-wars",
+      "price": "12.59",
+      "currency": "USD",
+      "itemId": "v1|157868534053|0",
+      "url": "https://www.ebay.com/itm/157868534053?_skw=Jan+Tschichold&hash=item24c1b2a925:g:cB8AAOSwxGlgAA1A"
+    },
+    {
+      "name": "Jane Drew",
+      "category": "Architects",
+      "title": "Where Were You When I Needed You, Dad? : a Guide for Healing Your Father Wound",
+      "author": "Jane M. Drew",
+      "publisher": "Tigerlily Publishing",
+      "year": "1992",
+      "image": "https://i.ebayimg.com/images/g/WsQAAMXQuu9Rk-Mg/s-l225.jpg",
+      "isbn": "188088300",
+      "slug": "where-were-you-when-i-needed-you-dad-a-guide-for-healing-your-father-wound",
+      "price": "4.54",
+      "currency": "USD",
+      "itemId": "v1|307306695430|0",
+      "url": "https://www.ebay.com/itm/307306695430?_skw=Jane+Drew&hash=item478ce80b06:g:WsQAAMXQuu9Rk-Mg"
+    },
+    {
+      "name": "Jean Ginsberg",
+      "category": "Architects",
+      "title": "COSMOPOLITAN GREETINGS: POEMS 1986-1992",
+      "author": "Allen Ginsberg",
+      "publisher": "HarperCollins",
+      "year": "1994",
+      "image": "https://i.ebayimg.com/images/g/gsUAAeSwLAVpnzqI/s-l225.jpg",
+      "isbn": null,
+      "slug": "cosmopolitan-greetings-poems",
+      "price": "34.99",
+      "currency": "USD",
+      "itemId": "v1|376991648336|0",
+      "url": "https://www.ebay.com/itm/376991648336?_skw=Jean+Ginsberg&hash=item57c6740a50:g:gsUAAeSwLAVpnzqI"
+    },
+    {
+      "name": "Joel Sanders",
+      "category": "Architects",
+      "title": "Joel Sanders",
+      "author": "Stud Architectures of Masculinity",
+      "publisher": "Princeton Architectural Press",
+      "year": "1996",
+      "image": "https://i.ebayimg.com/images/g/o3MAAeSwJfhql80C/s-l225.jpg",
+      "isbn": "156898076",
+      "slug": "joel-sanders",
+      "price": "28.95",
+      "currency": "USD",
+      "itemId": "v1|128056943350|0",
+      "url": "https://www.ebay.com/itm/128056943350?_skw=Joel+Sanders&hash=item1dd0c9e2f6:g:o3MAAeSwJfhql80C"
+    },
+    {
+      "name": "John Wardle",
+      "category": "Architects",
+      "title": "This Building Likes Me",
+      "author": "WARDLE JOHN",
+      "publisher": "Thames and Hudson (Australia) Pty Ltd",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/9C4AAeSw3FFq4pqB/s-l225.jpg",
+      "isbn": "050050077",
+      "slug": "this-building-likes-me",
+      "price": "110.17",
+      "currency": "USD",
+      "itemId": "v1|800849934784|0",
+      "url": "https://www.ebay.com/itm/800849934784?_skw=John+Wardle&hash=itemba766039c0:g:9C4AAeSw3FFq4pqB"
+    },
+    {
+      "name": "Jones & Jones",
+      "category": "Architects",
+      "title": "Jones' Complete Barguide",
+      "author": "Stanley M. Jones",
+      "publisher": "Barguide Enterprises",
+      "year": "1977",
+      "image": "https://i.ebayimg.com/images/g/YVkAAeSwUCFrHsUK/s-l225.jpg",
+      "isbn": null,
+      "slug": "jones-complete-barguide",
+      "price": "220.00",
+      "currency": "USD",
+      "itemId": "v1|336940968675|0",
+      "url": "https://www.ebay.com/itm/336940968675?_skw=Jones+%26+Jones&hash=item4e733f2ae3:g:YVkAAeSwUCFrHsUK"
+    },
+    {
+      "name": "Josef Müller-Brockmann",
+      "category": "Designers",
+      "title": "Josef Müller-Brockmann Suttl - Pioneer of Swiss Graphic Design",
+      "author": "Josef Müller-Brockmann",
+      "publisher": "Lars Muller Publishers",
+      "year": "2015",
+      "image": "https://i.ebayimg.com/images/g/q7UAAOSwDmBY5QMv/s-l225.jpg",
+      "isbn": "303778468",
+      "slug": "josef-m-ller-brockmann-suttl-pioneer-of-swiss-graphic-design",
+      "price": "28.69",
+      "currency": "USD",
+      "itemId": "v1|227589091257|0",
+      "url": "https://www.ebay.com/itm/227589091257?_skw=Josef+M%C3%BCller-Brockmann&hash=item34fd5defb9:g:q7UAAOSwDmBY5QMv"
+    },
+    {
+      "name": "Karl Gerstner",
+      "category": "Designers",
+      "title": "die neue Graphik",
+      "author": "Karl Gerstner",
+      "publisher": "Arthur Niggli",
+      "year": "1958",
+      "image": "https://i.ebayimg.com/images/g/vdYAAeSwvkprDUv0/s-l225.jpg",
+      "isbn": null,
+      "slug": "die-neue-graphik",
+      "price": "145.00",
+      "currency": "USD",
+      "itemId": "v1|117550314380|0",
+      "url": "https://www.ebay.com/itm/117550314380?_skw=Karl+Gerstner&hash=item1b5e8b738c:g:vdYAAeSwvkprDUv0"
+    },
+    {
+      "name": "Kenya Hara",
+      "category": "Designers",
+      "title": "Ex-Formation",
+      "author": "Kenya Hara",
+      "publisher": "Lars Muller Publishers",
+      "year": "2015",
+      "image": "https://i.ebayimg.com/images/g/BssAAeSwX25rIWU4/s-l225.jpg",
+      "isbn": "303778466",
+      "slug": "ex-formation",
+      "price": "14.06",
+      "currency": "USD",
+      "itemId": "v1|257899409156|0",
+      "url": "https://www.ebay.com/itm/257899409156?_skw=Kenya+Hara&hash=item3c0c00af04:g:BssAAeSwX25rIWU4"
+    },
+    {
+      "name": "Kuldip Singh",
+      "category": "Architects",
+      "title": "Folk Medicine of Himalaya",
+      "author": "Kuldip Singh Gulia",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/~XwAAOSwMyVnfRjx/s-l225.jpg",
+      "isbn": null,
+      "slug": "folk-medicine-of-himalaya",
+      "price": "25.84",
+      "currency": "USD",
+      "itemId": "v1|146319633117|0",
+      "url": "https://www.ebay.com/itm/146319633117?_skw=Kuldip+Singh&hash=item2211546add:g:~XwAAOSwMyVnfRjx&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLeZ3sHrhmXX381zlGBt33Eswm4FVjYgYATJF9dzEdc%2BDFgsZ%2Fh%2FheiQ1HvpoOq9%2BaZUh%2FM55axWuKQI%2FaybTcshyFMXUrMQmciqYaSq2j9HgfLRpuXCo%2FqXfRxUoIeuOOFvQyLuMZTkxX7lqYCCmyCBNEmVx7Pix3djtd%2BYZVZZvu4oBjMgMDazDV9y%2BJhNR3G7OmcDOCNOOyUn4%2BaHvMoWv1K56nL1wXH3a2O3LdVJYhf7i8eOq%2BoanyK1O49SU3ad068ijiPfV6oHd5hPZ2k64Mu36vS4it8C%2FMW4y6LSg%3D%3D"
+    },
+    {
+      "name": "Ladislav Sutnar",
+      "category": "Designers",
+      "title": "ladislav sutnar",
+      "author": null,
+      "publisher": "museum of decorative arts in prague",
+      "year": "2003",
+      "image": "https://i.ebayimg.com/images/g/W7AAAeSwiiJqsF2w/s-l225.jpg",
+      "isbn": null,
+      "slug": "ladislav-sutnar",
+      "price": "150.00",
+      "currency": "USD",
+      "itemId": "v1|198655901646|0",
+      "url": "https://www.ebay.com/itm/198655901646?_skw=Ladislav+Sutnar&hash=item2e40d07fce:g:W7AAAeSwiiJqsF2w"
+    },
+    {
+      "name": "Laurie Baker",
+      "category": "Architects",
+      "title": "Jesus Revolution : How God Transformed an Unlikely Generation and How He Can Do It Again Today",
+      "author": "Greg Laurie, Ellen Vaughn",
+      "publisher": "Baker Books",
+      "year": "2018",
+      "image": "https://i.ebayimg.com/images/g/Tk4AAeSwto1p4aj0/s-l225.jpg",
+      "isbn": "080107594",
+      "slug": "jesus-revolution-how-god-transformed-an-unlikely-generation-and-how-he-can-do-it",
+      "price": "5.52",
+      "currency": "USD",
+      "itemId": "v1|397848870601|0",
+      "url": "https://www.ebay.com/itm/397848870601?_skw=Laurie+Baker&hash=item5ca1a3fec9:g:Tk4AAeSwto1p4aj0&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLg5sVMnL%2BuRqceVoyxm6%2Fflp3Z0bQ4nHi%2BT8YQ02GlHgO2Pk127enbqoMxx%2FElQdc9ZaISmJKNLq1GA8Buhr91iiz3%2BENAJHkm2%2Br9ZFlzur4CUGSJVDasMNthVVKyI%2BGP88MeSIXhDxRwSkPOS%2BHud0NQ20DJ7Q8I2MeO51K4gO4b8FGcYaRqyfvkA7ezjLyxzlbnr6ALr8Aofqb0gp3%2FQ8WdqL5eZy%2B5712Bio36bJ%2B67uoEmOd%2FWvtSjP6pPzu8P8vw54hadMS8q4Ycblhptx2ACV1vMZHZGvxzq3x8TQ%3D%3D"
+    },
+    {
+      "name": "Leslie Martin",
+      "category": "Architects",
+      "title": "Make the Grade : Everything You Need to Study Better, Stress Less, and Succeed in School",
+      "author": "Lesley Schwartz Martin",
+      "publisher": "Lerner Publishing Group",
+      "year": "2013",
+      "image": "https://i.ebayimg.com/images/g/eQkAAeSwIEhq9vol/s-l225.jpg",
+      "isbn": "193697638",
+      "slug": "make-the-grade-everything-you-need-to-study-better-stress-less-and-succeed-in-sc",
+      "price": "3.40",
+      "currency": "USD",
+      "itemId": "v1|256523433225|0",
+      "url": "https://www.ebay.com/itm/256523433225?_skw=Leslie+Martin&hash=item3bb9fcf509:g:eQkAAeSwIEhq9vol"
+    },
+    {
+      "name": "Lester Beall",
+      "category": "Designers",
+      "title": "Lester Beall Trailblazer of American Graphic Design",
+      "author": "R Roger Remington",
+      "publisher": "W. W. Norton & Company",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/brQAAeSwWi9p2HGx/s-l225.jpg",
+      "isbn": null,
+      "slug": "lester-beall-trailblazer-of-american-graphic-design",
+      "price": "19.95",
+      "currency": "USD",
+      "itemId": "v1|397823078473|0",
+      "url": "https://www.ebay.com/itm/397823078473?_skw=Lester+Beall&hash=item5ca01a7049:g:brQAAeSwWi9p2HGx"
+    },
+    {
+      "name": "Lilly Reich",
+      "category": "Architects",
+      "title": "Lilly Reich : Designer",
+      "author": "Matilda Mcquaid",
+      "publisher": "Museum of Modern Art",
+      "year": "1996",
+      "image": "https://i.ebayimg.com/images/g/kEUAAOSwhtpoXZqR/s-l225.jpg",
+      "isbn": "087070144",
+      "slug": "lilly-reich-designer",
+      "price": "120.00",
+      "currency": "USD",
+      "itemId": "v1|187367992044|0",
+      "url": "https://www.ebay.com/itm/187367992044?_skw=Lilly+Reich&hash=item2ba000aaec:g:kEUAAOSwhtpoXZqR&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKNJWCM1AEw7NEbXIBklaYEp4tjzX%2BSd8BPKM4JoUzLFTJdR5zYIYPUczXIue2KMl6KMct5q5mHD1pTqrvAZOh%2FFIqWhi9ugnkP0w3gMDYkRBpz3DFolx5XKvjK1L7ZhClv3kp0vHePYHQF0ibUHj8Ayyhr4XJj6gUf%2FLAHve1pNvrisNVPM%2FkTj%2BkqBowOBsfA9Ovi%2F8QAR3v%2BE3843hysc6OO6qgKZBM8piZugI6MsqBnYe31--LasRDLN1x2nQrUK8xvREB97NEIn5cowuQMx9mdoy0soYHmEgTAptf2iw%3D%3D"
+    },
+    {
+      "name": "Log",
+      "category": "Publications",
+      "title": "The Broken Home: Lessons in Sorrow",
+      "author": "B. M. Palmer",
+      "publisher": "Log College Press",
+      "year": "2022",
+      "image": "https://i.ebayimg.com/images/g/VPMAAeSwIVxrJzGb/s-l225.jpg",
+      "isbn": null,
+      "slug": "the-broken-home-lessons-in-sorrow",
+      "price": "17.00",
+      "currency": "USD",
+      "itemId": "v1|860248501037|0",
+      "url": "https://www.ebay.com/itm/860248501037?_skw=Log&hash=itemc84ace6b2d:g:VPMAAeSwIVxrJzGb"
+    },
+    {
+      "name": "Luster",
+      "category": "Publications",
+      "title": "Luster : A Novel",
+      "author": "Raven Leilani",
+      "publisher": "Picador",
+      "year": "2021",
+      "image": "https://i.ebayimg.com/images/g/kKEAAeSwo~5rJnwd/s-l225.jpg",
+      "isbn": "125079867",
+      "slug": "luster-a-novel",
+      "price": "5.46",
+      "currency": "USD",
+      "itemId": "v1|840028721015|0",
+      "url": "https://www.ebay.com/itm/840028721015?_skw=Luster&hash=itemc3959d0f77:g:kKEAAeSwo~5rJnwd&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiLXJpCLRdnVhZGNOgTVpQAoqCmm%2Ftjx34LBSVe8%2FOOEwNvfa3%2B8l%2FCIn30nQ8hwhSRP849hla6psqj8OWCciiP0FyRP0hcwn0E%2F4%2BUc7tngVjb5QfpJRD3JH%2FwDkFAi2KPiwDqEPwxEa15TFksaI4ik0R6ibs%2BAjtvJk9kGcfLTXMkaCoBYWFYkjUcaxDWAwtpmLLIT5ObJ5aLWdkBJPn901N6hyWQDvmGPAXO3IB0LAxKFYuYI6dT8WudRGfgFotMqTo8kzEqPh%2BMUM1n2WhGw"
+    },
+    {
+      "name": "Marsilio",
+      "category": "Publications",
+      "title": "Palladio and His Legacy : a Transatlantic Journey",
+      "author": "Charles Hind",
+      "publisher": "Marsilio Editori Spa",
+      "year": "2010",
+      "image": "https://i.ebayimg.com/images/g/mjAAAeSwD1lrJyQy/s-l225.jpg",
+      "isbn": "883170652",
+      "slug": "palladio-and-his-legacy-a-transatlantic-journey",
+      "price": "29.00",
+      "currency": "USD",
+      "itemId": "v1|860248388823|0",
+      "url": "https://www.ebay.com/itm/860248388823?_skw=Marsilio&hash=itemc84accb4d7:g:mjAAAeSwD1lrJyQy"
+    },
+    {
+      "name": "Massimo Vignelli",
+      "category": "Designers",
+      "title": "NYCTA Graphics Standards Manual",
+      "author": "Not Available",
+      "publisher": "Standards Manual, LLC",
+      "year": "2015",
+      "image": "https://i.ebayimg.com/images/g/hNoAAeSw3QtqbhU9/s-l225.jpg",
+      "isbn": "069249695",
+      "slug": "nycta-graphics-standards-manual",
+      "price": "59.99",
+      "currency": "USD",
+      "itemId": "v1|198873649386|0",
+      "url": "https://www.ebay.com/itm/198873649386?_skw=Massimo+Vignelli&hash=item2e4dcb10ea:g:hNoAAeSw3QtqbhU9"
+    },
+    {
+      "name": "Michael Bierut",
+      "category": "Designers",
+      "title": "How to",
+      "author": "Michael Bierut",
+      "publisher": "HarperCollins",
+      "year": "2015",
+      "image": "https://i.ebayimg.com/images/g/9NQAAeSwvJJq1uBI/s-l225.jpg",
+      "isbn": "006241390",
+      "slug": "how-to",
+      "price": "25.00",
+      "currency": "USD",
+      "itemId": "v1|880201963054|0",
+      "url": "https://www.ebay.com/itm/880201963054?_skw=Michael+Bierut&hash=itemccf020162e:g:9NQAAeSwvJJq1uBI"
+    },
+    {
+      "name": "Mike Nelson",
+      "category": "Artists",
+      "title": "Mike Nelson's Mind over Matters",
+      "author": "Michael J. Nelson",
+      "publisher": "HarperCollins",
+      "year": "2002",
+      "image": "https://i.ebayimg.com/images/g/zEYAAeSwFnlrIjwS/s-l225.jpg",
+      "isbn": "006093614",
+      "slug": "mike-nelson-s-mind-over-matters",
+      "price": "3.40",
+      "currency": "USD",
+      "itemId": "v1|254527404399|0",
+      "url": "https://www.ebay.com/itm/254527404399?_skw=Mike+Nelson&hash=item3b4303f96f:g:zEYAAeSwFnlrIjwS"
+    },
+    {
+      "name": "Milton Glaser",
+      "category": "Designers",
+      "title": "Shakespeare Plays Lot of 7",
+      "author": "William Shakespeare",
+      "publisher": "Signet Classic",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/u08AAeSwyStrJTqB/s-l225.jpg",
+      "isbn": null,
+      "slug": "shakespeare-plays-lot-of-7",
+      "price": "18.99",
+      "currency": "USD",
+      "itemId": "v1|198877178486|0",
+      "url": "https://www.ebay.com/itm/198877178486?_skw=Milton+Glaser&hash=item2e4e00ea76:g:u08AAeSwyStrJTqB"
+    },
+    {
+      "name": "Nikkei BP",
+      "category": "Publications",
+      "title": "おとなの仏教入門",
+      "author": "Satoko Morita",
+      "publisher": "Nikkei BP",
+      "year": "2012",
+      "image": "https://i.ebayimg.com/images/g/NrgAAeSwukpqpv4A/s-l225.jpg",
+      "isbn": null,
+      "slug": "book",
+      "price": "7.99",
+      "currency": "USD",
+      "itemId": "v1|407214297527|0",
+      "url": "https://www.ebay.com/itm/407214297527?_skw=Nikkei+BP&hash=item5ecfdd11b7:g:NrgAAeSwukpqpv4A"
+    },
+    {
+      "name": "Orfeu Negro",
+      "category": "Publications",
+      "title": "Animalário Universal do Professor Revillod (Portuguese Edition)",
+      "author": "Unknown",
+      "publisher": "Orfeu Negro",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/P9UAAeSweP5rJe4o/s-l225.jpg",
+      "isbn": "989955658",
+      "slug": "animal-rio-universal-do-professor-revillod",
+      "price": "21.84",
+      "currency": "USD",
+      "itemId": "v1|407314553419|0",
+      "url": "https://www.ebay.com/itm/407314553419?_skw=Orfeu+Negro&hash=item5ed5d6da4b:g:P9UAAeSweP5rJe4o&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIKrYp7f7e6I3YxsLyfyBw%2FfdjGw6Z8f9gBffisusHjzf76ylstCzEDsx1xj%2FNDjEp5JHIF9pQ2NjdPey%2FH%2FwRDKqQDfGmwdwgUn%2Bj6RDSCSDSZxHzZ1qqBN1tDBKW1jvdAL2%2F6OpW34zjwbSiDJN7oj1tGiM%2FJ7rGtl2NGE7za9fCgPBSr2nARF4eiL2KKUMuEavfbTCHYP7MdkadcLIY7p8QyB4Af9SiLZGdPn%2BPKDb0LRYsk0piUnBrIgiJWyo44VeV4MN0w1%2Fo%2FYSlaeeIHHZtCTMcnkJIJfnOba3CysA%3D%3D"
+    },
+    {
+      "name": "Orion Press",
+      "category": "Publications",
+      "title": "Songs of Innocence and Experience",
+      "author": "William Blake",
+      "publisher": "Orion Press",
+      "year": "1967",
+      "image": "https://i.ebayimg.com/images/g/oawAAeSwICVp~M6i/s-l225.jpg",
+      "isbn": null,
+      "slug": "songs-of-innocence-and-experience",
+      "price": "55.99",
+      "currency": "USD",
+      "itemId": "v1|377168254579|0",
+      "url": "https://www.ebay.com/itm/377168254579?_skw=Orion+Press&hash=item57d0fad673:g:oawAAeSwICVp~M6i"
+    },
+    {
+      "name": "Otl Aicher",
+      "category": "Designers",
+      "title": "Otl Aicher",
+      "author": "Ian Mclaren, Markus Rathgeb",
+      "publisher": "Phaidon Press, Incorporated",
+      "year": "2006",
+      "image": "https://i.ebayimg.com/images/g/IxAAAeSwTTBrJp4L/s-l225.jpg",
+      "isbn": "071484396",
+      "slug": "otl-aicher",
+      "price": "98.97",
+      "currency": "USD",
+      "itemId": "v1|128105312515|0",
+      "url": "https://www.ebay.com/itm/128105312515?_skw=Otl+Aicher&hash=item1dd3abf103:g:IxAAAeSwTTBrJp4L"
+    },
+    {
+      "name": "Owen Jones",
+      "category": "Theorists, Critics & Historians",
+      "title": "Owen Jones : Design, Ornament, Architecture, and Theory in an Age in Transition",
+      "author": "Carol A. Hrvol Flores",
+      "publisher": "Rizzoli International Publications, Incorporated",
+      "year": "2006",
+      "image": "https://i.ebayimg.com/images/g/RmoAAOSwTuJYpLWG/s-l225.jpg",
+      "isbn": "084782804",
+      "slug": "owen-jones-design-ornament-architecture-and-theory-in-an-age-in-transition",
+      "price": "40.82",
+      "currency": "USD",
+      "itemId": "v1|257904794113|0",
+      "url": "https://www.ebay.com/itm/257904794113?_skw=Owen+Jones&hash=item3c0c52da01:g:RmoAAOSwTuJYpLWG"
+    },
+    {
+      "name": "Pallas Athene",
+      "category": "Publications",
+      "title": "Recollections of Oscar Wilde",
+      "author": "Charles Ricketts",
+      "publisher": "Pallas Athene",
+      "year": "2012",
+      "image": "https://i.ebayimg.com/images/g/~JoAAeSw2ENq9quN/s-l225.jpg",
+      "isbn": "184368071",
+      "slug": "recollections-of-oscar-wilde",
+      "price": "63.00",
+      "currency": "USD",
+      "itemId": "v1|365955543405|0",
+      "url": "https://www.ebay.com/itm/365955543405?_skw=Pallas+Athene&hash=item5534a6716d:g:~JoAAeSw2ENq9quN&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLfUNYwpcP11lqvLn9jMXJylSyjPTTGjzhbqbfr6ZmGkde2V%2Fn4P1%2BYbD%2Bs6g5lxPOwbUxunYOWTTCLpmfIGl2l06%2BqrzG9HCMlFsybCcDJcNL51heyzdxAHmBK51P%2FR9ZquaksaLq94OcHF0N%2FIX0H%2BoiIIKugwqN3MxVUgL3dQ4MkfoiSh1ODEMRruZ2ZYWuXfFIB%2BN1XpakqkWeiggH51MgvBYZchYvITm2HZjZhkyIRYDWFdGMF0g%2FSwdDvROHyni7Ub8r7EJRcgwgwvTLu7AYaki6XjqsPR4xZU%2BQERg%3D%3D"
+    },
+    {
+      "name": "Paula Scher",
+      "category": "Designers",
+      "title": "Make It Bigger : (Illustrated Monograph on the Design Process and Work of Paula Scher)",
+      "author": "Paula Scher",
+      "publisher": "Princeton Architectural Press",
+      "year": "2005",
+      "image": "https://i.ebayimg.com/images/g/2ugAAeSwuzJp9MHq/s-l225.jpg",
+      "isbn": "156898548",
+      "slug": "make-it-bigger",
+      "price": "22.99",
+      "currency": "USD",
+      "itemId": "v1|800095704190|0",
+      "url": "https://www.ebay.com/itm/800095704190?_skw=Paula+Scher&hash=itemba496b947e:g:2ugAAeSwuzJp9MHq"
+    },
+    {
+      "name": "Piet Zwart",
+      "category": "Designers",
+      "title": "Nkf: Piet Zwart’s Avant-garde Catalog for Standard Cables, 1927–1",
+      "author": "Zwart, Piet; Meggs, Philip B.; Stirton, Paul",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/bfAAAeSwKNZqNXya/s-l225.jpg",
+      "isbn": "898914231",
+      "slug": "nkf-piet-zwart-s-avant-garde-catalog-for-standard-cables-1",
+      "price": "45.00",
+      "currency": "USD",
+      "itemId": "v1|298432284123|0",
+      "url": "https://www.ebay.com/itm/298432284123?_skw=Piet+Zwart&hash=item457bf345db:g:bfAAAeSwKNZqNXya"
+    },
+    {
+      "name": "Praxis",
+      "category": "Publications",
+      "title": "Praxis II Elementary Education: Multiple Subjects (5001)",
+      "author": "Jasper Ed.D., Kathleen",
+      "publisher": "Unknown",
+      "year": "2020",
+      "image": "https://i.ebayimg.com/images/g/pqUAAeSw4NdqaQ1W/s-l225.jpg",
+      "isbn": "861353325",
+      "slug": "praxis-ii-elementary-education-multiple-subjects",
+      "price": "18.50",
+      "currency": "USD",
+      "itemId": "v1|398224884767|0",
+      "url": "https://www.ebay.com/itm/398224884767?_skw=Praxis&hash=item5cb80d841f:g:pqUAAeSw4NdqaQ1W&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiLMufsic59Hh2yY3JK0Pft3vcTqeab8q%2FiKKfW6TD8rAxqDEe4V78oGYp6n7H0kyWYl%2FEdVCL01OS1b5Dt98ks1s8baRfGfPTE7O3ZCP8XIvk8PF292m8BivSA5wysdGkTV2oQ%2BvtWFCR3mGZGUvqsQWlJ6U7jU75fZDmElFjU5KCLq4d4NHCN1xgSR%2FliFWp6DJa%2FL3qE9EEJxQFHK36XPW8qK%2BSeX72XOsbBy7AX4umDM1ajyk%2BlyNSM80smS%2B2yrG6MzLcmq7fjspyYvNxsJ"
+    },
+    {
+      "name": "Preservation Press",
+      "category": "Publications",
+      "title": "Lighting & Wallpapers for Historic Buildings",
+      "author": "Roger W. Moss, Richard C. Nylander",
+      "publisher": "The Preservation Press",
+      "year": "1983",
+      "image": "https://i.ebayimg.com/images/g/jnUAAeSwtppqF3wB/s-l225.jpg",
+      "isbn": null,
+      "slug": "lighting-wallpapers-for-historic-buildings",
+      "price": "9.95",
+      "currency": "USD",
+      "itemId": "v1|198384501757|0",
+      "url": "https://www.ebay.com/itm/198384501757?_skw=Preservation+Press&hash=item2e30a343fd:g:jnUAAeSwtppqF3wB&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIiWKowxJWatsGD4xHe6rPFy4j1Bsq5y9E6n4HtziAUpAYWYtQOC1hA%2FVM1pNcuV2Sa2wa8QG5L4%2BtFv793gVFbNSyQzIKwLgcueWsUsbcJrJuKxCITsrfs573Zi5DT0W%2FzE3A%2Bj5Pmh3z9pza%2BvwhNZnLeIPRs%2Foiri0EoPWAW5XZwiCNVx6pk%2FaFQyGvYAuy3M69vCAhxi58pTfXXalHfa3KNcSKEDmoetdq7633%2BsYD--QTTk3g3PBvy%2FRPFKMmy2k7AcpyOdP%2FmxtEK%2F8Rcw9Z6LOT%2Bo8pAGh7vhb3eJg%3D%3D"
+    },
+    {
+      "name": "Ranjit Sabikhi",
+      "category": "Architects",
+      "title": "Ranjit S�ngh And The Sikh Barrier Between Our Grow",
+      "author": "Sir Lepel Henry Griffin",
+      "publisher": "Legare Street Press",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/HH0AAeSw1nRqie1W/s-l225.jpg",
+      "isbn": "101617912",
+      "slug": "ranjit-s-ngh-and-the-sikh-barrier-between-our-grow",
+      "price": "39.02",
+      "currency": "USD",
+      "itemId": "v1|318808691970|0",
+      "url": "https://www.ebay.com/itm/318808691970?_skw=Ranjit+Sabikhi&hash=item4a3a7a9502:g:HH0AAeSw1nRqie1W&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiInNC5dm8OV7sPoQpldYUHLiDvjYS7ZVE4qdtH7bwhPcQ3ZfKkUzbaKDohXvobVMM16dF8L9WISIxNj1qrnWkZ4DNf2yeGN6wgyafr%2BLYW3Dy6PmyaleTzXNqxXZMBnFy7EwQVgbkkI0DpXWVvvoZx0VexlAGxnPA6R7dxtyktWdKm5xLMsw7t8%2FlBNsTKOMhSdQTKJCCsECNivQW6ZcZccZ%2F3spTTfG39k4BQ%2BLkrF2k6PVcEuc%2F0sLX5d5u02EuXsbY1Ipr6Rpl2IzctHpwm49jBabVOs2y5JsBdkzjntbw%3D%3D"
+    },
+    {
+      "name": "Richard Rogers",
+      "category": "Architects",
+      "title": "Richard Rogers Partnership : Works and Projects",
+      "author": "Peter Cook, Richard Rogers, Richard Burdett",
+      "publisher": "Monacelli Press, Incorporated",
+      "year": "1996",
+      "image": "https://i.ebayimg.com/images/g/204AAeSwM8RrJJ5k/s-l225.jpg",
+      "isbn": "188525432",
+      "slug": "richard-rogers-partnership-works-and-projects",
+      "price": "3.40",
+      "currency": "USD",
+      "itemId": "v1|256483137465|0",
+      "url": "https://www.ebay.com/itm/256483137465?_skw=Richard+Rogers&hash=item3bb79617b9:g:204AAeSwM8RrJJ5k"
+    },
+    {
+      "name": "Robert Irwin",
+      "category": "Artists",
+      "title": "Robert Irwin : Site Determined",
+      "author": "Matthew Simms",
+      "publisher": "Prestel Gmbh & Co KG.",
+      "year": "2018",
+      "image": "https://i.ebayimg.com/images/g/DS8AAeSwNPFpnoq8/s-l225.jpg",
+      "isbn": "379135671",
+      "slug": "robert-irwin-site-determined",
+      "price": "8.79",
+      "currency": "USD",
+      "itemId": "v1|227230670800|0",
+      "url": "https://www.ebay.com/itm/227230670800?_skw=Robert+Irwin&hash=item34e800dfd0:g:DS8AAeSwNPFpnoq8"
+    },
+    {
+      "name": "Routledge",
+      "category": "Publications",
+      "title": "Memoirs of Joseph Grimaldi",
+      "author": "Boz (ed.); George Cruikshank (ill.)",
+      "publisher": "G. Routledge & Co., London",
+      "year": "1853",
+      "image": "https://i.ebayimg.com/images/g/o8wAAeSwLJ1rJyK7/s-l225.jpg",
+      "isbn": null,
+      "slug": "memoirs-of-joseph-grimaldi",
+      "price": "95.00",
+      "currency": "USD",
+      "itemId": "v1|801062297285|0",
+      "url": "https://www.ebay.com/itm/801062297285?_skw=Routledge&hash=itemba83089ec5:g:o8wAAeSwLJ1rJyK7"
+    },
+    {
+      "name": "Sam Jacob",
+      "category": "Architects",
+      "title": "Kind Folks Finish First : the Considerate Path to Success in Business and Life",
+      "author": "Sam Jacobs",
+      "publisher": "Wiley & Sons, Incorporated, John",
+      "year": "2022",
+      "image": "https://i.ebayimg.com/images/g/ujwAAeSwjh9rIgpb/s-l225.jpg",
+      "isbn": "111998300",
+      "slug": "kind-folks-finish-first-the-considerate-path-to-success-in-business-and-life",
+      "price": "3.40",
+      "currency": "USD",
+      "itemId": "v1|266043222200|0",
+      "url": "https://www.ebay.com/itm/266043222200?_skw=Sam+Jacob&hash=item3df16968b8:g:ujwAAeSwjh9rIgpb&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiJpM2j47YEDoaIH10HvzEKmuXCnhaIf%2FbSqPaaUl%2B0vo%2BTxLWuaZCF%2F4epFOd7egaLFEY%2Bp56C3PWsFzwwyLw3in825QnM%2Bbs7hnhUuloQoUoPglWzkF%2F2PF0uA9b7UoXweLpQjLvpzveonBvQ%2FujNSGALPEJEuphqX4%2FtqvQM0559KDi49kunD6%2B60hwfDXawstey8RojVhvul5N347OBQ06GFncOeySoLUUyxmyAbbPQzFMtuNr2%2BbJ2a2Icqj9cvtr7pYEMETSGjUbEkeOUK"
+    },
+    {
+      "name": "Saul Bass",
+      "category": "Designers",
+      "title": "Saul Bass : A Life in Film and Design",
+      "author": "Jennifer Bass, Pat Kirkham",
+      "publisher": "King Publishing, Laurence",
+      "year": "2011",
+      "image": "https://i.ebayimg.com/images/g/A8YAAeSwI2xrJwKa/s-l225.jpg",
+      "isbn": "185669752",
+      "slug": "saul-bass-a-life-in-film-and-design",
+      "price": "46.34",
+      "currency": "USD",
+      "itemId": "v1|128242861585|0",
+      "url": "https://www.ebay.com/itm/128242861585?_skw=Saul+Bass&hash=item1ddbdec611:g:A8YAAeSwI2xrJwKa"
+    },
+    {
+      "name": "Scala Arts & Heritage Publishers",
+      "category": "Publications",
+      "title": "The Houses of Guinness",
+      "author": "Adrian Tinniswood",
+      "publisher": "Scala Arts & Heritage Publishers",
+      "year": "2021",
+      "image": "https://i.ebayimg.com/images/g/5egAAeSwSzBqC8CH/s-l225.jpg",
+      "isbn": null,
+      "slug": "the-houses-of-guinness",
+      "price": "30.00",
+      "currency": "USD",
+      "itemId": "v1|820370933488|0",
+      "url": "https://www.ebay.com/itm/820370933488?_skw=Scala+Arts+%26+Heritage+Publishers&hash=itembf01eb06f0:g:5egAAeSwSzBqC8CH"
+    },
+    {
+      "name": "Seung H-Sang",
+      "category": "Architects",
+      "title": "Seung H-Sang",
+      "author": "Various",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/nkUAAeSwrDFrItXR/s-l225.jpg",
+      "isbn": "898678089",
+      "slug": "seung-h-sang",
+      "price": "62.45",
+      "currency": "USD",
+      "itemId": "v1|168931490416|0",
+      "url": "https://www.ebay.com/itm/168931490416?_skw=Seung+H-Sang&hash=item275519fa70:g:nkUAAeSwrDFrItXR"
+    },
+    {
+      "name": "Skira",
+      "category": "Publications",
+      "title": "Vingt Ans D'Activite",
+      "author": "Book",
+      "publisher": "Skira",
+      "year": "1948",
+      "image": "https://i.ebayimg.com/images/g/2UkAAeSwca1rCPs4/s-l225.jpg",
+      "isbn": null,
+      "slug": "vingt-ans-d-activite",
+      "price": "47.00",
+      "currency": "USD",
+      "itemId": "v1|880155900411|0",
+      "url": "https://www.ebay.com/itm/880155900411?_skw=Skira&hash=itemcced6139fb:g:2UkAAeSwca1rCPs4"
+    },
+    {
+      "name": "Spector Books",
+      "category": "Publications",
+      "title": "Überfahrt Roman Ehrlich Michael Disqué Spector Books Volte expanded #4 1. Aufl.",
+      "author": null,
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/unEAAeSwGFpqjebp/s-l225.jpg",
+      "isbn": "395905369",
+      "slug": "berfahrt-roman-ehrlich-michael-disqu-spector-books-volte-expanded-4-1-aufl",
+      "price": "5.43",
+      "currency": "USD",
+      "itemId": "v1|327368430415|0",
+      "url": "https://www.ebay.com/itm/327368430415?_skw=Spector+Books&hash=item4c38add34f:g:unEAAeSwGFpqjebp&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLGBLFxf6FKgrswp2ndSBpq92vaEnw5Upd6Rsfhc1z%2BPYehCfmN4TnAi8LxU0urPE6Z0EPyYlQwteaPqN%2Bp9cz3LXjFM75AyC%2BePoxaJS2pOyawPKyQL7%2BlstypCdJjzHkbWBLlHvNz%2FTi%2FjRLc%2BDi6oec0WIpRpLEsbDqZOCAYW4HdnAyrCBIOM2rdx%2FIUxLT4Dn3uQLVxIqDldVkZHjLXZOsSIi2mFDvV27IanKIeAQGbBejB92rcAYbn1PJtUfVK9JemEQNous693BFDFHx1c2Xq7Pcf00JJs%2FbM6wykJg%3D%3D"
+    },
+    {
+      "name": "Stefan Sagmeister",
+      "category": "Designers",
+      "title": "Now Is Better",
+      "author": "Stefan Sagmeister",
+      "publisher": "Phaidon Press, Incorporated",
+      "year": "2023",
+      "image": "https://i.ebayimg.com/images/g/Tq8AAeSwoiJqnxZy/s-l225.jpg",
+      "isbn": "183866696",
+      "slug": "now-is-better",
+      "price": "19.00",
+      "currency": "USD",
+      "itemId": "v1|227510902477|0",
+      "url": "https://www.ebay.com/itm/227510902477?_skw=Stefan+Sagmeister&hash=item34f8b4decd:g:Tq8AAeSwoiJqnxZy"
+    },
+    {
+      "name": "Stichting Kunstboek",
+      "category": "Publications",
+      "title": "International Floral Art 2016/2017",
+      "author": "Stichting Kunstboek",
+      "publisher": "Stichting Kunstboek",
+      "year": "2016",
+      "image": "https://i.ebayimg.com/images/g/8jYAAeSwOAhrAgGg/s-l225.jpg",
+      "isbn": null,
+      "slug": "international-floral-art",
+      "price": "15.00",
+      "currency": "USD",
+      "itemId": "v1|800948352831|0",
+      "url": "https://www.ebay.com/itm/800948352831?_skw=Stichting+Kunstboek&hash=itemba7c3df73f:g:8jYAAeSwOAhrAgGg"
+    },
+    {
+      "name": "Studio Sumo",
+      "category": "Architects",
+      "title": "Sumo Japan Sumo Association Special Edition Rare Good Condition Not for Sale",
+      "author": null,
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/t0wAAeSwJoVrJrnh/s-l225.jpg",
+      "isbn": null,
+      "slug": "sumo-japan-sumo-association-special-condition-not-for-sale",
+      "price": "125.12",
+      "currency": "USD",
+      "itemId": "v1|128260154851|0",
+      "url": "https://www.ebay.com/itm/128260154851?_skw=Studio+Sumo&hash=item1ddce6a5e3:g:t0wAAeSwJoVrJrnh&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIKgrlmRb%2Fz2C9iJvpa3hELxQJEiPPAmabfb1A%2Fr%2FaJX2oOI7b9fx1ofiiyq0taZBOgHlGufeb21mOE3EhCQ9C5f3r9jDV1doo60kZMAnsELh3fP7FNQpu6WYlog%2Fd0FZYZbSS4oFvsYd1iRjRSY4Z1Z1hEF6gD6o2w6CzQMSt%2FqqV5h5TvZDJYpEkbUFpgVeI1ttEgfbcAD6Yqf%2BKZi%2FGaMXaTRbeVZ73RG3ydATaGeiASVZYkkfHtMqMLUuicIwLm%2FoM4mJViRYUvzZR01EGfEXZ%2FlVScZeVQlohVkineZQ%3D%3D"
+    },
+    {
+      "name": "SuperNormal",
+      "category": "Designers",
+      "title": "Supernormal : Science, Yoga, and the Evidence for Extraordinary Psychic Abilities",
+      "author": "Dean Radin",
+      "publisher": "Potter/Ten SPEED/Harmony/Rodale",
+      "year": "2013",
+      "image": "https://i.ebayimg.com/images/g/VBQAAeSwamJp8kFa/s-l225.jpg",
+      "isbn": "030798690",
+      "slug": "supernormal-science-yoga-and-the-evidence-for-extraordinary-psychic-abilities",
+      "price": "6.66",
+      "currency": "USD",
+      "itemId": "v1|318222108161|0",
+      "url": "https://www.ebay.com/itm/318222108161?_skw=SuperNormal&hash=item4a17840601:g:VBQAAeSwamJp8kFa"
+    },
+    {
+      "name": "Tatiana Trouvé",
+      "category": "Artists",
+      "title": "Tatiana Trouvé",
+      "author": "Robert Storr",
+      "publisher": "Verlag Der Buchhandlung Walther König",
+      "year": "2008",
+      "image": "https://i.ebayimg.com/images/g/3IkAAeSwIpZrJy1d/s-l225.jpg",
+      "isbn": "386560352",
+      "slug": "tatiana-trouv",
+      "price": "171.63",
+      "currency": "USD",
+      "itemId": "v1|127992993278|0",
+      "url": "https://www.ebay.com/itm/127992993278?_skw=Tatiana+Trouv%C3%A9&hash=item1dccfa15fe:g:3IkAAeSwIpZrJy1d"
+    },
+    {
+      "name": "Thames & Hudson",
+      "category": "Publications",
+      "title": "The Macclesfield Psalter",
+      "author": "Stella Panayotova",
+      "publisher": "Thames & Hudson",
+      "year": "2008",
+      "image": "https://i.ebayimg.com/images/g/uHkAAeSwQa1rHvKD/s-l225.jpg",
+      "isbn": null,
+      "slug": "the-macclesfield-psalter",
+      "price": "140.00",
+      "currency": "USD",
+      "itemId": "v1|198866261626|0",
+      "url": "https://www.ebay.com/itm/198866261626?_skw=Thames+%26+Hudson&hash=item2e4d5a567a:g:uHkAAeSwQa1rHvKD&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKzDdnrs%2F45vONe3hzV6dXmuWzJWkqn5nVJDmnEECnDlf0VVWUXRqw9eh12ImozdExye6tII6NskECgxaHslaZHzLHYYAAaib%2FHwYGN4cIxPQ%2BnMFdRcH%2FRaIGkLXNirUb%2B%2F44jterHVqSmWZAjGSHF3tF1LDbu%2FLItrLG6o5d3BIbgRmgMsWfGu7ulPCYGzz97cFttFkdM6RhtUboniWUhZSYmptMV6polUb3FaBHf%2BYnBcPoGWimHTPy1yMNJve2Fs8mZO903lfKBW6jiR5MBmmlpWygoGUUsENHB51cwhQ%3D%3D"
+    },
+    {
+      "name": "Thames & Hudson Australia",
+      "category": "Publications",
+      "title": "Ramesh",
+      "author": "Jaklyn Babington",
+      "publisher": "Thames & Hudson Australia",
+      "year": "2022",
+      "image": "https://i.ebayimg.com/images/g/qYgAAeSwS5hqrdOi/s-l225.jpg",
+      "isbn": "176076248",
+      "slug": "ramesh",
+      "price": "51.64",
+      "currency": "USD",
+      "itemId": "v1|398408911206|0",
+      "url": "https://www.ebay.com/itm/398408911206?_skw=Thames+%26+Hudson+Australia&hash=item5cc3058966:g:qYgAAeSwS5hqrdOi"
+    },
+    {
+      "name": "Thresholds",
+      "category": "Publications",
+      "title": "Church Planting Thresholds : a Gospel-Centered Church Planting Guide",
+      "author": "Clint Clifton",
+      "publisher": "CreateSpace",
+      "year": "2016",
+      "image": "https://i.ebayimg.com/images/g/fKgAAeSw40Fq5YQm/s-l225.jpg",
+      "isbn": "198544184",
+      "slug": "church-planting-thresholds-a-gospel-centered-church-planting-guide",
+      "price": "5.26",
+      "currency": "USD",
+      "itemId": "v1|266991241471|0",
+      "url": "https://www.ebay.com/itm/266991241471?_skw=Thresholds&hash=item3e29eb08ff:g:fKgAAeSw40Fq5YQm"
+    },
+    {
+      "name": "Tibor Kalman",
+      "category": "Designers",
+      "title": "Tibor Kalman : Perverse Optimist",
+      "author": "Beirut Hall Kalman",
+      "publisher": "Princeton Architectural Press",
+      "year": "1998",
+      "image": "https://i.ebayimg.com/images/g/lBcAAeSwzsVrIzBB/s-l225.jpg",
+      "isbn": "156898150",
+      "slug": "tibor-kalman-perverse-optimist",
+      "price": "80.00",
+      "currency": "USD",
+      "itemId": "v1|117571648870|0",
+      "url": "https://www.ebay.com/itm/117571648870?_skw=Tibor+Kalman&hash=item1b5fd0fd66:g:lBcAAeSwzsVrIzBB"
+    },
+    {
+      "name": "Tim Griffith",
+      "category": "Photographers",
+      "title": "Stanley Saitowitz : Buildings and Projects",
+      "author": "Stanley Saitowitz",
+      "publisher": "Monacelli Press, Incorporated",
+      "year": "2005",
+      "image": "https://i.ebayimg.com/images/g/9z0AAeSwiGZrEzWT/s-l225.jpg",
+      "isbn": "158093162",
+      "slug": "stanley-saitowitz-buildings-and-projects",
+      "price": "24.49",
+      "currency": "USD",
+      "itemId": "v1|840192649283|0",
+      "url": "https://www.ebay.com/itm/840192649283?_skw=Tim+Griffith&hash=itemc39f626843:g:9z0AAeSwiGZrEzWT&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiKZOFuOM61C%2BIXZP9VGxnjWDiJUB8dVvBQAzHturz4ouQVPp%2BhOB7hbtVGr2fDkfIZRDvPtKydLDiv8BSD1jkMsvMecq4ASutZyshOZ7o6qhJqxGqxWTUOQX840a17wFxR8%2Bb4pwBnOrF92%2Fq52c5JXB8bv07ybCM4%2BsX88WGimO235M3cO3%2BAVSWMaWj3kIBSGSGRmLt%2FlujXKWAFhCAFkQqpfU2H4KIj1pJOVXACfdeZQy6OXwVbPaWA0sJnX6iIMEnzxvwF7wnxiTPyiGO9KPiMzPeHEvL0MpPrXRu%2B8dQ%3D%3D"
+    },
+    {
+      "name": "Universe Publishing",
+      "category": "Publications",
+      "title": "This Is New York; This Is Paris",
+      "author": "M. Sasek",
+      "publisher": "Universe Publishing",
+      "year": "2003",
+      "image": "https://i.ebayimg.com/images/g/bUYAAeSwhnRqScK2/s-l225.jpg",
+      "isbn": null,
+      "slug": "this-is-york-this-is-paris",
+      "price": "39.99",
+      "currency": "USD",
+      "itemId": "v1|336672301498|0",
+      "url": "https://www.ebay.com/itm/336672301498?_skw=Universe+Publishing&hash=item4e633ba1ba:g:bUYAAeSwhnRqScK2&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiI1Ty%2Bk%2FZ6kBKxDY5Q6IDGJadY3kOLc3Nq2JO0cblGnDfmuI4MjJFSODs7lJI%2FvU1RUfrjArPLVE8July8RXmFPNyBTT8x5%2BMgYrQLeu7mAfwv4ipw19ogW3ic13b%2B86NfiVJkioBVvQm%2FgPIWa9T6lYaxkFtzK4wAjiFep9Vl8G0%2F6qAyn8VSFgCq6pl76qse4oRRlDAy2GkhYIU94QojO63sfYTjLEer8wJlWXbEzfLJwWXksHinLFR3G1cRP2mh8kHbBWZ%2F056Gvo66tmB7unS%2BC9FY%2F7zJwR4JrwhR0gg%3D%3D"
+    },
+    {
+      "name": "University of California Press",
+      "category": "Publications",
+      "title": "Is Democracy Possible?",
+      "author": "John Burnheim",
+      "publisher": "University of California Press",
+      "year": "1976",
+      "image": "https://i.ebayimg.com/images/g/sHQAAeSw9LZq-Qli/s-l225.jpg",
+      "isbn": null,
+      "slug": "is-democracy-possible",
+      "price": "5.00",
+      "currency": "USD",
+      "itemId": "v1|366810799190|0",
+      "url": "https://www.ebay.com/itm/366810799190?_skw=University+of+California+Press&hash=item5567a09c56:g:sHQAAeSw9LZq-Qli"
+    },
+    {
+      "name": "University of Chicago Press",
+      "category": "Publications",
+      "title": "An Atlas of Cat Anatomy",
+      "author": "Hazel E Field & Mary E Taylor",
+      "publisher": "Second Edition - University of Chicago Press",
+      "year": "1969",
+      "image": "https://i.ebayimg.com/images/g/0E0AAOSwvPRZYD~e/s-l225.jpg",
+      "isbn": null,
+      "slug": "an-atlas-of-cat-anatomy",
+      "price": "19.95",
+      "currency": "USD",
+      "itemId": "v1|801062413860|0",
+      "url": "https://www.ebay.com/itm/801062413860?_skw=University+of+Chicago+Press&hash=itemba830a6624:g:0E0AAOSwvPRZYD~e"
+    },
+    {
+      "name": "University of Pennsylvania Press",
+      "category": "Publications",
+      "title": "Pious Irreverence: Confronting God in Rabbinic Judaism",
+      "author": "Dov Weiss",
+      "publisher": "University of Pennsylvania Press",
+      "year": "2017",
+      "image": "https://i.ebayimg.com/images/g/T8MAAeSwLb9rAoV8/s-l225.jpg",
+      "isbn": null,
+      "slug": "pious-irreverence-confronting-god-in-rabbinic-judaism",
+      "price": "78.87",
+      "currency": "USD",
+      "itemId": "v1|198814699655|0",
+      "url": "https://www.ebay.com/itm/198814699655?_skw=University+of+Pennsylvania+Press&hash=item2e4a479087:g:T8MAAeSwLb9rAoV8&amdata=enc%3AAQAMAAABADjpraP0y%2FlFjxwOn%2FEnhiK5uMxL6PqsXo%2FwYLDPmi3U45wJqtdYKXeDCxuGNWIxpSowWgmyRMYRpqpHLL8XnCcraPk%2F73l%2B%2B1RUWX3qMINcbpNyMQHamYp6j%2BnsZ3HOhJnCNNVFyg0ja2STPlRCG207pS9zMgI99umVJlndEPu7Y%2FX9EHjKujl1GUQPAQb3zoS3tnbN1z7O%2FbnrBN5J2hPfNxHtChRzwyd7M%2FdUfPw3mMfsOUTELQSvB9cBSKRaTJxKG9VXBqqcNFnAz2yzJA0VgxsbDegxwcEqPTro57U7G53Q0X0712QuC5aVt1958ZzB6WK2fi9JvKQMcjJwbtw%3D"
+    },
+    {
+      "name": "University of Texas Press",
+      "category": "Publications",
+      "title": "Twentieth-Century Art of Latin America",
+      "author": "Jacqueline Barnitz, Patrick Frank",
+      "publisher": "University of Texas Press",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/lQgAAeSwf8Fqqa7A/s-l225.jpg",
+      "isbn": null,
+      "slug": "twentieth-century-art-of-latin-america",
+      "price": "25.00",
+      "currency": "USD",
+      "itemId": "v1|128081497232|0",
+      "url": "https://www.ebay.com/itm/128081497232?_skw=University+of+Texas+Press&hash=item1dd2408c90:g:lQgAAeSwf8Fqqa7A"
+    },
+    {
+      "name": "Van Nostrand Reinhold",
+      "category": "Publications",
+      "title": "Flow-Induced Vibration",
+      "author": "Robert D. Blevins",
+      "publisher": "Van Nostrand Reinhold",
+      "year": "1990",
+      "image": "https://i.ebayimg.com/images/g/zusAAeSwHShrGsb~/s-l225.jpg",
+      "isbn": null,
+      "slug": "flow-induced-vibration",
+      "price": "85.00",
+      "currency": "USD",
+      "itemId": "v1|327501804248|0",
+      "url": "https://www.ebay.com/itm/327501804248?_skw=Van+Nostrand+Reinhold&hash=item4c40a0f2d8:g:zusAAeSwHShrGsb~&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiINiDPxtXmdUTEsd4YzF8S6aGS2odMc%2BFpe6brZnVxPK6CSv1DY3Q6r08w2IwBJQyVHdxJ2s85SUZXiYRJBj1r7GTTwIXI8lUPzFGJC9h%2FnPTL5kWpaUajpcO6Hm4GBTIrX0FrBPK4z3oX%2BxEEOmNszlO7D14cVjrqtXt1DRUE83xLEhwxS--3t%2FYoY2IaRsRbqx7yBQSsrDqtS9AWtd24%2BlJYpw8KxrLqJ%2FgDMAQZxpkIsniFKNqUzXblxIgCiJoJP%2BZvf0Dfy%2BW83EdFF%2FGrgptZFuHF9qL%2BQ4ZACMWZrhQ%3D%3D"
+    },
+    {
+      "name": "Verso",
+      "category": "Publications",
+      "title": "Red State Revolt : the Teachers' Strike Wave and Working-Class Politics",
+      "author": "Eric Blanc",
+      "publisher": "Verso Books",
+      "year": "2019",
+      "image": "https://i.ebayimg.com/images/g/Ul0AAeSw~DtqvI5q/s-l225.jpg",
+      "isbn": "178873574",
+      "slug": "red-state-revolt-the-teachers-strike-wave-and-working-class-politics",
+      "price": "5.58",
+      "currency": "USD",
+      "itemId": "v1|336820088490|0",
+      "url": "https://www.ebay.com/itm/336820088490?_skw=Verso&hash=item4e6c0aaeaa:g:Ul0AAeSw~DtqvI5q&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiLW2WBxtnsfV769y6q%2F1Pw9UaSOe7nnFbNZyJxH5DvvUY3PNsvr7eS17x3enDbUcbNbljnHu--eoZhbkEfGu462atj0%2FVhWF2kWl7M4loeiV4FHJzqE0DcyJYXtsDwbEu6brD9qRXj4hE%2BKDCQmYEUwgtzt%2BJA7BpGEFj01RNeZGZQUu0gIksqxGFKEI%2F0pWpTfMiP5nek4pVOUrJ%2Be6YxQVWaHN2WJIjf4Wvhj5DqdmUPejkGz0TYQPvhvHxVsGxEUPOJtVvZrHY6rJXICRPFm"
+    },
+    {
+      "name": "Vilanova Artigas",
+      "category": "Architects",
+      "title": "Joao Batista Vilanova Artigas (Em Portugues do Brasil)",
+      "author": "Miguel Antonio Buzzar",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/dL0AAeSwEgprJqKC/s-l225.jpg",
+      "isbn": "853960774",
+      "slug": "joao-batista-vilanova-artigas",
+      "price": "74.40",
+      "currency": "USD",
+      "itemId": "v1|920265922858|0",
+      "url": "https://www.ebay.com/itm/920265922858?_skw=Vilanova+Artigas&hash=itemd6441f992a:g:dL0AAeSwEgprJqKC"
+    },
+    {
+      "name": "W. W. Norton",
+      "category": "Publications",
+      "title": "Leadership: Essential Writings by Our Greatest Thinkers",
+      "author": "Elizabeth D. Samet",
+      "publisher": "W. W. Norton",
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/vqIAAeSwkHlrJt04/s-l225.jpg",
+      "isbn": null,
+      "slug": "leadership-essential-writings-by-our-greatest-thinkers",
+      "price": "18.00",
+      "currency": "USD",
+      "itemId": "v1|840234939597|0",
+      "url": "https://www.ebay.com/itm/840234939597?_skw=W.+W.+Norton&hash=itemc3a1e7b4cd:g:vqIAAeSwkHlrJt04"
+    },
+    {
+      "name": "Wim Crouwel",
+      "category": "Designers",
+      "title": "Wim Crouwel : Mode en Module",
+      "author": "Frederike Huygen en Hugues C. Boekraad",
+      "publisher": null,
+      "year": null,
+      "image": "https://i.ebayimg.com/images/g/o2AAAeSwXhlq8smC/s-l225.jpg",
+      "isbn": null,
+      "slug": "wim-crouwel-mode-en-module",
+      "price": "375.00",
+      "currency": "USD",
+      "itemId": "v1|117513721630|0",
+      "url": "https://www.ebay.com/itm/117513721630?_skw=Wim+Crouwel&hash=item1b5c5d171e:g:o2AAAeSwXhlq8smC"
+    },
+    {
+      "name": "Yale University Press",
+      "category": "Publications",
+      "title": "Republic of Letters",
+      "author": "Marc Fumaroli",
+      "publisher": "Yale University Press",
+      "year": "2018",
+      "image": "https://i.ebayimg.com/images/g/MpIAAeSwhg5rJtQu/s-l225.jpg",
+      "isbn": "030022160",
+      "slug": "republic-of-letters",
+      "price": "24.00",
+      "currency": "USD",
+      "itemId": "v1|138018531538|0",
+      "url": "https://www.ebay.com/itm/138018531538?_skw=Yale+University+Press&hash=item20228ba8d2:g:MpIAAeSwhg5rJtQu"
     }
   ],
-  "noResults": [],
+  "noResults": [
+    {
+      "name": "2G",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "A+ Architecture in Belgium",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "a21studio",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Abdel-Wahed El-Wakil",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Achyut Kanvinde",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Alex de Rijke / dRMM",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Alexandre Alves Costa",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Alexei Shchusev",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Alvar Aalto Foundation",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Amanda Levete",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "AMC (Le Moniteur Architecture)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Anne Holtrop",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Any",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Applied Research and Design Publishing",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Aranguren & Gallegos",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Arkitektens Forlag (Danish Architectural Press)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Arkitektur Förlag",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Arkitektur N",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Arne Korsmo",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "ASNOVA",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Atelier d'Architecture Autogérée",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Aulis Blomstedt",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Bearth & Deplazes",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Bimal Patel",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Birkhäuser Basics",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Bogdan Bogdanović",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Boonserm Premthada",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Budi Pradono",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Canadian Centre for Architecture (CCA)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Carin Smuts",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Casemate Academic",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Cassiano Branco",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Cecilia Puga",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Christian Marinotti Edizioni",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Cité de l'architecture et du patrimoine",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Coleman Coker",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Columbia Books on Architecture and the City (GSAPP)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Conradin Clavuot",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "D'A (D'Architectures)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Dafne Editora",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Dalian University of Technology Press (DUT)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Danish Architecture Centre (DAC)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Demas Nwoko",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Deutsche Bauzeitung (db)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Deutsches Architekturmuseum (DAM)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Duangrit Bunnag",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Editora Martins Fontes",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Editora Perspectiva",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Editorial ARQ (Ediciones ARQ)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Editorial Escala",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Editorial Nobuko",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Eko Prawoto",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Elias Khuri",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Ensamble Studio (Antón García-Abril)",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Episode Publishers",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Escher GuneWardena",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Exyzt",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "FAT (Fashion Architecture Taste)",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Fearon Hay",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Feilden Fowles",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Felipe Assadi",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Finnish Architectural Review (ARK)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Flora Ruchat-Roncati",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Frank van Klingeren",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Fundación Arquia",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gabinete de Arquitectura",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gawie Fagan",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Georges Descombes",
+      "category": "Landscape & Urbanism",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Germán del Sol",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gillespie Kidd & Coia",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gino Pollini",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Glass Chain (Gläserne Kette)",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gloria Cabral",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gonzalo Mardones",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gonçalo Byrne",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gruppo 7",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Gruppo Strum",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Guillermo Vázquez Consuegra",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Haefeli Moser Steiger",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Han Tümertekin",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Hannibal Books",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Harvard Graduate School of Design (GSD) Publications",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Herbst Architects",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Het Nieuwe Instituut",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Heydar Ghiai",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Hijjas Kasturi",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Hild und K",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Hochparterre Bücher",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Hugo Häring",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Humboldt Books",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Hérault Arnod",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Idea Books",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Ildefons Cerdà",
+      "category": "Landscape & Urbanism",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Isi Metzstein",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Ivan Chtcheglov",
+      "category": "Theorists, Critics & Historians",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Ivan Vitić",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Jaap Bakema",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Jafar Tukan",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Jan Kaplický / Future Systems",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Javier Corvalán",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Jensen & Skodvin",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Jo Noero",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Joe Osae-Addo",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Johan Celsing",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Johannes Duiker",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "John Godwin and Gillian Hopwood",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Josep Antoni Coderch",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Joseph Allen Stein",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "José Cruz Ovalle",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "João Filgueiras Lima (Lelé)",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "João Luís Carrilho da Graça",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "João Mendes Ribeiro",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Juraj Neidhardt",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Kamran Diba",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Karim Nader",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Kennedy & Violich",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Kongjian Yu / Turenscape",
+      "category": "Landscape & Urbanism",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Kunlé Adeyemi / NLÉ",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Lacol",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Lampreave",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Lettera Ventidue",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "LTL Architects",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Lund Hagem",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Marcel Lods",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Marcio Kogan / Studio MK27",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Mariam Kamara / Atelier Masōmī",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Mario Ridolfi",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Mario Roberto Álvarez",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Marjetica Potrč",
+      "category": "Artists",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Mark",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Marko Mušič",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Marte.Marte",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Mendrisio Academy Press",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Metropolis Books",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Miguel Fisac",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Miller & Maranta",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Minsuk Cho / Mass Studies",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Mphethi Morojele",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Muf architecture/art",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Murat Tabanlıoğlu",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Museum of Finnish Architecture (MFA)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Museum of Modern Art (MoMA)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Müry Salzmann",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Nayyar Ali Dada",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Neave Brown",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "OASE",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Olson Kundig (Tom Kundig)",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Oluwole Olumuyiwa",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "OSA Group",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Oxford Architecture Guides",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Pancho Guedes",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Pardal Monteiro",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Paredes Pedrosa",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Park Books",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Peter Kerig",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Presses polytechniques et universitaires romandes (PPUR)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Raed Abillama",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Rael San Fratello",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Rafael Pelli",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Reima Pietilä",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Renaat Braem",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Revathi Kamath",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Ricardo Porro",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Richard Leplastrier",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Robbrecht en Daem",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Romano Guerra Editora",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Rory Gardiner",
+      "category": "Photographers",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Roy Grounds",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Sanaksenaho Architects",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Saucier + Perrotte",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Scott Tallon Walker",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Sep Ruf",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Sergio Bernardes",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Smithsons and the New Brutalists",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Solano Benítez",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Standard Architecture (Zhang Ke)",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Stanko Kristl",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Sumayya Vally / Counterspace",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Sven Markelius",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Svensk Byggtjänst",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Sydney Ancher",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Takeshi Hosaka",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Tay Kheng Soon",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Techniques & Architecture",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Tendenza (Italian Rationalism)",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Torpedo Press",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "UFO (Italian group)",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Unit Editions",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Utopie (French group)",
+      "category": "Collectives & Movements",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Valentine Gunasekara",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Vicens + Ramos",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Victoria and Albert Museum Publishing",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Vjenceslav Richter",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Volume (Archis)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Wiley (Architectural Design, AD)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Witherford Watson Mann",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Yale School of Architecture (Perspecta)",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Yang Tingbao",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Yung Ho Chang / Atelier FCJZ",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Zhang Lei / AZL",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Álvaro Puntoni",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Albert Morancé",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions B2",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions de la Villette",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions du Linteau",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions du Moniteur",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Dunod",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Eterotopia",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Manuella",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Mardaga",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Parenthèses",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Pavillon de l'Arsenal",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Picard",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Éditions Vincent, Fréal & Cie",
+      "category": "Publications",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    },
+    {
+      "name": "Émile Aillaud",
+      "category": "Architects",
+      "noResult": true,
+      "lastTried": "2026-12-20T02:02:43.018Z"
+    }
+  ],
   "blocklist": [
     {
       "itemId": null,
