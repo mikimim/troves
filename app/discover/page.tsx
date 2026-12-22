@@ -7,6 +7,7 @@ import { CATEGORIES, type Category } from "@/lib/architects";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
+import { bookHref } from "@/lib/book-href";
 
 export const dynamic = "force-dynamic";
 
@@ -157,7 +158,7 @@ npm run warm:discover`}
             {visible.map((e) => (
               <li key={`${e.name}-${e.slug}`} className="group">
                 <Link
-                  href={`/book/${e.slug}?q=${encodeURIComponent(e.name)}`}
+                  href={bookHref(e.slug, e.name)}
                   className="block"
                 >
                   <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-3 overflow-hidden">

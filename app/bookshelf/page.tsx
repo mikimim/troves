@@ -14,6 +14,7 @@ import {
   type FavoriteBook,
 } from "@/lib/bookshelf";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
+import { bookHref } from "@/lib/book-href";
 
 export default function BookshelfPage() {
   const [hydrated, setHydrated] = useState(false);
@@ -69,7 +70,7 @@ export default function BookshelfPage() {
               <li key={b.slug} className="group">
                 <div className="relative">
                   <Link
-                    href={`/book/${b.slug}?q=${encodeURIComponent(b.query)}`}
+                    href={bookHref(b.slug, b.query)}
                     className="block"
                   >
                     <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-6 overflow-hidden">

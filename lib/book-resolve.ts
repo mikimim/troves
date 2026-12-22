@@ -1,0 +1,127 @@
+import { cache } from "react";
+import { readBlocklist, readDiscoverCache } from "./discover";
+import type { BlockedListing, DiscoverEntry } from "./discover-types";
+import { decodeSlug } from "./book-href";
+
+export { bookHref, decodeSlug } from "./book-href";
+
+export type BookDetail = {
+  name: string;
+  title: string;
+  author: string | null;
+  publisher: string | null;
+  year: string | null;
+  image: string | null;
+  isbn: string | null;
+  slug: string;
+  price: string;
+  currency: string;
+  itemId?: string | null;
+  url?: string | null;
+};
+
+export type ResolvedBook =
+  | { status: "ok"; book: BookDetail; query: string }
+  | { status: "blocked"; blocked: BlockedListing }
+  | { status: "missing" };
+
+function detailFromCache(entry: DiscoverEntry): BookDetail {
+  return {
+    name: entry.name,
+    title: entry.title,
+    author: entry.author,
+    publisher: entry.publisher,
+    year: entry.year,
+    image: entry.image,
+    isbn: entry.isbn,
+    slug: entry.slug,
+    price: entry.price,
+    currency: entry.currency,
+    itemId: entry.itemId ?? null,
+    url: entry.url ?? null,
+  };
+}
+
+function normalizeQuery(value: string): string {
+  return value.trim().toLowerCase();
+}
+
+// Cache stores one snapshot per name, and slugs are not globally unique.
+// Prefer the entry whose name matches the `q` that listing pages already put
+// on the URL so duplicate slugs open the book the visitor actually clicked.
+export function findCachedBook(
+  slug: string,
+  query?: string,
+): DiscoverEntry | undefined {
+  const decoded = decodeSlug(slug);
+  const entries = readDiscoverCache();
+  const q = query?.trim().toLowerCase();
+  if (q) {
+    const named = entries.find(
+      (e) => e.slug === decoded && e.name.toLowerCase() === q,
+    );
+    if (named) return named;
+  }
+  return entries.find((e) => e.slug === decoded);
+}
+
+export function findCachedBooksForQuery(query: string): DiscoverEntry[] {
+  const q = normalizeQuery(query);
+  if (!q) return [];
+  const entries = readDiscoverCache();
+  const exactName = entries.filter((e) => e.name.toLowerCase() === q);
+  if (exactName.length > 0) return exactName;
+  return entries.filter((e) => {
+    if (e.name.toLowerCase().includes(q)) return true;
+    if (e.title.toLowerCase().includes(q)) return true;
+    if (e.author?.toLowerCase().includes(q)) return true;
+    if (e.slug.includes(q.replace(/\s+/g, "-"))) return true;
+    return false;
+  });
+}
+
+function findBlockedBook(slug: string): BlockedListing | undefined {
+  const titleKeyFromSlug = decodeSlug(slug).replace(/-/g, " ").trim();
+  return readBlocklist().find((b) => b.titleKey === titleKeyFromSlug);
+}
+
+function resolveBookDetailUncached(
+  slug: string,
+  queryParam?: string,
+): ResolvedBook {
+  const decoded = decodeSlug(slug);
+  const query = queryParam?.trim() ?? "";
+  const cached = findCachedBook(decoded, query);
+  if (cached) {
+    return {
+      status: "ok",
+      book: detailFromCache(cached),
+      query: query || cached.name,
+    };
+  }
+
+  const blocked = findBlockedBook(decoded);
+  if (blocked) return { status: "blocked", blocked };
+
+  // Older browse links used live eBay slugs that are not in the weekly
+  // cache. If the URL still carries the architect/search name, open that
+  // name's cached snapshot instead of 404ing or calling eBay again.
+  if (query) {
+    const matches = findCachedBooksForQuery(query);
+    const exactName = matches.filter(
+      (e) => e.name.toLowerCase() === query.toLowerCase(),
+    );
+    const fallback = exactName[0] ?? (matches.length === 1 ? matches[0] : null);
+    if (fallback) {
+      return {
+        status: "ok",
+        book: detailFromCache(fallback),
+        query: fallback.name,
+      };
+    }
+  }
+
+  return { status: "missing" };
+}
+
+export const resolveBookDetail = cache(resolveBookDetailUncached);

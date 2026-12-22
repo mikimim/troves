@@ -12,6 +12,7 @@ import { formatPublishedDate } from "@/lib/site";
 import { PixelAssembly } from "./_components/PixelAssembly";
 import { BookCoverPlaceholder } from "./_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "./_components/InlineBlockButton";
+import { bookHref } from "@/lib/book-href";
 
 export const dynamic = "force-dynamic";
 
@@ -112,7 +113,7 @@ export default function Home() {
                 {row.entries.map((e) => (
                   <li key={`${row.category}-${e.name}`} className="group">
                     <Link
-                      href={`/book/${e.slug}?q=${encodeURIComponent(e.name)}`}
+                      href={bookHref(e.slug, e.name)}
                       className="block"
                     >
                       <div className="aspect-[3/4] relative bg-[#F2F2F2] mb-3 overflow-hidden">

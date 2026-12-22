@@ -8,10 +8,14 @@ import { FavoriteButton } from "@/app/_components/FavoriteButton";
 import { DetailSidebar } from "@/app/_components/DetailSidebar";
 import { LiveListings } from "@/app/_components/LiveListings";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
-import { readBlocklist, readCachedNames, readDiscoverCache } from "@/lib/discover";
+import { readCachedNames } from "@/lib/discover";
+import { bookHref } from "@/lib/book-href";
+import { resolveBookDetail } from "@/lib/book-resolve";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
+
+export const dynamic = "force-dynamic";
 
 type Params = Promise<{ slug: string }>;
 type SearchParams = Promise<{ q?: string }>;
@@ -25,21 +29,27 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const { q } = await searchParams;
+  const resolved = await resolveBookDetail(slug, q);
   const query = q?.trim() || "architecture book";
-  const snapshot = readDiscoverCache().find((e) => e.slug === slug);
-  const title = snapshot?.title ?? slug.replace(/-/g, " ");
-  const author = snapshot?.author;
-  const publisher = snapshot?.publisher;
-  const year = snapshot?.year;
-  const metaTitle = author ? `${title} — ${author}` : title;
+
+  if (resolved.status !== "ok") {
+    const title = slug.replace(/-/g, " ");
+    return {
+      title,
+      description: `${title}. Live price and seller listings on ${SITE_NAME}.`,
+    };
+  }
+
+  const { book } = resolved;
+  const metaTitle = book.author ? `${book.title} — ${book.author}` : book.title;
   const descParts = [
-    author ? `by ${author}` : null,
-    publisher,
-    year,
+    book.author ? `by ${book.author}` : null,
+    book.publisher,
+    book.year,
     `Live price and seller listings on ${SITE_NAME}.`,
   ].filter(Boolean);
-  const description = `${title}. ${descParts.join(" · ")}`;
-  const canonical = `/book/${encodeURIComponent(slug)}?q=${encodeURIComponent(query)}`;
+  const description = `${book.title}. ${descParts.join(" · ")}`;
+  const canonical = bookHref(book.slug, resolved.query || query);
   return {
     title: metaTitle,
     description,
@@ -49,7 +59,7 @@ export async function generateMetadata({
       description,
       url: `${SITE_URL}${canonical}`,
       type: "article",
-      images: snapshot?.image ? [snapshot.image] : undefined,
+      images: book.image ? [book.image] : undefined,
     },
   };
 }
@@ -63,69 +73,61 @@ export default async function BookPage({
 }) {
   const { slug } = await params;
   const { q } = await searchParams;
+  const resolved = await resolveBookDetail(slug, q);
 
-  const snapshot = readDiscoverCache().find((e) => e.slug === slug);
-  if (!snapshot) {
-    // Slug not in cache. Check whether it corresponds to something on the
-    // blocklist (slug ≈ titleKey with hyphens for spaces) and, if so, render
-    // a friendly "removed" page instead of a bare 404.
-    const titleKeyFromSlug = slug.replace(/-/g, " ").trim();
-    const blocked = readBlocklist().find(
-      (b) => b.titleKey === titleKeyFromSlug,
+  if (resolved.status === "blocked") {
+    const { blocked } = resolved;
+    return (
+      <div className="min-h-screen bg-white text-[#111]">
+        <main className="mx-auto max-w-2xl px-10 py-24 text-center">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#9A9A9A] mb-6">
+            Removed
+          </p>
+          <h1 className="text-4xl font-normal leading-[1.1] tracking-tight mb-6">
+            This book is no longer in the archive.
+          </h1>
+          <p className="text-sm text-[#555] mb-10">
+            An editor removed “{blocked.title}” from Troves. Explore other
+            books on the homepage.
+          </p>
+          <Link
+            href="/"
+            className="inline-block text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2"
+          >
+            Back to home →
+          </Link>
+        </main>
+      </div>
     );
-    if (blocked) {
-      return (
-        <div className="min-h-screen bg-white text-[#111]">
-          <main className="mx-auto max-w-2xl px-10 py-24 text-center">
-            <p className="text-xs uppercase tracking-[0.3em] text-[#9A9A9A] mb-6">
-              Removed
-            </p>
-            <h1 className="text-4xl font-normal leading-[1.1] tracking-tight mb-6">
-              This book is no longer in the archive.
-            </h1>
-            <p className="text-sm text-[#555] mb-10">
-              An editor removed “{blocked.title}” from Troves. Explore other
-              books on the homepage.
-            </p>
-            <Link
-              href="/"
-              className="inline-block text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2"
-            >
-              Back to home →
-            </Link>
-          </main>
-        </div>
-      );
-    }
-    notFound();
   }
 
-  const query = q?.trim() || snapshot.name;
+  if (resolved.status === "missing") notFound();
 
+  const { book, query } = resolved;
   const cachedNames = readCachedNames();
   const availableArchitects = ARCHITECT_ENTRIES.filter((e) =>
     cachedNames.has(e.name.toLowerCase()),
   );
 
-  const price = Number.parseFloat(snapshot.price);
+  const price = Number.parseFloat(book.price);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Book",
-    name: snapshot.title,
-    ...(snapshot.author && {
-      author: { "@type": "Person", name: snapshot.author },
+    name: book.title,
+    ...(book.author && {
+      author: { "@type": "Person", name: book.author },
     }),
-    ...(snapshot.publisher && {
-      publisher: { "@type": "Organization", name: snapshot.publisher },
+    ...(book.publisher && {
+      publisher: { "@type": "Organization", name: book.publisher },
     }),
-    ...(snapshot.year && { datePublished: snapshot.year }),
-    ...(snapshot.isbn && { isbn: snapshot.isbn }),
-    ...(snapshot.image && { image: snapshot.image }),
-    url: `${SITE_URL}/book/${encodeURIComponent(slug)}?q=${encodeURIComponent(query)}`,
+    ...(book.year && { datePublished: book.year }),
+    ...(book.isbn && { isbn: book.isbn }),
+    ...(book.image && { image: book.image }),
+    url: `${SITE_URL}${bookHref(book.slug, query)}`,
     ...(Number.isFinite(price) && {
       offers: {
         "@type": "Offer",
-        priceCurrency: snapshot.currency,
+        priceCurrency: book.currency,
         price: price.toFixed(2),
         availability: "https://schema.org/InStock",
       },
@@ -150,10 +152,10 @@ export default async function BookPage({
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-12 mb-20">
             <div className="sm:col-span-4">
               <div className="aspect-[3/4] relative bg-[#F2F2F2] overflow-hidden">
-                {snapshot.image ? (
+                {book.image ? (
                   <Image
-                    src={sizedEbayImage(snapshot.image, 960) ?? snapshot.image}
-                    alt={snapshot.title}
+                    src={sizedEbayImage(book.image, 960) ?? book.image}
+                    alt={book.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 320px"
                     className="object-contain p-4"
@@ -162,7 +164,7 @@ export default async function BookPage({
                 ) : (
                   <BookCoverPlaceholder size="lg" />
                 )}
-                <InlineBlockButton name={snapshot.name} title={snapshot.title} />
+                <InlineBlockButton name={book.name} title={book.title} />
               </div>
             </div>
 
@@ -171,40 +173,40 @@ export default async function BookPage({
                 01 / Title
               </p>
               <h1 className="text-4xl leading-[1.1] tracking-tight mb-6 font-normal">
-                {snapshot.title}
+                {book.title}
               </h1>
-              {snapshot.author && (
+              {book.author && (
                 <p className="text-xs uppercase tracking-[0.2em] text-[#555] mb-8">
-                  {snapshot.author}
+                  {book.author}
                 </p>
               )}
 
               <div className="w-16 h-px bg-black mb-8" />
 
               <dl className="space-y-3 text-sm mb-10">
-                {snapshot.publisher && (
+                {book.publisher && (
                   <div className="flex gap-6">
                     <dt className="text-xs uppercase tracking-[0.2em] text-[#9A9A9A] w-24 shrink-0 pt-0.5">
                       Publisher
                     </dt>
-                    <dd>{snapshot.publisher}</dd>
+                    <dd>{book.publisher}</dd>
                   </div>
                 )}
-                {snapshot.year && (
+                {book.year && (
                   <div className="flex gap-6">
                     <dt className="text-xs uppercase tracking-[0.2em] text-[#9A9A9A] w-24 shrink-0 pt-0.5">
                       Year
                     </dt>
-                    <dd>{snapshot.year}</dd>
+                    <dd>{book.year}</dd>
                   </div>
                 )}
-                {snapshot.isbn && (
+                {book.isbn && (
                   <div className="flex gap-6">
                     <dt className="text-xs uppercase tracking-[0.2em] text-[#9A9A9A] w-24 shrink-0 pt-0.5">
                       ISBN
                     </dt>
                     <dd className="font-[family-name:var(--font-mono)] text-xs">
-                      {snapshot.isbn}
+                      {book.isbn}
                     </dd>
                   </div>
                 )}
@@ -214,7 +216,7 @@ export default async function BookPage({
                       From
                     </dt>
                     <dd className="font-[family-name:var(--font-mono)]">
-                      {snapshot.currency} {price.toFixed(2)}
+                      {book.currency} {price.toFixed(2)}
                     </dd>
                   </div>
                 )}
@@ -224,33 +226,33 @@ export default async function BookPage({
                 <FavoriteButton
                   variant="text"
                   book={{
-                    slug: snapshot.slug,
-                    title: snapshot.title,
-                    author: snapshot.author,
-                    publisher: snapshot.publisher,
-                    year: snapshot.year,
-                    image: snapshot.image,
-                    isbn: snapshot.isbn,
+                    slug: book.slug,
+                    title: book.title,
+                    author: book.author,
+                    publisher: book.publisher,
+                    year: book.year,
+                    image: book.image,
+                    isbn: book.isbn,
                     query,
                   }}
                 />
                 <a
                   href={amazonUrl({
-                    isbn: snapshot.isbn,
-                    title: snapshot.title,
-                    author: snapshot.author,
+                    isbn: book.isbn,
+                    title: book.title,
+                    author: book.author,
                   })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block text-xs uppercase tracking-[0.25em] font-medium border-b border-black pb-1 hover:border-b-2"
                 >
-                  {snapshot.isbn ? "View on Amazon →" : "Search on Amazon →"}
+                  {book.isbn ? "View on Amazon →" : "Search on Amazon →"}
                 </a>
               </div>
             </div>
           </div>
 
-          <LiveListings slug={slug} query={query} />
+          <LiveListings book={book} />
         </main>
       </div>
     </div>
