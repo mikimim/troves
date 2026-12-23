@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "What Troves collects, why, who processes it, and your rights under GDPR, CCPA, and COPPA.",
 };
 
-const LAST_UPDATED = "December 20, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -115,8 +115,10 @@ export default function PrivacyPage() {
           <li>
             <strong>Anthropic</strong> — if a Wikipedia summary isn&apos;t
             available for an architect, the site may call Anthropic&apos;s API
-            to generate a short bio. No visitor data is sent — only the
-            architect&apos;s name.
+            to generate a short bio. The same API may also write a short
+            summary of a book from its catalogue metadata. No visitor data is
+            sent — only the architect&apos;s name or the book&apos;s title,
+            author, publisher, year, and ISBN when those fields are known.
           </li>
           <li>
             <strong>eBay</strong> — book links point to live eBay listings.

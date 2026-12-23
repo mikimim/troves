@@ -27,6 +27,7 @@ Add:
 - `EBAY_APP_ID` — your eBay App ID
 - `EBAY_CERT_ID` — your eBay Cert ID
 - `EBAY_ENV` — `production` (or `sandbox`)
+- `ANTHROPIC_API_KEY` — from console.anthropic.com; used to generate cached book summaries after the weekly warmup
 
 The workflow at `.github/workflows/warm-cache.yml` runs at **06:00 UTC** and **18:00 UTC** every day. It commits the refreshed cache back to the repo, which auto-triggers a Vercel redeploy. You can also trigger it manually from the **Actions** tab.
 
@@ -41,7 +42,7 @@ The workflow at `.github/workflows/warm-cache.yml` runs at **06:00 UTC** and **1
 | `EBAY_APP_ID` | your App ID | Same as the GitHub Actions secret |
 | `EBAY_CERT_ID` | your Cert ID | Same |
 | `EBAY_ENV` | `production` | Same |
-| `ANTHROPIC_API_KEY` | from console.anthropic.com | Needed for the Claude bio fallback |
+| `ANTHROPIC_API_KEY` | from console.anthropic.com | Needed for the Claude bio fallback and book-detail summaries |
 | `ADMIN_PASSWORD` | choose a strong password | Gates `/admin` behind HTTP Basic auth |
 | `AMAZON_ASSOCIATE_TAG` | *(optional)* | If you've joined Amazon Associates — appends `?tag=` to product links |
 
@@ -63,7 +64,8 @@ Buy a domain (Namecheap, Cloudflare Registrar, etc.), then in Vercel: **Project 
 ## Operating notes
 
 - **Cache lifecycle**: GitHub Actions rewrites `data/discover-cache.json` twice a day and commits back; Vercel auto-redeploys on commit. The eyebrow on the homepage reflects the last commit's timestamp.
-- **Manual refresh**: In the **Actions** tab on GitHub, pick "Warm discover cache" → **Run workflow**. Takes ~5 minutes.
+- **Manual refresh**: In the **Actions** tab on GitHub, pick "Warm discover cache" → **Run workflow**. The eBay pass takes ~5 minutes; summary generation then fills any missing book notes and reuses summaries already stored in `data/book-summaries.json`.
+- **Book summaries**: Each `/book/[slug]` page shows a cached 2–3 sentence summary when one is available. Run `npm run warm:summaries` locally (needs `ANTHROPIC_API_KEY` in `.env.local`) to pre-generate them. If the key is missing or a generation call fails, the page simply omits the summary.
 - **Admin edits**: Changes you make in `/admin` are written to the live JSON on the Vercel filesystem — but the serverless filesystem is **ephemeral**. Admin edits only persist until the next deploy or cache refresh overwrites them. If you want admin edits to stick, pull the repo, edit locally, and push.
 - **Rate limit**: eBay free tier is 5,000/day. Twice-daily warmups use ~2,000 (×2 = ~4,000). Live `/browse` traffic shares the remaining headroom. If you hit the ceiling, apply for eBay's "Application Growth Check" (free, ~a week).
 - **Monitoring**: Vercel's project dashboard shows runtime logs. Failing eBay requests will surface there.

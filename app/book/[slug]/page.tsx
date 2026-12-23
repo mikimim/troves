@@ -11,6 +11,7 @@ import { ARCHITECT_ENTRIES } from "@/lib/architects";
 import { readCachedNames } from "@/lib/discover";
 import { bookHref } from "@/lib/book-href";
 import { resolveBookDetail } from "@/lib/book-resolve";
+import { getBookSummary } from "@/lib/book-summary";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
@@ -41,6 +42,7 @@ export async function generateMetadata({
   }
 
   const { book } = resolved;
+  const summary = await getBookSummary(book);
   const metaTitle = book.author ? `${book.title} — ${book.author}` : book.title;
   const descParts = [
     book.author ? `by ${book.author}` : null,
@@ -48,7 +50,7 @@ export async function generateMetadata({
     book.year,
     `Live price and seller listings on ${SITE_NAME}.`,
   ].filter(Boolean);
-  const description = `${book.title}. ${descParts.join(" · ")}`;
+  const description = summary ?? `${book.title}. ${descParts.join(" · ")}`;
   const canonical = bookHref(book.slug, resolved.query || query);
   return {
     title: metaTitle,
@@ -104,6 +106,7 @@ export default async function BookPage({
   if (resolved.status === "missing") notFound();
 
   const { book, query } = resolved;
+  const summary = await getBookSummary(book);
   const cachedNames = readCachedNames();
   const availableArchitects = ARCHITECT_ENTRIES.filter((e) =>
     cachedNames.has(e.name.toLowerCase()),
@@ -114,6 +117,7 @@ export default async function BookPage({
     "@context": "https://schema.org",
     "@type": "Book",
     name: book.title,
+    ...(summary && { description: summary }),
     ...(book.author && {
       author: { "@type": "Person", name: book.author },
     }),
@@ -176,8 +180,17 @@ export default async function BookPage({
                 {book.title}
               </h1>
               {book.author && (
-                <p className="text-xs uppercase tracking-[0.2em] text-[#555] mb-8">
+                <p
+                  className={`text-xs uppercase tracking-[0.2em] text-[#555] ${
+                    summary ? "mb-6" : "mb-8"
+                  }`}
+                >
                   {book.author}
+                </p>
+              )}
+              {summary && (
+                <p className="text-base leading-[1.6] text-[#333] mb-8 max-w-xl">
+                  {summary}
                 </p>
               )}
 
