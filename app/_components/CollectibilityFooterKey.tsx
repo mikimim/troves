@@ -34,7 +34,7 @@ export function CollectibilityFooterKey() {
           href="/about#collectibility"
           className="shrink-0 text-[11px] uppercase tracking-[0.25em] text-[#9A9A9A] hover:text-black hover:underline underline-offset-4"
         >
-          Collectibility →
+          How ratings work →
         </Link>
       </div>
     </div>
