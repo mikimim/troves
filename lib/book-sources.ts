@@ -31,6 +31,7 @@ export type TrovesListingSignals = {
   currency?: string | null;
   itemId?: string | null;
   url?: string | null;
+  listings?: { itemId?: string | null; url?: string | null }[] | null;
 };
 
 function digitsOnly(value: string): string {
@@ -372,7 +373,9 @@ export function trovesCacheSource(book: TrovesListingSignals): BookSourceRecord 
   if (book.year) fields.push("year");
   if (book.isbn) fields.push("isbn");
   if (book.price) fields.push("price");
-  if (book.itemId || book.url) fields.push("listing");
+  if (book.itemId || book.url || (book.listings && book.listings.length > 0)) {
+    fields.push("listing");
+  }
   return { provider: "troves-cache", fields };
 }
 
@@ -380,7 +383,12 @@ export function formatGroundedFacts(
   book: TrovesListingSignals,
   facts: BibliographicFacts,
 ): string {
-  const listingCount = book.itemId || book.url ? 1 : 0;
+  const listingCount =
+    book.listings && book.listings.length > 0
+      ? book.listings.length
+      : book.itemId || book.url
+        ? 1
+        : 0;
   const lines = [
     "Retrieved bibliographic facts:",
     facts.title ? `Matched title: ${facts.title}` : null,

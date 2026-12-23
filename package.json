@@ -8,6 +8,7 @@
     "start": "next start",
     "warm:discover": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs",
     "warm:discover:refresh": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs --refresh",
+    "warm:discover:listings": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs --backfill-listings",
     "warm:summaries": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs",
     "warm:summaries:refresh": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs --refresh"
   },
