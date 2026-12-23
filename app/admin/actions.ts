@@ -48,8 +48,9 @@ export async function deleteEntry(
   revalidatePath("/");
   revalidatePath("/discover");
   revalidatePath("/browse");
-  revalidatePath("/admin");
   revalidatePath("/book");
+  revalidatePath(`/book/${entry.slug}`);
+  revalidatePath("/admin");
   return { ok: true, title: entry.title };
 }
 
@@ -63,6 +64,29 @@ export async function unblockListing(signature: {
   const ok = removeFromBlocklist(signature);
   if (ok) revalidatePath("/admin");
   return { ok };
+}
+
+export async function keepFlaggedBook(
+  name: string,
+): Promise<{ ok: boolean; title?: string }> {
+  const { readDiscoverCacheUnfiltered } = await import("@/lib/discover");
+  const { keepSummaryReview } = await import("@/lib/book-summary");
+
+  const entry = readDiscoverCacheUnfiltered().find(
+    (e) => e.name.toLowerCase() === name.toLowerCase(),
+  );
+  if (!entry) return { ok: false };
+
+  const ok = keepSummaryReview(entry);
+  if (ok) {
+    revalidatePath("/");
+    revalidatePath("/discover");
+    revalidatePath("/browse");
+    revalidatePath("/book");
+    revalidatePath(`/book/${entry.slug}`);
+    revalidatePath("/admin");
+  }
+  return { ok, title: entry.title };
 }
 
 export async function updateEntry(

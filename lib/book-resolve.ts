@@ -130,7 +130,7 @@ function findBlockedBook(
   );
 }
 
-function resolveBookDetailUncached(
+export function resolveBookDetailUncached(
   slug: string,
   queryParam?: string,
 ): ResolvedBook {

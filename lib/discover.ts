@@ -20,6 +20,7 @@ import type {
   NoResultMarker,
   Publication,
 } from "./discover-types";
+import { filterPublicDiscoverEntries } from "./public-visibility";
 
 export function titleKeyFor(title: string): string {
   return blockedTitleKey(title);
@@ -35,7 +36,11 @@ export const NO_RESULT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const CACHE_PATH = path.join(process.cwd(), "data", "discover-cache.json");
 
 let cachedFile: { mtimeMs: number; file: CacheFile } | null = null;
-let cachedVisible: { mtimeMs: number; entries: DiscoverEntry[] } | null = null;
+let cachedVisible: {
+  mtimeMs: number;
+  summariesMtimeMs: number;
+  entries: DiscoverEntry[];
+} | null = null;
 
 function cacheMtimeMs(): number {
   try {
@@ -125,14 +130,31 @@ export function readDiscoverCacheUnfiltered(): DiscoverEntry[] {
   return readCacheFile().entries;
 }
 
+const SUMMARIES_PATH = path.join(process.cwd(), "data", "book-summaries.json");
+
+function summariesMtimeMs(): number {
+  try {
+    return fs.statSync(SUMMARIES_PATH).mtimeMs;
+  } catch {
+    return -1;
+  }
+}
+
 export function readDiscoverCache(): DiscoverEntry[] {
   const file = readCacheFile();
   const mtimeMs = cacheMtimeMs();
-  if (cachedVisible && cachedVisible.mtimeMs === mtimeMs) {
+  const summariesMtime = summariesMtimeMs();
+  if (
+    cachedVisible &&
+    cachedVisible.mtimeMs === mtimeMs &&
+    cachedVisible.summariesMtimeMs === summariesMtime
+  ) {
     return cachedVisible.entries;
   }
-  const entries = filterBlockedBooks(file.entries, file.blocklist);
-  cachedVisible = { mtimeMs, entries };
+  const entries = filterPublicDiscoverEntries(
+    filterBlockedBooks(file.entries, file.blocklist),
+  );
+  cachedVisible = { mtimeMs, summariesMtimeMs: summariesMtime, entries };
   return entries;
 }
 

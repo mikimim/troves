@@ -6,8 +6,9 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import { blockedListingFromBook, blockedRecordsMatch } from "@/lib/blocked";
 import type { BlockedListing, DiscoverEntry } from "@/lib/discover-types";
+import type { RelevanceReviewItem } from "@/lib/relevance-review-types";
 import { ebayLinkForEntry } from "@/lib/ebay-url";
-import { deleteEntry, unblockListing, updateEntry } from "./actions";
+import { deleteEntry, keepFlaggedBook, unblockListing, updateEntry } from "./actions";
 import { useAdminMode } from "@/app/_components/useAdminMode";
 
 type EditableFields = {
@@ -25,9 +26,11 @@ type EditableFields = {
 export function AdminClient({
   entries,
   blocklist,
+  reviewQueue,
 }: {
   entries: DiscoverEntry[];
   blocklist: BlockedListing[];
+  reviewQueue: RelevanceReviewItem[];
 }) {
   const [books, setBooks] = useState(entries);
   const [blocked, setBlocked] = useState(blocklist);
@@ -37,6 +40,7 @@ export function AdminClient({
   const [editingName, setEditingName] = useState<string | null>(null);
   const [draft, setDraft] = useState<EditableFields | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [queue, setQueue] = useState(reviewQueue);
   const [isPending, startTransition] = useTransition();
   const [adminMode, setAdminMode] = useAdminMode();
 
@@ -47,6 +51,10 @@ export function AdminClient({
   useEffect(() => {
     setBlocked(blocklist);
   }, [blocklist]);
+
+  useEffect(() => {
+    setQueue(reviewQueue);
+  }, [reviewQueue]);
 
   const filtered = useMemo(() => {
     const needle = filter.trim().toLowerCase();
@@ -127,6 +135,9 @@ export function AdminClient({
       setBooks((current) =>
         current.filter((e) => e.name.toLowerCase() !== name.toLowerCase()),
       );
+      setQueue((current) =>
+        current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
+      );
       if (entry) {
         const blockedBook = blockedListingFromBook({
           itemId: entry.itemId ?? null,
@@ -139,6 +150,22 @@ export function AdminClient({
         setBlocked((current) => [blockedBook, ...current]);
       }
       setStatus(`Blocked "${result.title ?? title}".`);
+    });
+  };
+
+  const doKeep = (name: string, title: string) => {
+    startTransition(async () => {
+      const result = await keepFlaggedBook(name);
+      if (!result.ok) {
+        setStatus("Keep failed — no cached summary for this book.");
+        return;
+      }
+      setQueue((current) =>
+        current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
+      );
+      setStatus(
+        `Kept "${result.title ?? title}". It will stay off the review queue.`,
+      );
     });
   };
 
@@ -358,6 +385,70 @@ export function AdminClient({
             {filtered.length} of {books.length}
           </p>
         </div>
+
+        <details className="mb-10 border border-[#E5E5E5]" open>
+          <summary className="cursor-pointer px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] hover:bg-[#FAFAFA]">
+            Relevance review · {queue.length}
+          </summary>
+          {queue.length === 0 ? (
+            <p className="px-4 py-4 text-sm text-[#555] border-t border-[#E5E5E5]">
+              No books are waiting for review. After summaries are generated,
+              titles flagged as irrelevant or uncertain appear here and stay
+              off the public site until you Keep or Block them.
+            </p>
+          ) : (
+            <ul>
+              {queue.map((item) => (
+                <li
+                  key={item.key}
+                  className="px-4 py-5 border-t border-[#E5E5E5]"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
+                    <div>
+                      <p className="text-sm font-medium">{item.name}</p>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#777]">
+                        {item.relevance}
+                        {item.isbn ? ` · isbn ${item.isbn}` : ""}
+                      </p>
+                    </div>
+                    <div className="flex gap-4">
+                      {item.ebayHref ? (
+                        <a
+                          href={item.ebayHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                        >
+                          View on eBay ↗
+                        </a>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => doKeep(item.name, item.title)}
+                        disabled={isPending}
+                        className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                      >
+                        Keep
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => doDelete(item.name, item.title)}
+                        disabled={isPending}
+                        className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
+                      >
+                        Block
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm mb-2">{item.title}</p>
+                  <p className="text-sm text-[#555] mb-2">{item.summary}</p>
+                  <p className="text-xs text-[#777]">{item.relevanceReason}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
+
 
         <ul className="border-t border-black">
           {filtered.map((e) => (
