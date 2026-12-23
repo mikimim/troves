@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { CATEGORIES } from "@/lib/architects";
 import { readDiscoverCache } from "@/lib/discover";
+import { bookHref } from "@/lib/book-href";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const cache = readDiscoverCache();
@@ -31,7 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // One detail page per cached book.
   const bookUrls: MetadataRoute.Sitemap = cache.map((e) => ({
-    url: `${SITE_URL}/book/${e.slug}?q=${encodeURIComponent(e.name)}`,
+    url: `${SITE_URL}${bookHref(e.slug, e.name)}`,
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.5,

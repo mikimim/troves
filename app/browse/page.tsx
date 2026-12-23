@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { ARCHITECTS } from "@/lib/architects";
 import { fetchBio, type Bio } from "@/lib/bio";
 import { LiveBrowseGrid } from "../_components/LiveBrowseGrid";
+import { findCachedBooksForQuery } from "@/lib/book-resolve";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
 
 const ARCHITECT_SET = new Set(ARCHITECTS.map((n) => n.toLowerCase()));
 
@@ -69,7 +72,10 @@ export default async function Browse({
             <h3 className="text-xs uppercase tracking-[0.3em]">Titles</h3>
           </div>
 
-          <LiveBrowseGrid query={query} />
+          <LiveBrowseGrid
+            query={query}
+            entries={findCachedBooksForQuery(query)}
+          />
         </main>
       </div>
     </div>
