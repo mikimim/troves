@@ -366,13 +366,10 @@ export async function fetchBibliographicFacts(
 
 export function trovesCacheSource(book: TrovesListingSignals): BookSourceRecord {
   const fields = ["title", "name"];
-  if (book.category) fields.push("category");
   if (book.author) fields.push("author");
   if (book.publisher) fields.push("publisher");
   if (book.year) fields.push("year");
   if (book.isbn) fields.push("isbn");
-  if (book.price) fields.push("price");
-  if (book.itemId || book.url) fields.push("listing");
   return { provider: "troves-cache", fields };
 }
 
@@ -380,32 +377,58 @@ export function formatGroundedFacts(
   book: TrovesListingSignals,
   facts: BibliographicFacts,
 ): string {
-  const listingCount = book.itemId || book.url ? 1 : 0;
   const lines = [
-    "Retrieved bibliographic facts:",
+    "Retrieved bibliographic facts about the work and published editions in general.",
+    "These dates and publishers describe the work or a retrieved edition record. They do not identify any specific copy currently offered for sale.",
     facts.title ? `Matched title: ${facts.title}` : null,
     facts.authors.length ? `Matched authors: ${facts.authors.join(", ")}` : null,
     facts.publishers.length
       ? `Matched publishers: ${facts.publishers.join(", ")}`
       : null,
-    facts.publishDate ? `Matched publish date: ${facts.publishDate}` : null,
+    facts.publishDate
+      ? `Matched publish date: ${facts.publishDate} (work or retrieved edition record; not proof of the edition of any copy for sale)`
+      : null,
     facts.isbn ? `Matched ISBN: ${facts.isbn}` : null,
     facts.pageCount ? `Page count: ${facts.pageCount}` : null,
     facts.subjects.length ? `Subjects: ${facts.subjects.join("; ")}` : null,
     facts.description ? `Description: ${facts.description}` : null,
     "",
-    "Troves catalogue / listing signals:",
-    `Catalogue title: ${book.title}`,
-    `Catalogue listing name: ${book.name}`,
-    book.category ? `Category: ${book.category}` : null,
-    book.author ? `Catalogue author: ${book.author}` : null,
-    book.publisher ? `Catalogue publisher: ${book.publisher}` : null,
-    book.year ? `Catalogue year: ${book.year}` : null,
-    book.isbn ? `Catalogue ISBN: ${book.isbn}` : null,
-    book.price
-      ? `Current cached listing price: ${book.currency ?? ""} ${book.price}`.trim()
+    "Verified book metadata used only to identify the work:",
+    `Title: ${book.title}`,
+    `Associated name: ${book.name}`,
+    book.author ? `Author: ${book.author}` : null,
+    book.publisher ? `Publisher: ${book.publisher}` : null,
+    book.year
+      ? `Year: ${book.year} (identifying metadata only; do not treat this as a first-edition or printing claim)`
       : null,
-    `Cached listing count for this title: ${listingCount}`,
+    book.isbn ? `ISBN: ${book.isbn}` : null,
   ];
   return lines.filter((line) => line !== null).join("\n");
+}
+
+export function groundedFactsLeakMarketplaceSignals(
+  payload: string,
+  book: TrovesListingSignals,
+): boolean {
+  const haystack = payload.toLowerCase();
+  const category = book.category?.trim();
+  if (category && /[,&]| /.test(category) && haystack.includes(category.toLowerCase())) {
+    return true;
+  }
+  if (/\bcategory\s*:/i.test(payload)) return true;
+  if (/\blisting price\b/i.test(payload) || /\blisting count\b/i.test(payload)) {
+    return true;
+  }
+  const price = book.price?.trim();
+  const currency = book.currency?.trim();
+  if (price && currency) {
+    const priced = `${currency} ${price}`.toLowerCase();
+    if (haystack.includes(priced) || haystack.includes(`${price} ${currency}`.toLowerCase())) {
+      return true;
+    }
+  }
+  if (price && /(?:listing|cached|current).{0,24}price/i.test(payload) && payload.includes(price)) {
+    return true;
+  }
+  return false;
 }

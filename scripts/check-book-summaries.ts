@@ -1,13 +1,19 @@
 import { readDiscoverCache } from "../lib/discover";
 import {
+  isAcceptableSummary,
   readCachedSummary,
   summaryFingerprint,
+  summaryHasForbiddenContent,
   summaryKey,
   ensureBookSummary,
+  SUMMARY_SYSTEM_PROMPT,
 } from "../lib/book-summary";
 import {
+  formatGroundedFacts,
+  groundedFactsLeakMarketplaceSignals,
   hasEnoughBibliographicFacts,
   isbnCandidates,
+  trovesCacheSource,
 } from "../lib/book-sources";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -103,8 +109,139 @@ async function main() {
     );
   }
 
+  const listing = {
+    name: "Aaron Betsky",
+    slug: "architecture-matters",
+    category: "Theorists, Critics & Historians",
+    title: "Architecture Matters",
+    author: "Aaron Betsky",
+    publisher: "Thames & Hudson",
+    year: "2017",
+    isbn: "0500519080",
+    price: "13.05",
+    currency: "USD",
+    itemId: "1234567890",
+    url: "https://www.ebay.com/itm/1234567890",
+  };
+  const facts = {
+    title: "Architecture Matters",
+    authors: ["Aaron Betsky"],
+    publishers: ["Thames & Hudson"],
+    publishDate: "2017",
+    isbn: "0500519080",
+    description:
+      "Architecture matters. To our cities, to our planet, to our personal lives.",
+    subjects: ["Architecture", "Philosophy"],
+    pageCount: 144,
+    sources: [],
+  };
+  for (const entry of entries) {
+    const entryPayload = formatGroundedFacts(entry, {
+      ...facts,
+      title: entry.title,
+    });
+    assert(
+      !groundedFactsLeakMarketplaceSignals(entryPayload, entry),
+      `prompt payload leaked marketplace signals for ${entry.slug}`,
+    );
+    if (entry.category && /[,&]| /.test(entry.category)) {
+      assert(
+        !entryPayload.includes(entry.category),
+        `prompt payload included internal category for ${entry.slug}`,
+      );
+    }
+    if (entry.price && entry.currency) {
+      assert(
+        !entryPayload.includes(`${entry.currency} ${entry.price}`),
+        `prompt payload included listing price for ${entry.slug}`,
+      );
+    }
+  }
+
+  const payload = formatGroundedFacts(listing, facts);
+  assert(
+    !groundedFactsLeakMarketplaceSignals(payload, listing),
+    "Grok prompt payload should omit listing price and internal category",
+  );
+  assert(!payload.includes("13.05"), "prompt payload must not include listing price");
+  assert(!payload.includes("USD"), "prompt payload must not include listing currency");
+  assert(
+    !payload.includes("Theorists, Critics & Historians"),
+    "prompt payload must not include internal category names",
+  );
+  assert(!/category\s*:/i.test(payload), "prompt payload must not include a category field");
+  assert(!/listing price/i.test(payload), "prompt payload must not mention listing price");
+  assert(!/listing count/i.test(payload), "prompt payload must not mention listing count");
+  assert(!/current catalogue/i.test(payload), "prompt payload must not mention the catalogue");
+  assert(payload.includes("Architecture Matters"), "prompt payload should keep the book title");
+  assert(payload.includes("Thames & Hudson"), "prompt payload should keep verified publisher");
+  assert(
+    payload.includes("not proof of the edition of any copy for sale"),
+    "publish dates should be framed as work or edition records, not the listed copy",
+  );
+  assert(
+    !summaryFingerprint(listing).includes("Theorists"),
+    "summary fingerprint should not depend on internal category",
+  );
+  assert(
+    !summaryFingerprint(listing).includes("13.05"),
+    "summary fingerprint should not depend on listing price",
+  );
+  assert(
+    !trovesCacheSource(listing).fields.includes("price") &&
+      !trovesCacheSource(listing).fields.includes("category"),
+    "summary provenance should not record price or category as grounding fields",
+  );
+  assert(
+    /never mention prices/i.test(SUMMARY_SYSTEM_PROMPT) &&
+      /never mention internal shop category names/i.test(SUMMARY_SYSTEM_PROMPT) &&
+      /never claim that any copy currently for sale is a first edition/i.test(
+        SUMMARY_SYSTEM_PROMPT,
+      ),
+    "system prompt should forbid prices, categories, and listed-copy edition claims",
+  );
+
+  const leakedPrice =
+    "The 1843 first edition of this work appears in the current catalogue at USD 13.05.";
+  const leakedCategory =
+    "It matters to architects and designers for its criticism, and is listed under theorists and critics.";
+  const leakedEdition =
+    "This copy is a first edition from 1843 and remains a landmark of architectural theory.";
+  const cleanNote =
+    "Architecture Matters, Aaron Betsky's 2017 Thames & Hudson essay, argues that buildings shape civic life as much as they shelter it. The book remains a compact primer for readers who want criticism tied to lived cities rather than isolated monuments.";
+  const workLevelEditionNote =
+    "First published in 1843, this treatise remains a foundational text for readers of architectural theory. Later reprints kept its argument about building, ornament, and civic life in circulation.";
+
+  assert(
+    summaryHasForbiddenContent(leakedPrice),
+    "summaries must not quote listing prices or catalogue placement",
+  );
+  assert(
+    summaryHasForbiddenContent(leakedCategory),
+    "summaries must not mention internal category names",
+  );
+  assert(
+    summaryHasForbiddenContent(leakedEdition),
+    "summaries must not claim the listed copy is a first edition",
+  );
+  assert(
+    !summaryHasForbiddenContent(cleanNote),
+    "a grounded note about the work itself should pass leak checks",
+  );
+  assert(
+    !summaryHasForbiddenContent(workLevelEditionNote),
+    "collectibility notes about the work or its editions in general should be allowed",
+  );
+  assert(!isAcceptableSummary(leakedPrice), "priced catalogue notes should be rejected");
+  assert(!isAcceptableSummary(leakedCategory), "category notes should be rejected");
+  assert(isAcceptableSummary(cleanNote), "a clean bookshop note should be accepted");
+  assert(
+    isAcceptableSummary(workLevelEditionNote),
+    "a work-level first-publication note should be accepted",
+  );
+
   console.log(
-    `ok: ${entries.length} summary keys, cache reads, and missing-key degradation`,
+    `ok: ${entries.length} summary keys, cache reads, missing-key degradation, and marketplace leak guards`,
   );
 }
 
