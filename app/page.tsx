@@ -13,6 +13,8 @@ import { PixelAssembly } from "./_components/PixelAssembly";
 import { BookCoverPlaceholder } from "./_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "./_components/InlineBlockButton";
 import { bookHref } from "@/lib/book-href";
+import { scoreCollectibility } from "@/lib/collectibility";
+import { CollectibilityPips } from "./_components/CollectibilityPips";
 
 export const dynamic = "force-dynamic";
 
@@ -134,9 +136,14 @@ export default function Home() {
                       <h4 className="text-xs leading-[1.3] mb-1 line-clamp-2 group-hover:underline">
                         {e.name}
                       </h4>
-                      {e.year && (
-                        <p className="text-[10px] text-[#777]">{e.year}</p>
-                      )}
+                      <div className="flex items-center justify-between gap-2">
+                        {e.year ? (
+                          <p className="text-[10px] text-[#777]">{e.year}</p>
+                        ) : (
+                          <span />
+                        )}
+                        <CollectibilityPips result={scoreCollectibility(e)} />
+                      </div>
                     </Link>
                   </li>
                 ))}
