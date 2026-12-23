@@ -75,8 +75,8 @@ export default function AboutPage() {
           secondary-market prices, whether the book comes from a specialty or
           small-press imprint, publication age considered together with market
           pricing, and verified copy-level cues in listing text such as signed,
-          slipcase, or first edition. Ratings reflect those observed signals.
-          They are never guessed by AI, and they do not certify that an
+          slipcase, or first edition. Ratings reflect current market signals
+          only — they do not guarantee resale value or certify that an
           individual seller&apos;s copy is a first edition.
         </p>
       </section>
