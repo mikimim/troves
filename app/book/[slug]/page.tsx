@@ -15,6 +15,8 @@ import { getBookSummary } from "@/lib/book-summary";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
+import { CollectibilityPips } from "@/app/_components/CollectibilityPips";
+import { scoreCollectibility } from "@/lib/collectibility";
 
 export const dynamic = "force-dynamic";
 
@@ -107,6 +109,14 @@ export default async function BookPage({
 
   const { book, query } = resolved;
   const summary = await getBookSummary(book);
+  const collectibility = scoreCollectibility({
+    title: book.title,
+    publisher: book.publisher,
+    year: book.year,
+    price: book.price,
+    currency: book.currency,
+    listings: book.listingsPopulated ? book.listings : undefined,
+  });
   const cachedNames = readCachedNames();
   const availableArchitects = ARCHITECT_ENTRIES.filter((e) =>
     cachedNames.has(e.name.toLowerCase()),
@@ -234,6 +244,13 @@ export default async function BookPage({
                   </div>
                 )}
               </dl>
+
+              <div className="mb-10">
+                <p className="text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-3">
+                  Collectibility
+                </p>
+                <CollectibilityPips result={collectibility} variant="detail" />
+              </div>
 
               <div className="flex flex-wrap items-center gap-8">
                 <FavoriteButton

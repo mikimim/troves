@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { isBlockedBook } from "../lib/blocked";
 import {
+  readBlocklist,
   readDiscoverCache,
   readDiscoverCacheUnfiltered,
 } from "../lib/discover";
@@ -33,6 +35,7 @@ function readSummariesFile(): string {
 const stored = readDiscoverCacheUnfiltered();
 assert(stored.length > 0, "discover cache should not be empty");
 
+const blocklist = readBlocklist();
 const entries = readDiscoverCache();
 assert(entries.length > 0, "public discover cache should not be empty");
 
@@ -50,6 +53,17 @@ for (const entry of stored) {
     continue;
   }
 
+  assert(
+    !isBlockedBook(entry, blocklist),
+    `blocked book leaked into unfiltered cache: ${entry.name} / ${entry.title}`,
+  );
+}
+
+for (const entry of entries) {
+  assert(
+    !isBlockedBook(entry, blocklist),
+    `blocked book leaked into resolve cache: ${entry.name} / ${entry.title}`,
+  );
   const found = findCachedBook(entry.slug, entry.name);
   assert(found, `cache miss for ${entry.slug} / ${entry.name}`);
   assert(

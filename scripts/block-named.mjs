@@ -4,10 +4,12 @@
 
 import {
   addToBlocklist,
+  blockedListingFromBook,
   deleteCacheEntry,
+  pruneBlockedFromDiscoverCache,
   readDiscoverCacheUnfiltered,
-  titleKeyFor,
 } from "../lib/discover.ts";
+import { pruneBlockedSummaries, summaryKey } from "../lib/book-summary.ts";
 import { ebayItemUrl } from "../lib/ebay-url.ts";
 
 const NAMES = [
@@ -29,17 +31,23 @@ for (const name of NAMES) {
     console.log(`SKIP ${name} — no entry in cache`);
     continue;
   }
-  addToBlocklist({
-    itemId: entry.itemId ?? null,
-    isbn: entry.isbn ?? null,
-    titleKey: titleKeyFor(entry.title),
-    name: entry.name,
-    title: entry.title,
-    url: entry.url ?? ebayItemUrl(entry.itemId),
-    blockedAt: now,
-  });
-  const removed = deleteCacheEntry(entry.name);
+  addToBlocklist(
+    blockedListingFromBook({
+      itemId: entry.itemId ?? null,
+      isbn: entry.isbn ?? null,
+      title: entry.title,
+      slug: entry.slug,
+      name: entry.name,
+      url: entry.url ?? ebayItemUrl(entry.itemId),
+      blockedAt: now,
+    }),
+  );
+  deleteCacheEntry(entry.name);
+  const pruned = pruneBlockedFromDiscoverCache();
+  pruneBlockedSummaries(
+    readDiscoverCacheUnfiltered().map((item) => summaryKey(item)),
+  );
   console.log(
-    `${removed ? "BLOCKED" : "BLOCK-ONLY"}  ${name}  ←  "${entry.title}"`,
+    `${pruned.removed.length > 0 ? "BLOCKED" : "BLOCK-ONLY"}  ${name}  ←  "${entry.title}"`,
   );
 }
