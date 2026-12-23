@@ -43,7 +43,7 @@ export default async function Browse({
   const query = q?.trim() || "Le Corbusier";
 
   const isArchitectQuery = ARCHITECT_SET.has(query.toLowerCase());
-  // Bio fetch hits Wikipedia (and optionally Claude), not eBay — safe to keep
+  // Bio fetch hits Wikipedia (and optionally Grok), not eBay — safe to keep
   // on the server even while the eBay quota is throttled.
   const bio: Bio | null = isArchitectQuery ? await fetchBio(query) : null;
 

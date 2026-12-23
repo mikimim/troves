@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Terms for using the Troves archive — plain English, short, no surprises.",
 };
 
-const LAST_UPDATED = "December 20, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function TermsPage() {
   return (
@@ -75,7 +75,7 @@ export default function TermsPage() {
 
       <Section title="Takedown">
         <p>
-          If a book link, cover image, or bio text should not appear here —
+          If a book link, cover image, bio text, or book summary should not appear here —
           because of rights, accuracy, or anything else — email{" "}
           <a href="mailto:mimimail@gmail.com" className="underline underline-offset-2">
             mimimail@gmail.com

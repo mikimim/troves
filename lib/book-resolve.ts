@@ -7,6 +7,7 @@ export { bookHref, decodeSlug } from "./book-href";
 
 export type BookDetail = {
   name: string;
+  category: string;
   title: string;
   author: string | null;
   publisher: string | null;
@@ -28,6 +29,7 @@ export type ResolvedBook =
 function detailFromCache(entry: DiscoverEntry): BookDetail {
   return {
     name: entry.name,
+    category: entry.category,
     title: entry.title,
     author: entry.author,
     publisher: entry.publisher,

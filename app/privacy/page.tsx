@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "What Troves collects, why, who processes it, and your rights under GDPR, CCPA, and COPPA.",
 };
 
-const LAST_UPDATED = "December 20, 2026";
+const LAST_UPDATED = "December 23, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -113,10 +113,21 @@ export default function PrivacyPage() {
             open-source on GitHub.
           </li>
           <li>
-            <strong>Anthropic</strong> — if a Wikipedia summary isn&apos;t
-            available for an architect, the site may call Anthropic&apos;s API
-            to generate a short bio. No visitor data is sent — only the
-            architect&apos;s name.
+            <strong>xAI</strong> — if a Wikipedia summary isn&apos;t available
+            for an architect, the site may call xAI&apos;s Grok API to generate
+            a short bio. The same API may also write a short book summary from
+            retrieved bibliographic facts. No visitor data is sent — only the
+            architect&apos;s name, or the book&apos;s title, catalogue name,
+            and author, publisher, year, and ISBN when those fields are known.
+          </li>
+          <li>
+            <strong>Open Library</strong> — book pages may look up public
+            bibliographic records by ISBN or title and author so summaries stay
+            grounded in published metadata.
+          </li>
+          <li>
+            <strong>Google Books</strong> — book pages may look up public
+            volume metadata by ISBN or title and author for the same summaries.
           </li>
           <li>
             <strong>eBay</strong> — book links point to live eBay listings.
