@@ -12,7 +12,7 @@ on:
 jobs:
   warm:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
@@ -33,11 +33,23 @@ jobs:
           EBAY_ENV: ${{ secrets.EBAY_ENV || 'production' }}
         run: npx tsx scripts/warm-discover.mjs
 
+      - name: Warm book summaries
+        env:
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          XAI_MODEL: ${{ vars.XAI_MODEL }}
+          GOOGLE_BOOKS_API_KEY: ${{ secrets.GOOGLE_BOOKS_API_KEY }}
+        run: |
+          if [ -z "$XAI_API_KEY" ]; then
+            echo "XAI_API_KEY is not set; skipping book summaries"
+            exit 0
+          fi
+          npx tsx scripts/warm-summaries.mjs
+
       - name: Commit cache if changed
         run: |
           git config user.name "troves-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data/discover-cache.json
+          git add data/discover-cache.json data/book-summaries.json
           if git diff --staged --quiet; then
             echo "No cache changes"
           else

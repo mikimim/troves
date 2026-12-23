@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { ARCHITECTS } from "@/lib/architects";
 import { fetchBio, type Bio } from "@/lib/bio";
 import { LiveBrowseGrid } from "../_components/LiveBrowseGrid";
+import { findCachedBooksForQuery } from "@/lib/book-resolve";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+
+export const dynamic = "force-dynamic";
 
 const ARCHITECT_SET = new Set(ARCHITECTS.map((n) => n.toLowerCase()));
 
@@ -40,7 +43,7 @@ export default async function Browse({
   const query = q?.trim() || "Le Corbusier";
 
   const isArchitectQuery = ARCHITECT_SET.has(query.toLowerCase());
-  // Bio fetch hits Wikipedia (and optionally Claude), not eBay — safe to keep
+  // Bio fetch hits Wikipedia (and optionally Grok), not eBay — safe to keep
   // on the server even while the eBay quota is throttled.
   const bio: Bio | null = isArchitectQuery ? await fetchBio(query) : null;
 
@@ -69,7 +72,10 @@ export default async function Browse({
             <h3 className="text-xs uppercase tracking-[0.3em]">Titles</h3>
           </div>
 
-          <LiveBrowseGrid query={query} />
+          <LiveBrowseGrid
+            query={query}
+            entries={findCachedBooksForQuery(query)}
+          />
         </main>
       </div>
     </div>
