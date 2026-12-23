@@ -152,6 +152,7 @@ export function canonicalIsbn(raw: string | null | undefined): string | null {
 export type ItemDetails = {
   isbn: string | null;
   title: string | null;
+  listingTitle: string | null;
   author: string | null;
   publisher: string | null;
   year: string | null;
@@ -159,7 +160,11 @@ export type ItemDetails = {
 };
 
 type ItemAspect = { name: string; value: string };
-type ItemDetail = { localizedAspects?: ItemAspect[]; ean?: string[] };
+type ItemDetail = {
+  title?: string;
+  localizedAspects?: ItemAspect[];
+  ean?: string[];
+};
 
 const detailsCache = new Map<string, ItemDetails>();
 const MAX_DETAILS_CACHE = 5000;
@@ -167,6 +172,7 @@ const MAX_DETAILS_CACHE = 5000;
 const EMPTY_DETAILS: ItemDetails = {
   isbn: null,
   title: null,
+  listingTitle: null,
   author: null,
   publisher: null,
   year: null,
@@ -225,6 +231,7 @@ async function fetchItemDetail(
     const details: ItemDetails = {
       isbn: canonicalIsbn(rawIsbn),
       title: clean(lookup("Book Title")),
+      listingTitle: clean(d.title),
       author: clean(lookup("Author")),
       publisher: clean(lookup("Publisher")),
       year: cleanYear(lookup("Publication Year") ?? lookup("Year Published")),

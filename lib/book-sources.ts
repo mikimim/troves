@@ -1,3 +1,8 @@
+import {
+  bibliographicMatchAgrees,
+  identityTitleForMatch,
+} from "./listing-title";
+
 const UA = "Troves/0.1 (architecture book summaries; https://troves.app)";
 
 export type BookSourceRecord = {
@@ -32,6 +37,7 @@ export type TrovesListingSignals = {
   itemId?: string | null;
   url?: string | null;
   listings?: { itemId?: string | null; url?: string | null }[] | null;
+  listingTitle?: string | null;
 };
 
 function digitsOnly(value: string): string {
@@ -95,18 +101,6 @@ async function fetchJson(url: string): Promise<unknown | null> {
   }
 }
 
-function titlesLooselyMatch(a: string, b: string): boolean {
-  const normalize = (value: string) =>
-    value
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, " ")
-      .trim();
-  const left = normalize(a);
-  const right = normalize(b);
-  if (!left || !right) return false;
-  return left.includes(right) || right.includes(left);
-}
-
 async function fetchOpenLibraryWork(
   workKey: string,
 ): Promise<{ description: string | null; subjects: string[]; url: string }> {
@@ -127,6 +121,7 @@ async function fetchOpenLibraryWork(
 
 async function fetchOpenLibraryByIsbn(
   isbn: string,
+  book: TrovesListingSignals,
 ): Promise<BibliographicFacts | null> {
   const url = `https://openlibrary.org/api/books?bibkeys=ISBN:${encodeURIComponent(isbn)}&format=json&jscmd=data`;
   const payload = (await fetchJson(url)) as Record<string, unknown> | null;
@@ -144,6 +139,7 @@ async function fetchOpenLibraryByIsbn(
       }
     | undefined;
   if (!record?.title) return null;
+  if (!bibliographicMatchAgrees(book, record.title)) return null;
 
   const editionKey = record.key;
   let description: string | null = null;
@@ -198,6 +194,7 @@ async function fetchOpenLibraryByIsbn(
 async function fetchOpenLibraryByTitle(
   title: string,
   author: string | null,
+  book: TrovesListingSignals,
 ): Promise<BibliographicFacts | null> {
   const params = new URLSearchParams({
     title,
@@ -220,7 +217,7 @@ async function fetchOpenLibraryByTitle(
   } | null;
 
   const doc = payload?.docs?.find(
-    (entry) => entry.title && titlesLooselyMatch(entry.title, title),
+    (entry) => entry.title && bibliographicMatchAgrees(book, entry.title),
   );
   if (!doc?.title || !doc.key) return null;
 
@@ -255,10 +252,11 @@ async function fetchOpenLibraryByTitle(
 async function fetchGoogleBooks(
   book: TrovesListingSignals,
 ): Promise<BibliographicFacts | null> {
+  const queryTitle = identityTitleForMatch(book);
   const query = book.isbn
     ? `isbn:${isbnCandidates(book.isbn).at(-1) ?? book.isbn}`
     : [
-        `intitle:${book.title}`,
+        `intitle:${queryTitle}`,
         book.author ? `inauthor:${book.author}` : null,
       ]
         .filter(Boolean)
@@ -289,7 +287,7 @@ async function fetchGoogleBooks(
   const item = payload?.items?.find(
     (entry) =>
       entry.volumeInfo?.title &&
-      titlesLooselyMatch(entry.volumeInfo.title, book.title),
+      bibliographicMatchAgrees(book, entry.volumeInfo.title),
   );
   const info = item?.volumeInfo;
   if (!item?.id || !info?.title) return null;
@@ -354,15 +352,21 @@ export async function fetchBibliographicFacts(
 ): Promise<BibliographicFacts | null> {
   let openLibrary: BibliographicFacts | null = null;
   for (const isbn of isbnCandidates(book.isbn)) {
-    openLibrary = await fetchOpenLibraryByIsbn(isbn);
+    openLibrary = await fetchOpenLibraryByIsbn(isbn, book);
     if (openLibrary) break;
   }
   if (!openLibrary) {
-    openLibrary = await fetchOpenLibraryByTitle(book.title, book.author);
+    openLibrary = await fetchOpenLibraryByTitle(
+      identityTitleForMatch(book),
+      book.author,
+      book,
+    );
   }
 
   const googleBooks = await fetchGoogleBooks(book);
-  return mergeFacts(openLibrary, googleBooks);
+  const merged = mergeFacts(openLibrary, googleBooks);
+  if (merged && !bibliographicMatchAgrees(book, merged.title)) return null;
+  return merged;
 }
 
 export function trovesCacheSource(book: TrovesListingSignals): BookSourceRecord {

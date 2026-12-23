@@ -1,5 +1,6 @@
 import type { Listing, ItemDetails } from "./ebay";
 import { hamming } from "./phash";
+import { chooseCatalogueTitle } from "./listing-title";
 import { normalizeTitle, slugify } from "./normalize";
 
 // Re-export so existing imports from "./group" keep working.
@@ -265,7 +266,14 @@ export function groupListings(
       (a, b) => a.title.length - b.title.length,
     )[0].title;
 
-    const canonicalTitle = pickMode(bucketDetails.map((d) => d?.title ?? null));
+    const canonicalTitle = pickMode(
+      bucketDetails.map((d, index) =>
+        chooseCatalogueTitle(
+          d?.listingTitle ?? bucket[index]?.title ?? null,
+          d?.title ?? null,
+        ) || null,
+      ),
+    );
     const author = pickMode(bucketDetails.map((d) => d?.author ?? null));
     const publisher = pickMode(bucketDetails.map((d) => d?.publisher ?? null));
     const year = pickMode(bucketDetails.map((d) => d?.year ?? null));
