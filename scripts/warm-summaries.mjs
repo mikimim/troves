@@ -11,9 +11,9 @@ const limitFlag = process.argv.find((arg) => arg.startsWith("--limit="));
 const LIMIT = limitFlag ? Number.parseInt(limitFlag.slice("--limit=".length), 10) : null;
 
 async function main() {
-  if (!process.env.ANTHROPIC_API_KEY) {
+  if (!process.env.XAI_API_KEY) {
     console.error(
-      "ANTHROPIC_API_KEY is missing. Summaries cannot be generated until the key is set.",
+      "XAI_API_KEY is missing. Summaries cannot be generated until the key is set.",
     );
     process.exit(1);
   }

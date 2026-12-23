@@ -5,6 +5,10 @@ import {
   summaryKey,
   ensureBookSummary,
 } from "../lib/book-summary";
+import {
+  hasEnoughBibliographicFacts,
+  isbnCandidates,
+} from "../lib/book-sources";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -37,10 +41,10 @@ async function main() {
     "an unknown fingerprint should miss the summary cache",
   );
 
-  const previousKey = process.env.ANTHROPIC_API_KEY;
-  delete process.env.ANTHROPIC_API_KEY;
+  const previousKey = process.env.XAI_API_KEY;
+  delete process.env.XAI_API_KEY;
   const missingKey = await ensureBookSummary(uncached);
-  if (previousKey) process.env.ANTHROPIC_API_KEY = previousKey;
+  if (previousKey) process.env.XAI_API_KEY = previousKey;
 
   assert(
     missingKey === null,
@@ -53,6 +57,40 @@ async function main() {
   assert(
     readCachedSummary(uncached) === null,
     "a failed generation should not write a summary",
+  );
+
+  assert(
+    isbnCandidates("050051908").includes("0500519080"),
+    "9-digit cached ISBNs should gain an ISBN-10 check digit",
+  );
+  assert(
+    hasEnoughBibliographicFacts({
+      title: "Architecture Matters",
+      authors: ["Aaron Betsky"],
+      publishers: ["Thames & Hudson"],
+      publishDate: "2017",
+      isbn: "0500519080",
+      description:
+        "Architecture matters. To our cities, to our planet, to our personal lives.",
+      subjects: ["Architecture", "Philosophy"],
+      pageCount: 144,
+      sources: [],
+    }),
+    "a retrieved description should be enough to ground a summary",
+  );
+  assert(
+    !hasEnoughBibliographicFacts({
+      title: "Unknown periodical",
+      authors: [],
+      publishers: [],
+      publishDate: null,
+      isbn: null,
+      description: null,
+      subjects: [],
+      pageCount: null,
+      sources: [],
+    }),
+    "thin bibliographic facts should skip summary generation",
   );
 
   const sparse = entries.find(

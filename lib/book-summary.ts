@@ -1,16 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { cache } from "react";
-import Anthropic from "@anthropic-ai/sdk";
+import {
+  fetchBibliographicFacts,
+  formatGroundedFacts,
+  hasEnoughBibliographicFacts,
+  trovesCacheSource,
+  type BookSourceRecord,
+  type TrovesListingSignals,
+} from "./book-sources";
+import { completeGrok } from "./xai";
 
-export type BookSummaryInput = {
-  name: string;
-  category?: string | null;
-  title: string;
-  author: string | null;
-  publisher: string | null;
-  year: string | null;
-  isbn: string | null;
+export type BookSummaryInput = TrovesListingSignals & {
   slug: string;
 };
 
@@ -18,6 +19,7 @@ type SummaryRecord = {
   text: string;
   fingerprint: string;
   generatedAt: string;
+  sources: BookSourceRecord[];
 };
 
 type SummaryCacheFile = {
@@ -26,17 +28,12 @@ type SummaryCacheFile = {
 };
 
 const CACHE_PATH = path.join(process.cwd(), "data", "book-summaries.json");
+const SUMMARY_SYSTEM_PROMPT =
+  "You write notes for a curated second-hand architecture and design bookshop. Output exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. Ground every claim ONLY in the retrieved bibliographic sources and verified catalogue metadata provided by the user. Do not add facts from general knowledge, and do not write a generic encyclopedia blurb. First say what the book is about and why it matters to architects, designers, or enthusiasts, using only the retrieved description and subjects. Then add a brief collectibility note only when it is tied to observable signals in the provided sources, such as publisher, year, edition, current listing price, or listing count. Never invent print runs, edition sizes, scarcity, or rarity. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If the retrieved sources are not reliable enough to support a factual summary, respond with exactly UNKNOWN and nothing else.";
 
 const memory = new Map<string, string>();
 const inflight = new Map<string, Promise<string | null>>();
 let writeChain: Promise<void> = Promise.resolve();
-
-let anthropicClient: Anthropic | null = null;
-function getAnthropic(): Anthropic | null {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  if (!anthropicClient) anthropicClient = new Anthropic();
-  return anthropicClient;
-}
 
 function emptyCache(): SummaryCacheFile {
   return { updatedAt: null, summaries: {} };
@@ -116,16 +113,6 @@ export function readCachedSummary(book: BookSummaryInput): string | null {
   return text;
 }
 
-function formatBookFacts(book: BookSummaryInput): string {
-  const lines = [`Title: ${book.title}`, `Catalogue listing: ${book.name}`];
-  if (book.category) lines.push(`Category: ${book.category}`);
-  if (book.author) lines.push(`Author: ${book.author}`);
-  if (book.publisher) lines.push(`Publisher: ${book.publisher}`);
-  if (book.year) lines.push(`Year: ${book.year}`);
-  if (book.isbn) lines.push(`ISBN: ${book.isbn}`);
-  return lines.join("\n");
-}
-
 function cleanSummary(text: string): string | null {
   const cleaned = text
     .replace(/^["'\s]+|["'\s]+$/g, "")
@@ -139,35 +126,27 @@ function cleanSummary(text: string): string | null {
   return cleaned;
 }
 
-async function generateSummary(book: BookSummaryInput): Promise<string | null> {
-  const client = getAnthropic();
-  if (!client) return null;
+async function generateSummary(
+  book: BookSummaryInput,
+): Promise<{ text: string; sources: BookSourceRecord[] } | null> {
+  if (!process.env.XAI_API_KEY?.trim()) return null;
 
-  try {
-    const response = await client.messages.create({
-      model: "claude-opus-4-7",
-      max_tokens: 300,
-      output_config: { effort: "low" },
-      system:
-        "You write notes for a curated second-hand architecture and design bookshop. Output exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. First say what the book is about and why it matters to architects, designers, or enthusiasts. Then add a brief collectibility note only when it is grounded in well-known facts, such as a sought-after out-of-print monograph, a notable publisher, or a scarce periodical issue. Never invent print runs, edition sizes, or rarity claims; if you are unsure, omit collectibility. Use only the metadata provided. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If you cannot identify the book well enough to write a factual summary, respond with exactly UNKNOWN and nothing else.",
-      messages: [
-        {
-          role: "user",
-          content: `Write a summary for this book:\n${formatBookFacts(book)}`,
-        },
-      ],
-    });
+  const facts = await fetchBibliographicFacts(book);
+  if (!hasEnoughBibliographicFacts(facts)) return null;
 
-    const text = response.content
-      .filter((b): b is Anthropic.TextBlock => b.type === "text")
-      .map((b) => b.text)
-      .join("")
-      .trim();
+  const text = await completeGrok({
+    system: SUMMARY_SYSTEM_PROMPT,
+    user: `Write a summary for this book using only these sources:\n${formatGroundedFacts(book, facts)}`,
+    maxTokens: 300,
+    temperature: 0.3,
+  });
+  const cleaned = text ? cleanSummary(text) : null;
+  if (!cleaned) return null;
 
-    return cleanSummary(text);
-  } catch {
-    return null;
-  }
+  return {
+    text: cleaned,
+    sources: [...facts.sources, trovesCacheSource(book)],
+  };
 }
 
 export async function ensureBookSummary(
@@ -183,16 +162,17 @@ export async function ensureBookSummary(
   if (pending) return pending;
 
   const task = (async () => {
-    const text = await generateSummary(book);
-    if (!text) return null;
-    memory.set(inflightKey, text);
+    const generated = await generateSummary(book);
+    if (!generated) return null;
+    memory.set(inflightKey, generated.text);
     persistSummary(key, {
-      text,
+      text: generated.text,
       fingerprint,
       generatedAt: new Date().toISOString(),
+      sources: generated.sources,
     });
     await writeChain;
-    return text;
+    return generated.text;
   })();
 
   inflight.set(inflightKey, task);

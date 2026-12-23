@@ -1,8 +1,8 @@
-import Anthropic from "@anthropic-ai/sdk";
+import { completeGrok } from "./xai";
 
 export type Bio = {
   text: string;
-  source: "wikipedia" | "claude";
+  source: "wikipedia" | "grok";
   url?: string;
 };
 
@@ -136,43 +136,16 @@ function truncateToSentence(text: string, max: number): string {
   return slice.trim() + "…";
 }
 
-let anthropicClient: Anthropic | null = null;
-function getAnthropic(): Anthropic | null {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  if (!anthropicClient) anthropicClient = new Anthropic();
-  return anthropicClient;
-}
-
-async function fetchClaudeBio(name: string): Promise<string | null> {
-  const client = getAnthropic();
-  if (!client) return null;
-
-  try {
-    const response = await client.messages.create({
-      model: "claude-opus-4-7",
-      max_tokens: 400,
-      output_config: { effort: "low" },
-      system:
-        "You write concise, factual biographies of architects, designers, critics, and theorists. Output exactly 2-3 sentences covering nationality, era, signature projects, and notable contributions. If you are not confident the person exists or cannot cite specific factual details, respond with exactly UNKNOWN and nothing else. Never fabricate project names, dates, or affiliations.",
-      messages: [
-        {
-          role: "user",
-          content: `Write a bio for the architect/designer/theorist named "${name}".`,
-        },
-      ],
-    });
-
-    const text = response.content
-      .filter((b): b is Anthropic.TextBlock => b.type === "text")
-      .map((b) => b.text)
-      .join("")
-      .trim();
-
-    if (!text || text.toUpperCase().startsWith("UNKNOWN")) return null;
-    return text;
-  } catch {
-    return null;
-  }
+async function fetchGrokBio(name: string): Promise<string | null> {
+  const text = await completeGrok({
+    system:
+      "You write concise, factual biographies of architects, designers, critics, and theorists. Output exactly 2-3 sentences covering nationality, era, signature projects, and notable contributions. If you are not confident the person exists or cannot cite specific factual details, respond with exactly UNKNOWN and nothing else. Never fabricate project names, dates, or affiliations.",
+    user: `Write a bio for the architect/designer/theorist named "${name}".`,
+    maxTokens: 400,
+    temperature: 0.2,
+  });
+  if (!text || text.toUpperCase().startsWith("UNKNOWN")) return null;
+  return text;
 }
 
 export async function fetchBio(name: string): Promise<Bio | null> {
@@ -188,9 +161,9 @@ export async function fetchBio(name: string): Promise<Bio | null> {
     return bio;
   }
 
-  const claudeText = await fetchClaudeBio(name);
-  if (claudeText) {
-    const bio: Bio = { text: claudeText, source: "claude" };
+  const grokText = await fetchGrokBio(name);
+  if (grokText) {
+    const bio: Bio = { text: grokText, source: "grok" };
     cache.set(name, bio);
     return bio;
   }

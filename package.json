@@ -12,7 +12,6 @@
     "warm:summaries:refresh": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs --refresh"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0",
     "@vercel/analytics": "^2.0.1",
     "next": "16.5.1",
     "react": "19.3.1",
