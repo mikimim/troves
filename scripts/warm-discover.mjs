@@ -8,7 +8,7 @@ import { ARCHITECT_ENTRIES } from "../lib/architects.ts";
 import {
   NO_RESULT_TTL_MS,
   readBlocklist,
-  readDiscoverCache,
+  readDiscoverCacheUnfiltered,
   readNoResults,
   readPublication,
   writeDiscoverCache,
@@ -333,7 +333,7 @@ async function backfillEntryListings(
 }
 
 async function main() {
-  const existing = readDiscoverCache();
+  const existing = readDiscoverCacheUnfiltered();
   const existingByName = new Map(
     existing.map((entry) => [entry.name.toLowerCase(), entry]),
   );

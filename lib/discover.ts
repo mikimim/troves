@@ -13,6 +13,7 @@ import type {
   NoResultMarker,
   Publication,
 } from "./discover-types";
+import { filterPublicDiscoverEntries } from "./public-visibility";
 
 export function titleKeyFor(title: string): string {
   return normalizeTitle(title);
@@ -83,8 +84,12 @@ function readCacheFile(): CacheFile {
   }
 }
 
-export function readDiscoverCache(): DiscoverEntry[] {
+export function readDiscoverCacheUnfiltered(): DiscoverEntry[] {
   return readCacheFile().entries;
+}
+
+export function readDiscoverCache(): DiscoverEntry[] {
+  return filterPublicDiscoverEntries(readDiscoverCacheUnfiltered());
 }
 
 export function readDiscoverCacheUpdatedAt(): string | null {
@@ -162,7 +167,7 @@ export function updateCacheEntry(
   name: string,
   patch: Partial<Omit<DiscoverEntry, "name">>,
 ): DiscoverEntry | null {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   const idx = entries.findIndex(
     (e) => e.name.toLowerCase() === name.toLowerCase(),
   );
@@ -174,7 +179,7 @@ export function updateCacheEntry(
 }
 
 export function deleteCacheEntry(name: string): boolean {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   const next = entries.filter(
     (e) => e.name.toLowerCase() !== name.toLowerCase(),
   );

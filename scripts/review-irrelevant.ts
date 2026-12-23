@@ -32,6 +32,11 @@ function printQueue() {
     console.log(`[${item.relevance}] ${item.name}`);
     console.log(`  Title: ${item.title}`);
     if (item.isbn) console.log(`  ISBN: ${item.isbn}`);
+    if (item.ebayHref) {
+      console.log(
+        `  View on eBay: ${item.ebayHref}${item.ebayExact ? "" : " (search fallback)"}`,
+      );
+    }
     console.log(`  Summary: ${item.summary}`);
     console.log(`  Reason: ${item.relevanceReason}`);
     console.log(
@@ -58,7 +63,9 @@ function keepNamed(name: string) {
     );
     process.exit(1);
   }
-  console.log(`Kept "${entry.title}" for ${entry.name}. It will leave the review queue.`);
+  console.log(
+    `Kept "${entry.title}" for ${entry.name}. It will leave the review queue and appear on the public site.`,
+  );
 }
 
 function blockNamed(name: string) {

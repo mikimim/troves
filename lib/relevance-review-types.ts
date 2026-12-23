@@ -10,4 +10,6 @@ export type RelevanceReviewItem = {
   summary: string;
   relevance: "irrelevant" | "uncertain";
   relevanceReason: string;
+  ebayHref: string | null;
+  ebayExact: boolean;
 };

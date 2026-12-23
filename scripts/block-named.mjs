@@ -5,7 +5,7 @@
 import {
   addToBlocklist,
   deleteCacheEntry,
-  readDiscoverCache,
+  readDiscoverCacheUnfiltered,
   titleKeyFor,
 } from "../lib/discover.ts";
 import { ebayItemUrl } from "../lib/ebay-url.ts";
@@ -18,7 +18,7 @@ const NAMES = [
   "SuperNormal",
 ];
 
-const entries = readDiscoverCache();
+const entries = readDiscoverCacheUnfiltered();
 const now = new Date().toISOString();
 
 for (const name of NAMES) {

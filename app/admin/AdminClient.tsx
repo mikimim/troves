@@ -226,8 +226,8 @@ export function AdminClient({
           {reviewQueue.length === 0 ? (
             <p className="px-4 py-4 text-sm text-[#555] border-t border-[#E5E5E5]">
               No books are waiting for review. After summaries are generated,
-              titles flagged as irrelevant or uncertain appear here. Nothing is
-              removed until you block it.
+              titles flagged as irrelevant or uncertain appear here and stay
+              off the public site until you Keep or Block them.
             </p>
           ) : (
             <ul>
@@ -245,6 +245,16 @@ export function AdminClient({
                       </p>
                     </div>
                     <div className="flex gap-4">
+                      {item.ebayHref ? (
+                        <a
+                          href={item.ebayHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                        >
+                          View on eBay ↗
+                        </a>
+                      ) : null}
                       <button
                         type="button"
                         onClick={() => doKeep(item.name, item.title)}

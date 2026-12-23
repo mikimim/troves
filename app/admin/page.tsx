@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readBlocklist, readDiscoverCache } from "@/lib/discover";
+import { readBlocklist, readDiscoverCacheUnfiltered } from "@/lib/discover";
 import { readRelevanceReviewQueue } from "@/lib/relevance-review";
 import { AdminClient } from "./AdminClient";
 
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   const blocklist = readBlocklist();
   const reviewQueue = readRelevanceReviewQueue();
   return (

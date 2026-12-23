@@ -16,12 +16,12 @@ export async function deleteEntry(
   const {
     addToBlocklist,
     deleteCacheEntry,
-    readDiscoverCache,
+    readDiscoverCacheUnfiltered,
     titleKeyFor,
   } = await import("@/lib/discover");
   const { ebayItemUrl } = await import("@/lib/ebay-url");
 
-  const entry = readDiscoverCache().find(
+  const entry = readDiscoverCacheUnfiltered().find(
     (e) => e.name.toLowerCase() === name.toLowerCase(),
   );
   if (!entry) return { ok: false };
@@ -41,6 +41,9 @@ export async function deleteEntry(
   if (ok) {
     revalidatePath("/");
     revalidatePath("/discover");
+    revalidatePath("/browse");
+    revalidatePath("/book");
+    revalidatePath(`/book/${entry.slug}`);
     revalidatePath("/admin");
   }
   return { ok, title: entry.title };
@@ -61,16 +64,23 @@ export async function unblockListing(signature: {
 export async function keepFlaggedBook(
   name: string,
 ): Promise<{ ok: boolean; title?: string }> {
-  const { readDiscoverCache } = await import("@/lib/discover");
+  const { readDiscoverCacheUnfiltered } = await import("@/lib/discover");
   const { keepSummaryReview } = await import("@/lib/book-summary");
 
-  const entry = readDiscoverCache().find(
+  const entry = readDiscoverCacheUnfiltered().find(
     (e) => e.name.toLowerCase() === name.toLowerCase(),
   );
   if (!entry) return { ok: false };
 
   const ok = keepSummaryReview(entry);
-  if (ok) revalidatePath("/admin");
+  if (ok) {
+    revalidatePath("/");
+    revalidatePath("/discover");
+    revalidatePath("/browse");
+    revalidatePath("/book");
+    revalidatePath(`/book/${entry.slug}`);
+    revalidatePath("/admin");
+  }
   return { ok, title: entry.title };
 }
 

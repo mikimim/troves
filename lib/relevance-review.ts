@@ -1,4 +1,5 @@
-import { readDiscoverCache } from "./discover";
+import { readDiscoverCacheUnfiltered } from "./discover";
+import { ebayLinkForEntry } from "./ebay-url";
 import {
   isBookRelevance,
   readAllSummaryRecords,
@@ -45,7 +46,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
   const records = readAllSummaryRecords();
   const queue: RelevanceReviewItem[] = [];
 
-  for (const entry of readDiscoverCache()) {
+  for (const entry of readDiscoverCacheUnfiltered()) {
     const book = asSummaryInput(entry);
     const key = summaryKey(book);
     const record = records[key];
@@ -55,6 +56,14 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
     if (!isBookRelevance(record.relevance)) continue;
     const reason = record.relevanceReason?.trim();
     if (!reason) continue;
+
+    const ebayLink = ebayLinkForEntry({
+      url: entry.url ?? entry.listings?.[0]?.url,
+      itemId: entry.itemId ?? entry.listings?.[0]?.itemId,
+      title: entry.title,
+      author: entry.author,
+      listings: entry.listings,
+    });
 
     queue.push({
       key,
@@ -68,6 +77,8 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
       summary: record.text,
       relevance: record.relevance,
       relevanceReason: reason,
+      ebayHref: ebayLink?.href ?? null,
+      ebayExact: ebayLink?.exact ?? false,
     });
   }
 
@@ -81,7 +92,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
 
 export function findReviewableEntry(name: string) {
   return (
-    readDiscoverCache().find(
+    readDiscoverCacheUnfiltered().find(
       (entry) => entry.name.toLowerCase() === name.toLowerCase(),
     ) ?? null
   );

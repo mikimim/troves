@@ -1,4 +1,4 @@
-import { readDiscoverCache } from "../lib/discover";
+import { readDiscoverCacheUnfiltered } from "../lib/discover";
 import {
   isAcceptableSummary,
   parseGrokSummaryPayload,
@@ -25,7 +25,7 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 async function main() {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   assert(entries.length > 0, "discover cache should not be empty");
 
   const keys = new Set<string>();

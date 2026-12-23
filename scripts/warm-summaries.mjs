@@ -1,4 +1,4 @@
-import { readDiscoverCache } from "../lib/discover.ts";
+import { readDiscoverCacheUnfiltered } from "../lib/discover.ts";
 import {
   cachedSummaryHasRelevance,
   ensureBookSummary,
@@ -20,7 +20,7 @@ async function main() {
     process.exit(1);
   }
 
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   const todo = [];
   let skipped = 0;
 

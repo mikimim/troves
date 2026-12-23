@@ -94,7 +94,7 @@ function findBlockedBook(slug: string): BlockedListing | undefined {
   return readBlocklist().find((b) => b.titleKey === titleKeyFromSlug);
 }
 
-function resolveBookDetailUncached(
+export function resolveBookDetailUncached(
   slug: string,
   queryParam?: string,
 ): ResolvedBook {
