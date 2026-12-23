@@ -122,6 +122,16 @@ async function main() {
     currency: "USD",
     itemId: "1234567890",
     url: "https://www.ebay.com/itm/1234567890",
+    listings: [
+      {
+        itemId: "1234567890",
+        url: "https://www.ebay.com/itm/1234567890",
+      },
+      {
+        itemId: "0987654321",
+        url: "https://www.ebay.com/itm/0987654321",
+      },
+    ],
   };
   const facts = {
     title: "Architecture Matters",
@@ -172,6 +182,10 @@ async function main() {
   assert(!/category\s*:/i.test(payload), "prompt payload must not include a category field");
   assert(!/listing price/i.test(payload), "prompt payload must not mention listing price");
   assert(!/listing count/i.test(payload), "prompt payload must not mention listing count");
+  assert(
+    !payload.includes("0987654321") && !payload.includes("1234567890"),
+    "prompt payload must not include individual listing ids",
+  );
   assert(!/current catalogue/i.test(payload), "prompt payload must not mention the catalogue");
   assert(payload.includes("Architecture Matters"), "prompt payload should keep the book title");
   assert(payload.includes("Thames & Hudson"), "prompt payload should keep verified publisher");
@@ -189,8 +203,9 @@ async function main() {
   );
   assert(
     !trovesCacheSource(listing).fields.includes("price") &&
-      !trovesCacheSource(listing).fields.includes("category"),
-    "summary provenance should not record price or category as grounding fields",
+      !trovesCacheSource(listing).fields.includes("category") &&
+      !trovesCacheSource(listing).fields.includes("listing"),
+    "summary provenance should not record price, category, or listing as grounding fields",
   );
   assert(
     /never mention prices/i.test(SUMMARY_SYSTEM_PROMPT) &&

@@ -1,10 +1,11 @@
 name: Warm discover cache
 
 on:
-  # Weekly publication: one issue per week, Mondays 06:00 UTC. Each run bumps
+  # Weekly publication: one issue per week, Mondays 06:00 UTC. Each run is a
+  # full refresh so sold copies drop off and new listings appear, then bumps
   # the volume number in data/discover-cache.json (see readPublication /
-  # writeDiscoverCache). Keeps eBay usage low enough to stay well under the
-  # Browse API daily quota.
+  # writeDiscoverCache). The warmup keeps Browse API usage to about 1 search
+  # + 1 item-detail call per name so a full pass stays under the daily quota.
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch: {} # allow manual runs from GitHub UI
@@ -31,7 +32,7 @@ jobs:
           EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
           EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
           EBAY_ENV: ${{ secrets.EBAY_ENV || 'production' }}
-        run: npx tsx scripts/warm-discover.mjs
+        run: npx tsx scripts/warm-discover.mjs --refresh
 
       - name: Warm book summaries
         env:

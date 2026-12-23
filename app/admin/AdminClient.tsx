@@ -299,7 +299,13 @@ export function AdminClient({
                 </div>
                 <div className="col-span-2 flex gap-3 justify-end items-center">
                   {(() => {
-                    const link = ebayLinkForEntry(e);
+                    const link = ebayLinkForEntry({
+                      url: e.url,
+                      itemId: e.itemId,
+                      title: e.title,
+                      author: e.author,
+                      listings: e.listings,
+                    });
                     return link ? (
                       <a
                         href={link.href}

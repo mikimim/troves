@@ -31,6 +31,7 @@ export type TrovesListingSignals = {
   currency?: string | null;
   itemId?: string | null;
   url?: string | null;
+  listings?: { itemId?: string | null; url?: string | null }[] | null;
 };
 
 function digitsOnly(value: string): string {

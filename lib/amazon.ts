@@ -8,6 +8,17 @@ export function isbn10FromCore(core: string): string | null {
   return core + (check === 10 ? "X" : String(check));
 }
 
+export function isbn13FromCore(core: string, prefix: "978" | "979" = "978"): string | null {
+  if (!/^\d{9}$/.test(core)) return null;
+  const body = `${prefix}${core}`;
+  let sum = 0;
+  for (let i = 0; i < 12; i++) {
+    sum += parseInt(body[i], 10) * (i % 2 === 0 ? 1 : 3);
+  }
+  const check = (10 - (sum % 10)) % 10;
+  return `${body}${check}`;
+}
+
 const AFFILIATE_TAG = process.env.AMAZON_ASSOCIATE_TAG;
 
 export function amazonUrl(opts: {
