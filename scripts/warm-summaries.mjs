@@ -1,8 +1,15 @@
-import { readDiscoverCache } from "../lib/discover.ts";
+import { isBlockedBook } from "../lib/blocked.ts";
+import {
+  pruneBlockedFromDiscoverCache,
+  readBlocklist,
+  readDiscoverCache,
+} from "../lib/discover.ts";
 import {
   ensureBookSummary,
+  pruneBlockedSummaries,
   readCachedSummary,
   readSummaryCacheStats,
+  summaryKey,
 } from "../lib/book-summary.ts";
 
 const CONCURRENCY = 4;
@@ -18,7 +25,17 @@ async function main() {
     process.exit(1);
   }
 
-  const entries = readDiscoverCache();
+  const pruned = pruneBlockedFromDiscoverCache();
+  const blocklist = readBlocklist();
+  const entries = readDiscoverCache().filter(
+    (entry) => !isBlockedBook(entry, blocklist),
+  );
+  pruneBlockedSummaries(entries.map((entry) => summaryKey(entry)));
+  if (pruned.removed.length > 0) {
+    console.log(
+      `Pruned ${pruned.removed.length} blocked book(s) before warming summaries.`,
+    );
+  }
   const todo = [];
   let skipped = 0;
 

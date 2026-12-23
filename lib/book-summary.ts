@@ -129,6 +129,29 @@ function writeSummaryCache(file: SummaryCacheFile): void {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
 }
 
+export function pruneBlockedSummaries(
+  allowedKeys?: Iterable<string>,
+): number {
+  const file = readSummaryCache();
+  const allowed = allowedKeys ? new Set(allowedKeys) : null;
+  const next: Record<string, SummaryRecord> = {};
+  let removed = 0;
+  for (const [key, record] of Object.entries(file.summaries)) {
+    if (allowed && !allowed.has(key)) {
+      removed++;
+      continue;
+    }
+    next[key] = record;
+  }
+  if (removed === 0) return 0;
+  writeSummaryCache({ ...file, summaries: next });
+  for (const key of [...memory.keys()]) {
+    const summaryId = key.split("::").slice(0, 2).join("::");
+    if (allowed && !allowed.has(summaryId)) memory.delete(key);
+  }
+  return removed;
+}
+
 function persistSummary(key: string, record: SummaryRecord): void {
   writeChain = writeChain
     .then(() => {
