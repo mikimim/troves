@@ -58,6 +58,22 @@ export async function unblockListing(signature: {
   return { ok };
 }
 
+export async function keepFlaggedBook(
+  name: string,
+): Promise<{ ok: boolean; title?: string }> {
+  const { readDiscoverCache } = await import("@/lib/discover");
+  const { keepSummaryReview } = await import("@/lib/book-summary");
+
+  const entry = readDiscoverCache().find(
+    (e) => e.name.toLowerCase() === name.toLowerCase(),
+  );
+  if (!entry) return { ok: false };
+
+  const ok = keepSummaryReview(entry);
+  if (ok) revalidatePath("/admin");
+  return { ok, title: entry.title };
+}
+
 export async function updateEntry(
   name: string,
   patch: UpdatePayload,

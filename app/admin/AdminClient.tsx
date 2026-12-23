@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { sizedEbayImage } from "@/lib/ebay";
+import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import { CATEGORIES, type Category } from "@/lib/architects";
 import type { BlockedListing, DiscoverEntry } from "@/lib/discover-types";
+import type { RelevanceReviewItem } from "@/lib/relevance-review-types";
 import { ebayLinkForEntry } from "@/lib/ebay-url";
-import { deleteEntry, unblockListing, updateEntry } from "./actions";
+import { deleteEntry, keepFlaggedBook, unblockListing, updateEntry } from "./actions";
 import { useAdminMode } from "@/app/_components/useAdminMode";
 
 type EditableFields = {
@@ -24,9 +26,11 @@ type EditableFields = {
 export function AdminClient({
   entries,
   blocklist,
+  reviewQueue,
 }: {
   entries: DiscoverEntry[];
   blocklist: BlockedListing[];
+  reviewQueue: RelevanceReviewItem[];
 }) {
   const [filter, setFilter] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
@@ -35,6 +39,7 @@ export function AdminClient({
   const [status, setStatus] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [adminMode, setAdminMode] = useAdminMode();
+  const router = useRouter();
 
   const filtered = useMemo(() => {
     const needle = filter.trim().toLowerCase();
@@ -100,9 +105,22 @@ export function AdminClient({
       const result = await deleteEntry(name);
       setStatus(
         result.ok
-          ? `Blocked "${result.title ?? title}". Refresh to update.`
+          ? `Blocked "${result.title ?? title}".`
           : "Delete failed.",
       );
+      if (result.ok) router.refresh();
+    });
+  };
+
+  const doKeep = (name: string, title: string) => {
+    startTransition(async () => {
+      const result = await keepFlaggedBook(name);
+      setStatus(
+        result.ok
+          ? `Kept "${result.title ?? title}". It will stay off the review queue.`
+          : "Keep failed — no cached summary for this book.",
+      );
+      if (result.ok) router.refresh();
     });
   };
 
@@ -200,6 +218,59 @@ export function AdminClient({
             {status}
           </p>
         )}
+
+        <details className="mb-10 border border-[#E5E5E5]" open>
+          <summary className="cursor-pointer px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] hover:bg-[#FAFAFA]">
+            Relevance review · {reviewQueue.length}
+          </summary>
+          {reviewQueue.length === 0 ? (
+            <p className="px-4 py-4 text-sm text-[#555] border-t border-[#E5E5E5]">
+              No books are waiting for review. After summaries are generated,
+              titles flagged as irrelevant or uncertain appear here. Nothing is
+              removed until you block it.
+            </p>
+          ) : (
+            <ul>
+              {reviewQueue.map((item) => (
+                <li
+                  key={item.key}
+                  className="px-4 py-5 border-t border-[#E5E5E5]"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
+                    <div>
+                      <p className="text-sm font-medium">{item.name}</p>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#777]">
+                        {item.relevance}
+                        {item.isbn ? ` · isbn ${item.isbn}` : ""}
+                      </p>
+                    </div>
+                    <div className="flex gap-4">
+                      <button
+                        type="button"
+                        onClick={() => doKeep(item.name, item.title)}
+                        disabled={isPending}
+                        className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                      >
+                        Keep
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => doDelete(item.name, item.title)}
+                        disabled={isPending}
+                        className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
+                      >
+                        Block
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm mb-2">{item.title}</p>
+                  <p className="text-sm text-[#555] mb-2">{item.summary}</p>
+                  <p className="text-xs text-[#777]">{item.relevanceReason}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </details>
 
         {blocklist.length > 0 && (
           <details className="mb-10 border border-[#E5E5E5]" open>

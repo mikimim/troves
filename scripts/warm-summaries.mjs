@@ -1,9 +1,11 @@
 import { readDiscoverCache } from "../lib/discover.ts";
 import {
+  cachedSummaryHasRelevance,
   ensureBookSummary,
   readCachedSummary,
   readSummaryCacheStats,
 } from "../lib/book-summary.ts";
+import { readRelevanceReviewQueue } from "../lib/relevance-review.ts";
 
 const CONCURRENCY = 4;
 const REFRESH = process.argv.includes("--refresh");
@@ -23,7 +25,11 @@ async function main() {
   let skipped = 0;
 
   for (const entry of entries) {
-    if (!REFRESH && readCachedSummary(entry)) {
+    if (
+      !REFRESH &&
+      readCachedSummary(entry) &&
+      cachedSummaryHasRelevance(entry)
+    ) {
       skipped++;
       continue;
     }
@@ -44,7 +50,7 @@ async function main() {
     const batch = todo.slice(i, i + CONCURRENCY);
     const outcomes = await Promise.all(
       batch.map(async (entry) => {
-        const text = await ensureBookSummary(entry);
+        const text = await ensureBookSummary(entry, { requireRelevance: true });
         return { entry, text };
       }),
     );
@@ -59,8 +65,12 @@ async function main() {
   }
 
   const after = readSummaryCacheStats();
+  const flagged = readRelevanceReviewQueue();
   console.log(
     `\nDone. Cache holds ${after.count} summaries. ${added} generated this run, ${failed} failed, ${skipped} reused.`,
+  );
+  console.log(
+    `Review queue: ${flagged.length} irrelevant or uncertain book${flagged.length === 1 ? "" : "s"}. Run npm run review:irrelevant to inspect them.`,
   );
   if (failed > 0) {
     console.log("Failed titles will be retried on the next run.");
