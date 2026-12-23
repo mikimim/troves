@@ -18,6 +18,15 @@ const ITEM_URL =
 const SCOPE = "https://api.ebay.com/oauth/api_scope";
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
+let browseApiCalls = 0;
+
+export function getEbayBrowseCallCount(): number {
+  return browseApiCalls;
+}
+
+function countBrowseCall() {
+  browseApiCalls += 1;
+}
 
 async function getAccessToken(): Promise<string> {
   if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) {
@@ -93,6 +102,7 @@ export async function searchArchitectureBooks(
     throw new Error("eBay search requires a query or GTIN");
   }
 
+  countBrowseCall();
   const res = await fetch(`${BROWSE_URL}?${params.toString()}`, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -194,6 +204,7 @@ async function fetchItemDetail(
   const cached = detailsCache.get(itemId);
   if (cached !== undefined) return cached;
   try {
+    countBrowseCall();
     const res = await fetch(`${ITEM_URL}/${encodeURIComponent(itemId)}`, {
       headers: {
         Authorization: `Bearer ${token}`,
