@@ -62,14 +62,20 @@ async function fetchSnapshot(
       const matching = eligible.filter((l) => {
         const d = details.get(l.itemId);
         if (d?.isbn && blockedIsbns.has(d.isbn)) return false;
+        // Also re-check titleKey against the details title: the pre-filter
+        // only saw the (noisier) search-result title, but the cache stores
+        // the (shorter) details title. Match either.
+        const detailKey = normalizeTitle(d?.title ?? l.title);
+        if (detailKey && blockedTitleKeys.has(detailKey)) return false;
         return listingMatchesPublication(entry.name, d?.publisher, d?.title ?? l.title);
       });
       pick = matching.find((l) => l.image) ?? matching[0];
       pickDetails = pick ? details.get(pick.itemId) ?? null : null;
     } else {
       // Walk candidates in image-preferred order, fetching details one-by-one.
-      // Skip any whose ISBN matches a blocked entry. Stops at the first pick
-      // that passes, so extra Item API calls are paid only when a block hits.
+      // Skip any whose ISBN or details-title matches the blocklist. Stops at
+      // the first pick that passes, so extra Item API calls are paid only
+      // when a block hits.
       const ordered = [
         ...eligible.filter((l) => l.image),
         ...eligible.filter((l) => !l.image),
@@ -78,6 +84,8 @@ async function fetchSnapshot(
         const details = await fetchItemDetails([candidate.itemId]);
         const d = details.get(candidate.itemId) ?? null;
         if (d?.isbn && blockedIsbns.has(d.isbn)) continue;
+        const detailKey = normalizeTitle(d?.title ?? candidate.title);
+        if (detailKey && blockedTitleKeys.has(detailKey)) continue;
         pick = candidate;
         pickDetails = d;
         break;
