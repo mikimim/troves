@@ -22,6 +22,7 @@ export type BookDetail = {
   itemId?: string | null;
   url?: string | null;
   listings: CachedListing[];
+  listingsPopulated: boolean;
 };
 
 export type ResolvedBook =
@@ -48,6 +49,7 @@ function detailFromCache(entry: DiscoverEntry): BookDetail {
     itemId: entry.itemId ?? cheapest?.itemId ?? null,
     url: entry.url ?? cheapest?.url ?? null,
     listings,
+    listingsPopulated: Array.isArray(entry.listings) && entry.listings.length > 0,
   };
 }
 
