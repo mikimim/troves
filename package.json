@@ -9,13 +9,16 @@
     "warm:discover": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs",
     "warm:discover:refresh": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs --refresh",
     "warm:discover:listings": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs --backfill-listings",
+    "warm:discover:repair-titles": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs --repair-titles",
     "warm:summaries": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs",
     "warm:summaries:refresh": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs --refresh",
     "review:irrelevant": "tsx scripts/review-irrelevant.ts",
     "sweep:blocked": "tsx scripts/sweep-blocked.ts",
     "check:blocked": "tsx scripts/check-blocked-books.ts",
     "check:resolve": "tsx scripts/check-book-resolve.ts",
-    "check:summaries": "tsx scripts/check-book-summaries.ts"
+    "check:summaries": "tsx scripts/check-book-summaries.ts",
+    "check:titles": "tsx scripts/check-listing-titles.ts",
+    "check:publications": "tsx scripts/check-publication-copies.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

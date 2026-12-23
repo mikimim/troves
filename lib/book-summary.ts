@@ -44,7 +44,7 @@ export type ParsedGrokSummary = {
 
 const CACHE_PATH = path.join(process.cwd(), "data", "book-summaries.json");
 // Bump when prompt, payload, or acceptance rules change so cached notes regenerate.
-export const SUMMARY_CACHE_VERSION = "3";
+export const SUMMARY_CACHE_VERSION = "4";
 export const SUMMARY_SYSTEM_PROMPT =
   "You write notes for a curated second-hand architecture and design bookshop. Alongside each note, judge whether the book belongs in Troves. Respond with a single JSON object and no other text, using the keys \"summary\", \"relevance\", and \"relevanceReason\". The summary value must be exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. Ground every claim ONLY in the retrieved bibliographic sources and verified book metadata provided by the user. Do not add facts from general knowledge, and do not write a generic encyclopedia blurb. Talk about the book or work itself: what it is about and why it matters, using only the retrieved description and subjects. Add a brief collectibility note only when it is tied to verified edition or publisher facts, such as original publication year, publisher, or notable early printings, and frame those facts as being about the work or its editions in general. Never claim that any copy currently for sale is a first edition, a specific printing, or a particular edition. Never mention prices, currencies, listing amounts, or that a book is currently listed or for sale. Never mention internal shop category names, catalogue placement, or phrases such as listed under or in the current catalogue. Vary sentence openings and rhythm from book to book; do not reuse a stock formula such as \"It matters to architects and designers for\". Never invent print runs, edition sizes, scarcity, or rarity. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If the retrieved sources are not reliable enough to support a factual summary, set summary to UNKNOWN. Troves scope is architecture, urbanism, landscape architecture, interior design, industrial design, graphic design, product design, architectural history, theory, and criticism, spatial, light, and environmental art such as James Turrell or Olafur Eliasson, photography of architecture and built environments, and monographs or exhibition catalogues for the matched architect, designer, artist, or design publisher named in the sources. Artist books and exhibition catalogues about that matched person's practice are in scope. Set relevance to relevant when the book is clearly in that scope and connected to the matched name. Set relevance to irrelevant when the book is clearly off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, a different person who shares a name or surname with the matched architect or designer, or an off-topic book that only matched a publisher name. Set relevance to uncertain when the sources are too thin or the connection is plausible but unclear. Do not mark a true Troves architecture or design book as irrelevant merely because the title is unusual. relevanceReason must be one short factual sentence explaining the judgment, especially when relevance is irrelevant or uncertain.";
 
@@ -242,6 +242,28 @@ function writeSummaryCache(file: SummaryCacheFile): void {
   fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
 }
 
+export function dropSummariesForKeys(keys: Iterable<string>): number {
+  const drop = new Set(keys);
+  if (drop.size === 0) return 0;
+  const file = readSummaryCache();
+  const next: Record<string, SummaryRecord> = {};
+  let removed = 0;
+  for (const [key, record] of Object.entries(file.summaries)) {
+    if (drop.has(key)) {
+      removed++;
+      continue;
+    }
+    next[key] = record;
+  }
+  if (removed === 0) return 0;
+  writeSummaryCache({ ...file, summaries: next });
+  for (const key of [...memory.keys()]) {
+    const summaryId = key.split("::").slice(0, 2).join("::");
+    if (drop.has(summaryId)) memory.delete(key);
+  }
+  return removed;
+}
+
 export function pruneBlockedSummaries(
   allowedKeys?: Iterable<string>,
 ): number {
@@ -339,7 +361,7 @@ async function generateSummary(
   if (!process.env.XAI_API_KEY?.trim()) return null;
 
   const facts = await fetchBibliographicFacts(book);
-  if (!hasEnoughBibliographicFacts(facts)) return null;
+  if (!facts || !hasEnoughBibliographicFacts(facts)) return null;
 
   const groundedFacts = formatGroundedFacts(book, facts);
   if (groundedFactsLeakMarketplaceSignals(groundedFacts, book)) return null;

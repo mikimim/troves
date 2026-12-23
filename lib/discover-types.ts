@@ -29,6 +29,9 @@ export type DiscoverEntry = {
   itemId?: string | null;
   url?: string | null;
   listings?: CachedListing[];
+  // Original eBay listing headline, kept when seller item specifics overwrite
+  // `title` with a short fragment such as "Military".
+  listingTitle?: string | null;
 };
 
 export type NoResultMarker = {

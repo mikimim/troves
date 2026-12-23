@@ -4,7 +4,11 @@ import { readBlocklist, readDiscoverCache } from "./discover";
 import type { BlockedListing, CachedListing, DiscoverEntry } from "./discover-types";
 import { decodeSlug } from "./book-href";
 import { listingsForEntry } from "./ebay-url";
-import { parseListingPrice, sortListingsByPrice } from "./listing-match";
+import {
+  listingLooksLikeSameBook,
+  parseListingPrice,
+  sortListingsByPrice,
+} from "./listing-match";
 
 export { bookHref, decodeSlug } from "./book-href";
 
@@ -33,9 +37,11 @@ export type ResolvedBook =
 
 function detailFromCache(entry: DiscoverEntry): BookDetail {
   const blocklist = readBlocklist();
+  const storedListings = Array.isArray(entry.listings) ? entry.listings : [];
   const listings = sortListingsByPrice(
     listingsForEntry(entry).filter(
       (listing) =>
+        listingLooksLikeSameBook(listing, entry) &&
         !isBlockedBook(
           {
             itemId: listing.itemId,
@@ -48,6 +54,13 @@ function detailFromCache(entry: DiscoverEntry): BookDetail {
   );
   const cheapest = listings[0];
   const cheapestPrice = cheapest ? parseListingPrice(cheapest.price) : Number.NaN;
+  const representativeStillListed =
+    Boolean(entry.itemId) &&
+    listings.some((listing) => listing.itemId === entry.itemId);
+  // If stored copies were attached by a loose ISBN search, do not keep a
+  // representative item whose listing title is a different book.
+  const keepRepresentative =
+    storedListings.length === 0 || representativeStillListed;
   return {
     name: entry.name,
     category: entry.category,
@@ -60,10 +73,14 @@ function detailFromCache(entry: DiscoverEntry): BookDetail {
     slug: entry.slug,
     price: Number.isFinite(cheapestPrice) ? cheapest.price : entry.price,
     currency: cheapest?.currency ?? entry.currency,
-    itemId: entry.itemId ?? cheapest?.itemId ?? null,
-    url: entry.url ?? cheapest?.url ?? null,
+    itemId: keepRepresentative
+      ? (entry.itemId ?? cheapest?.itemId ?? null)
+      : (cheapest?.itemId ?? null),
+    url: keepRepresentative
+      ? (entry.url ?? cheapest?.url ?? null)
+      : (cheapest?.url ?? null),
     listings,
-    listingsPopulated: Array.isArray(entry.listings) && entry.listings.length > 0,
+    listingsPopulated: storedListings.length > 0,
   };
 }
 

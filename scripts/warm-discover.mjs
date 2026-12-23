@@ -3,6 +3,13 @@ import {
   fetchItemDetails,
   getEbayBrowseCallCount,
 } from "../lib/ebay.ts";
+import {
+  chooseCatalogueTitle,
+  isUnusableSellerAuthor,
+  listingHeadlineFromCache,
+  needsListingHeadlineRecovery,
+  repairDiscoverEntryTitle,
+} from "../lib/listing-title.ts";
 import { isbn10FromCore, isbn13FromCore } from "../lib/amazon.ts";
 import { ARCHITECT_ENTRIES } from "../lib/architects.ts";
 import { filterBlockedBooks, isBlockedBook } from "../lib/blocked.ts";
@@ -15,10 +22,15 @@ import {
   readPublication,
   writeDiscoverCache,
 } from "../lib/discover.ts";
-import { pruneBlockedSummaries, summaryKey } from "../lib/book-summary.ts";
+import {
+  dropSummariesForKeys,
+  pruneBlockedSummaries,
+  summaryKey,
+} from "../lib/book-summary.ts";
 import { normalizeTitle, slugify } from "../lib/group.ts";
 import { listingMatchesPublication } from "../lib/publication.ts";
 import {
+  listingLooksLikeSameBook,
   listingMatchesBook,
   sortListingsByPrice,
 } from "../lib/listing-match.ts";
@@ -28,13 +40,22 @@ import {
 } from "../lib/ebay-url.ts";
 
 function listingCandidate(listing, details, name) {
+  const title = chooseCatalogueTitle(
+    details?.listingTitle ?? listing.title,
+    details?.title,
+  );
   return {
     itemId: listing.itemId ?? details?.itemId ?? null,
     isbn: details?.isbn ?? listing.isbn ?? null,
-    title: details?.title ?? listing.title,
-    titles: [listing.title, details?.title],
+    title,
+    titles: [listing.title, details?.listingTitle, details?.title, title],
     name,
   };
+}
+
+function usableAuthor(author) {
+  if (!author || isUnusableSellerAuthor(author)) return null;
+  return author;
 }
 
 function listingIsBlocked(listing, details, name, blocklist) {
@@ -52,6 +73,7 @@ function readFlagValue(name) {
 const CONCURRENCY = 10;
 const REFRESH = process.argv.includes("--refresh");
 const BACKFILL_LISTINGS_ONLY = process.argv.includes("--backfill-listings");
+const REPAIR_TITLES_ONLY = process.argv.includes("--repair-titles");
 const SKIP_EXISTING =
   process.argv.includes("--skip-existing") || (!REFRESH && !BACKFILL_LISTINGS_ONLY);
 const LIMIT_RAW = readFlagValue("--limit");
@@ -103,10 +125,13 @@ async function searchCopiesForBook(book) {
   const isbn10 = isbn10FromCore(book.isbn);
   const isbn13 = isbn13FromCore(book.isbn);
 
+  const sameBook = (listing) => listingLooksLikeSameBook(listing, book);
+
   if (isbn10) {
     try {
       const found = await searchArchitectureBooks("", SEARCH_LIMIT, isbn10);
-      if (found.length > 0) return found;
+      const matched = found.filter(sameBook);
+      if (matched.length > 0) return matched;
     } catch {
       // Fall through to ISBN-13 / keyword search.
     }
@@ -114,7 +139,8 @@ async function searchCopiesForBook(book) {
   if (isbn13) {
     try {
       const found = await searchArchitectureBooks("", SEARCH_LIMIT, isbn13);
-      if (found.length > 0) return found;
+      const matched = found.filter(sameBook);
+      if (matched.length > 0) return matched;
     } catch {
       // Fall through to keyword search.
     }
@@ -123,7 +149,7 @@ async function searchCopiesForBook(book) {
   const query = [book.title, book.author].filter(Boolean).join(" ").trim();
   if (!query) return [];
   const keyword = await searchArchitectureBooks(query, SEARCH_LIMIT);
-  return keyword.filter((listing) => listingMatchesBook(listing, book));
+  return keyword.filter(sameBook);
 }
 
 async function collectListingsForBook(
@@ -133,7 +159,9 @@ async function collectListingsForBook(
   { followUp },
 ) {
   const seeded = (seedListings ?? []).filter(
-    (listing) => !listingIsBlocked(listing, null, book.name, blocklist),
+    (listing) =>
+      listingLooksLikeSameBook(listing, book) &&
+      !listingIsBlocked(listing, null, book.name, blocklist),
   );
   if (!followUp) return uniqueListings(seeded);
 
@@ -175,7 +203,12 @@ function detailsFromCache(existing, pick) {
   if (existing.itemId && existing.itemId === pick.itemId) {
     return {
       isbn: existing.isbn ?? null,
+      // Cached `title` may already be a listing headline or a seller fragment.
+      // Keep the live listing headline from the current search hit, and only
+      // reuse the cached title as a Book Title aspect when it still agrees.
       title: existing.title ?? null,
+      listingTitle:
+        existing.listingTitle ?? listingHeadlineFromCache(existing) ?? pick.title,
       author: existing.author ?? null,
       publisher: existing.publisher ?? null,
       year: existing.year ?? null,
@@ -233,7 +266,11 @@ async function fetchSnapshot(entry, blocklist, existingEntry) {
       if (listingIsBlocked(candidate, d, entry.name, blocklist)) continue;
       if (
         isPub &&
-        !listingMatchesPublication(entry.name, d?.publisher, d?.title ?? candidate.title)
+        !listingMatchesPublication(
+          entry.name,
+          d?.publisher,
+          chooseCatalogueTitle(d?.listingTitle ?? candidate.title, d?.title),
+        )
       ) {
         continue;
       }
@@ -247,12 +284,17 @@ async function fetchSnapshot(entry, blocklist, existingEntry) {
 
   if (!pick) return { status: "empty" };
 
-  const title = pickDetails?.title ?? pick.title;
+  const listingTitle = pickDetails?.listingTitle ?? pick.title;
+  const title = chooseCatalogueTitle(listingTitle, pickDetails?.title);
   const snap = {
     name: entry.name,
     category: entry.category,
     title,
-    author: pickDetails?.author ?? existingEntry?.author ?? null,
+    listingTitle,
+    author:
+      usableAuthor(pickDetails?.author) ??
+      usableAuthor(existingEntry?.author) ??
+      null,
     publisher: pickDetails?.publisher ?? existingEntry?.publisher ?? null,
     year: pickDetails?.year ?? existingEntry?.year ?? null,
     image: pick.image,
@@ -333,6 +375,82 @@ async function backfillEntryListings(entry, blocklist) {
   }
 }
 
+async function recoverListingHeadline(entry) {
+  const cached = listingHeadlineFromCache(entry);
+  if (
+    cached &&
+    cached.trim() &&
+    cached.trim().toLowerCase() !== entry.title.trim().toLowerCase()
+  ) {
+    return cached;
+  }
+  if (!needsListingHeadlineRecovery(entry)) return cached;
+
+  if (entry.itemId) {
+    try {
+      const details = await fetchItemDetails([entry.itemId]);
+      const listingTitle = details.get(entry.itemId)?.listingTitle ?? null;
+      if (listingTitle) return listingTitle;
+    } catch {
+      // Fall through to a name search when the item lookup fails.
+    }
+  }
+
+  try {
+    const listings = await searchArchitectureBooks(entry.name, 24);
+    const imageMatch = entry.image
+      ? listings.find((listing) => listing.image && listing.image === entry.image)
+      : null;
+    const idMatch = entry.itemId
+      ? listings.find((listing) => listing.itemId === entry.itemId)
+      : null;
+    return idMatch?.title ?? imageMatch?.title ?? cached;
+  } catch {
+    return cached;
+  }
+}
+
+async function repairOverwrittenListingTitles(entries) {
+  const repaired = [];
+  const staleSummaryKeys = [];
+  let changed = 0;
+
+  for (const entry of entries) {
+    if (!needsListingHeadlineRecovery(entry) && !entry.listingTitle) {
+      repaired.push(entry);
+      continue;
+    }
+    const headline = await recoverListingHeadline(entry);
+    const result = repairDiscoverEntryTitle(entry, headline);
+    repaired.push(result.entry);
+    if (result.repaired) {
+      changed++;
+      staleSummaryKeys.push(
+        summaryKey({ name: entry.name, slug: result.previousSlug }),
+      );
+      staleSummaryKeys.push(
+        summaryKey({ name: result.entry.name, slug: result.entry.slug }),
+      );
+      console.log(
+        `Repaired title for ${entry.name}: "${result.previousTitle}" → "${result.entry.title}"`,
+      );
+    }
+  }
+
+  if (staleSummaryKeys.length > 0) {
+    dropSummariesForKeys(staleSummaryKeys);
+  }
+  return { entries: repaired, changed };
+}
+
+function persistRepairOnly(entries, changed) {
+  writeDiscoverCache(entries);
+  pruneBlockedSummaries(entries.map((entry) => summaryKey(entry)));
+  console.log(
+    `Done. Repair-only run updated ${changed} cached title(s). Cache holds ${entries.length} entries.`,
+  );
+}
+
 async function main() {
   const pruned = pruneBlockedFromDiscoverCache();
   if (pruned.removed.length > 0) {
@@ -345,10 +463,21 @@ async function main() {
   }
 
   const blocklist = readBlocklist();
-  const existing = filterBlockedBooks(
+  const existingUnrepaired = filterBlockedBooks(
     readDiscoverCacheUnfiltered(),
     blocklist,
   );
+  const repairedExisting = await repairOverwrittenListingTitles(existingUnrepaired);
+  if (repairedExisting.changed > 0) {
+    writeDiscoverCache(repairedExisting.entries);
+    pruneBlockedSummaries(
+      repairedExisting.entries.map((entry) => summaryKey(entry)),
+    );
+    console.log(
+      `Repaired ${repairedExisting.changed} cached title(s) that had overwritten the listing headline.`,
+    );
+  }
+  const existing = repairedExisting.entries;
   const existingByName = new Map(
     existing.map((entry) => [entry.name.toLowerCase(), entry]),
   );
@@ -364,6 +493,11 @@ async function main() {
       })
       .map((m) => m.name.toLowerCase()),
   );
+
+  if (REPAIR_TITLES_ONLY) {
+    persistRepairOnly(existing, repairedExisting.changed);
+    return;
+  }
 
   const todoAll = BACKFILL_LISTINGS_ONLY
     ? []
@@ -397,6 +531,9 @@ async function main() {
   if (REFRESH) console.log("Mode: --refresh (will overwrite existing entries)");
   if (BACKFILL_LISTINGS_ONLY) {
     console.log("Mode: --backfill-listings (existing books only, no new issue)");
+  }
+  if (REPAIR_TITLES_ONLY) {
+    console.log("Mode: --repair-titles (restore listing headlines on cached entries)");
   }
   if (partialRun) {
     console.log(`Mode: --limit=${LIMIT} (partial run, cache remainder kept, no new issue)`);

@@ -71,6 +71,25 @@ export function listingMatchesBook(
   return jaccard(listingTokens, bookTokens) >= JACCARD_THRESHOLD;
 }
 
+// ISBN/gtin copy search must not treat a shared itemId as proof that two
+// listings are the same book. A previous bad match can already have stored
+// an unrelated representative item on the catalogue entry.
+export function listingLooksLikeSameBook(
+  listing: {
+    title: string;
+    image?: string | null;
+  },
+  book: {
+    title: string;
+    image?: string | null;
+  },
+): boolean {
+  return listingMatchesBook(
+    { title: listing.title, image: listing.image, itemId: null },
+    { title: book.title, image: book.image, itemId: null },
+  );
+}
+
 export function parseListingPrice(price: string): number {
   const value = Number.parseFloat(price);
   return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY;
