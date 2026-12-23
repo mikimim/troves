@@ -32,6 +32,55 @@ export const COLLECTIBILITY_LABELS: Record<CollectibilityScore, string> = {
   5: "Rare",
 };
 
+export const COLLECTIBILITY_SCORES = [1, 2, 3, 4, 5] as const;
+
+export const COLLECTIBILITY_GUIDE: readonly {
+  score: CollectibilityScore;
+  label: string;
+  description: string;
+}[] = [
+  {
+    score: 1,
+    label: COLLECTIBILITY_LABELS[1],
+    description:
+      "In print or abundant on the secondary market at standard retail-level prices.",
+  },
+  {
+    score: 2,
+    label: COLLECTIBILITY_LABELS[2],
+    description:
+      "Older or out-of-print trade edition, still easy to source with multiple copies circulating.",
+  },
+  {
+    score: 3,
+    label: COLLECTIBILITY_LABELS[3],
+    description:
+      "Out of print with tighter supply or steady collector demand, trading above typical retail.",
+  },
+  {
+    score: 4,
+    label: COLLECTIBILITY_LABELS[4],
+    description:
+      "Hard-to-find monograph, exhibition catalogue, or specialty press edition with limited supply and elevated prices.",
+  },
+  {
+    score: 5,
+    label: COLLECTIBILITY_LABELS[5],
+    description:
+      "Landmark, limited, signed, or museum-grade edition that surfaces rarely and commands top collector prices.",
+  },
+];
+
+export function collectibilityGuideResult(
+  score: CollectibilityScore,
+): CollectibilityResult {
+  return {
+    score,
+    label: COLLECTIBILITY_LABELS[score],
+    reasons: [],
+  };
+}
+
 const CURRENT_YEAR = 2026;
 
 type CueKind =

@@ -246,9 +246,12 @@ export default async function BookPage({
               </dl>
 
               <div className="mb-10">
-                <p className="text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-3">
+                <Link
+                  href="/about#collectibility"
+                  className="inline-block text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-3 underline decoration-[#D0D0D0] underline-offset-4 hover:text-black hover:decoration-black"
+                >
                   Collectibility
-                </p>
+                </Link>
                 <CollectibilityPips result={collectibility} variant="detail" />
               </div>
 
