@@ -3,6 +3,17 @@
 // types without pulling lib/discover.ts (which uses node:fs) into the client
 // bundle through Turbopack's module graph.
 
+export type CachedListing = {
+  itemId: string;
+  title: string;
+  price: string;
+  currency: string;
+  image: string | null;
+  url: string;
+  condition: string | null;
+  seller: string | null;
+};
+
 export type DiscoverEntry = {
   name: string;
   category: string;
@@ -17,6 +28,7 @@ export type DiscoverEntry = {
   currency: string;
   itemId?: string | null;
   url?: string | null;
+  listings?: CachedListing[];
 };
 
 export type NoResultMarker = {

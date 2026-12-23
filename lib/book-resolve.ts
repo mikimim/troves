@@ -1,8 +1,10 @@
 import { cache } from "react";
 import { findBlockedMatch, isBlockedBook } from "./blocked";
 import { readBlocklist, readDiscoverCache } from "./discover";
-import type { BlockedListing, DiscoverEntry } from "./discover-types";
+import type { BlockedListing, CachedListing, DiscoverEntry } from "./discover-types";
 import { decodeSlug } from "./book-href";
+import { listingsForEntry } from "./ebay-url";
+import { parseListingPrice, sortListingsByPrice } from "./listing-match";
 
 export { bookHref, decodeSlug } from "./book-href";
 
@@ -20,6 +22,7 @@ export type BookDetail = {
   currency: string;
   itemId?: string | null;
   url?: string | null;
+  listings: CachedListing[];
 };
 
 export type ResolvedBook =
@@ -28,6 +31,22 @@ export type ResolvedBook =
   | { status: "missing" };
 
 function detailFromCache(entry: DiscoverEntry): BookDetail {
+  const blocklist = readBlocklist();
+  const listings = sortListingsByPrice(
+    listingsForEntry(entry).filter(
+      (listing) =>
+        !isBlockedBook(
+          {
+            itemId: listing.itemId,
+            title: listing.title,
+            name: entry.name,
+          },
+          blocklist,
+        ),
+    ),
+  );
+  const cheapest = listings[0];
+  const cheapestPrice = cheapest ? parseListingPrice(cheapest.price) : Number.NaN;
   return {
     name: entry.name,
     category: entry.category,
@@ -38,10 +57,11 @@ function detailFromCache(entry: DiscoverEntry): BookDetail {
     image: entry.image,
     isbn: entry.isbn,
     slug: entry.slug,
-    price: entry.price,
-    currency: entry.currency,
-    itemId: entry.itemId ?? null,
-    url: entry.url ?? null,
+    price: Number.isFinite(cheapestPrice) ? cheapest.price : entry.price,
+    currency: cheapest?.currency ?? entry.currency,
+    itemId: entry.itemId ?? cheapest?.itemId ?? null,
+    url: entry.url ?? cheapest?.url ?? null,
+    listings,
   };
 }
 
