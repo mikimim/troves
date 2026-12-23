@@ -1,4 +1,5 @@
 import { searchArchitectureBooks, fetchItemDetails } from "../lib/ebay.ts";
+import { isbn10FromCore, isbn13FromCore } from "../lib/amazon.ts";
 import { ARCHITECT_ENTRIES } from "../lib/architects.ts";
 import {
   NO_RESULT_TTL_MS,
@@ -10,6 +11,14 @@ import {
 } from "../lib/discover.ts";
 import { normalizeTitle, slugify } from "../lib/group.ts";
 import { listingMatchesPublication } from "../lib/publication.ts";
+import {
+  listingMatchesBook,
+  sortListingsByPrice,
+} from "../lib/listing-match.ts";
+import {
+  entryHasCompleteListings,
+  listingItemHref,
+} from "../lib/ebay-url.ts";
 
 // Pre-filter check using only data available from the search result
 // (itemId + title). ISBN is checked separately after fetchItemDetails,
@@ -22,7 +31,113 @@ function isBlocked(listing, blockedItemIds, blockedTitleKeys) {
 }
 
 const CONCURRENCY = 10;
-const SKIP_EXISTING = process.argv.includes("--skip-existing") || !process.argv.includes("--refresh");
+const REFRESH = process.argv.includes("--refresh");
+const BACKFILL_LISTINGS_ONLY = process.argv.includes("--backfill-listings");
+const SKIP_EXISTING =
+  process.argv.includes("--skip-existing") || (!REFRESH && !BACKFILL_LISTINGS_ONLY);
+
+function toCachedListing(listing) {
+  const url = listingItemHref(listing);
+  if (!listing.itemId || !url) return null;
+  return {
+    itemId: listing.itemId,
+    title: listing.title,
+    price: listing.price,
+    currency: listing.currency,
+    image: listing.image ?? null,
+    url,
+    condition: listing.condition ?? null,
+    seller: listing.seller ?? null,
+  };
+}
+
+function uniqueListings(listings) {
+  const byId = new Map();
+  for (const listing of listings) {
+    const cached = toCachedListing(listing);
+    if (!cached) continue;
+    if (!byId.has(cached.itemId)) byId.set(cached.itemId, cached);
+  }
+  return sortListingsByPrice([...byId.values()]);
+}
+
+async function searchCopiesForBook(book) {
+  const trusted = [];
+  const keyword = [];
+  const isbn10 = isbn10FromCore(book.isbn);
+  const isbn13 = isbn13FromCore(book.isbn);
+
+  if (isbn10) {
+    try {
+      trusted.push(...(await searchArchitectureBooks(book.title, 50, isbn10)));
+    } catch {
+      // Fall through to ISBN-13 / keyword search.
+    }
+  }
+  if (trusted.length === 0 && isbn13) {
+    try {
+      trusted.push(...(await searchArchitectureBooks(book.title, 50, isbn13)));
+    } catch {
+      // Fall through to keyword search.
+    }
+  }
+
+  const query = [book.title, book.author].filter(Boolean).join(" ").trim();
+  if (query) {
+    try {
+      keyword.push(...(await searchArchitectureBooks(query, 50)));
+    } catch (err) {
+      if (trusted.length === 0) throw err;
+    }
+  }
+
+  return [
+    ...trusted,
+    ...keyword.filter((listing) => listingMatchesBook(listing, book)),
+  ];
+}
+
+async function collectListingsForBook(
+  book,
+  seedListings,
+  blockedItemIds,
+  blockedTitleKeys,
+) {
+  const seeded = (seedListings ?? []).filter(
+    (listing) => !isBlocked(listing, blockedItemIds, blockedTitleKeys),
+  );
+  let copies = [];
+  try {
+    copies = await searchCopiesForBook(book);
+  } catch {
+    copies = [];
+  }
+  const eligible = copies.filter(
+    (listing) => !isBlocked(listing, blockedItemIds, blockedTitleKeys),
+  );
+  return uniqueListings([...seeded, ...eligible]);
+}
+
+function seedListingsForPick(pick, eligible) {
+  return eligible.filter(
+    (listing) =>
+      listing.itemId === pick.itemId || listingMatchesBook(listing, pick),
+  );
+}
+
+function withListings(snap, listings) {
+  const cheapest = listings[0] ?? null;
+  const representative =
+    listings.find((listing) => listing.itemId === snap.itemId) ?? cheapest;
+  return {
+    ...snap,
+    price: cheapest?.price ?? snap.price,
+    currency: cheapest?.currency ?? snap.currency,
+    itemId: representative?.itemId ?? snap.itemId ?? null,
+    url: representative?.url ?? snap.url ?? null,
+    listings,
+  };
+}
 
 // Returns one of:
 //   { status: "ok", snap }       — write to cache
@@ -39,8 +154,9 @@ async function fetchSnapshot(
   try {
     // For publications we fetch more and filter by publisher metadata, since
     // eBay's title search returns off-topic matches (e.g. "Pie Books" returning
-    // pie cookbooks).
-    listings = await searchArchitectureBooks(entry.name, isPub ? 30 : 4);
+    // pie cookbooks). Fetch a wide page so copies of the chosen book can be
+    // kept instead of collapsing to a single representative listing.
+    listings = await searchArchitectureBooks(entry.name, isPub ? 100 : 50);
   } catch {
     return { status: "error" };
   }
@@ -90,24 +206,83 @@ async function fetchSnapshot(
   if (!pick) return { status: "empty" };
 
   const title = pickDetails?.title ?? pick.title;
+  const snap = {
+    name: entry.name,
+    category: entry.category,
+    title,
+    author: pickDetails?.author ?? null,
+    publisher: pickDetails?.publisher ?? null,
+    year: pickDetails?.year ?? null,
+    image: pick.image,
+    isbn: pickDetails?.isbn ?? null,
+    slug: slugify(normalizeTitle(title)),
+    price: pick.price,
+    currency: pick.currency,
+    itemId: pick.itemId,
+    url: listingItemHref(pick) ?? pick.url,
+  };
+
+  const bookListings = await collectListingsForBook(
+    {
+      itemId: pick.itemId,
+      title: snap.title,
+      author: snap.author,
+      image: snap.image,
+      isbn: snap.isbn,
+    },
+    seedListingsForPick(pick, eligible),
+    blockedItemIds,
+    blockedTitleKeys,
+  );
+
   return {
     status: "ok",
-    snap: {
-      name: entry.name,
-      category: entry.category,
-      title,
-      author: pickDetails?.author ?? null,
-      publisher: pickDetails?.publisher ?? null,
-      year: pickDetails?.year ?? null,
-      image: pick.image,
-      isbn: pickDetails?.isbn ?? null,
-      slug: slugify(normalizeTitle(title)),
-      price: pick.price,
-      currency: pick.currency,
-      itemId: pick.itemId,
-      url: pick.url,
-    },
+    snap: withListings(snap, bookListings.length > 0 ? bookListings : uniqueListings([pick])),
   };
+}
+
+async function backfillEntryListings(
+  entry,
+  blockedItemIds,
+  blockedTitleKeys,
+) {
+  if (entryHasCompleteListings(entry) && entry.itemId && listingItemHref(entry)) {
+    return { status: "skip", entry };
+  }
+
+  try {
+    const listings = await collectListingsForBook(
+      {
+        itemId: entry.itemId ?? null,
+        title: entry.title,
+        author: entry.author,
+        image: entry.image,
+        isbn: entry.isbn,
+      },
+      entry.listings ?? [],
+      blockedItemIds,
+      blockedTitleKeys,
+    );
+    if (listings.length === 0) {
+      const synthesized = uniqueListings([
+        {
+          itemId: entry.itemId,
+          title: entry.title,
+          price: entry.price,
+          currency: entry.currency,
+          image: entry.image,
+          url: entry.url,
+          condition: null,
+          seller: null,
+        },
+      ]);
+      if (synthesized.length === 0) return { status: "empty", entry };
+      return { status: "ok", entry: withListings(entry, synthesized) };
+    }
+    return { status: "ok", entry: withListings(entry, listings) };
+  } catch {
+    return { status: "error", entry };
+  }
 }
 
 async function main() {
@@ -135,13 +310,20 @@ async function main() {
       .map((m) => m.name.toLowerCase()),
   );
 
-  const todo = SKIP_EXISTING
-    ? ARCHITECT_ENTRIES.filter(
-        (e) =>
-          !haveNames.has(e.name.toLowerCase()) &&
-          !freshNoResultNames.has(e.name.toLowerCase()),
-      )
-    : [...ARCHITECT_ENTRIES];
+  const todo = BACKFILL_LISTINGS_ONLY
+    ? []
+    : SKIP_EXISTING
+      ? ARCHITECT_ENTRIES.filter(
+          (e) =>
+            !haveNames.has(e.name.toLowerCase()) &&
+            !freshNoResultNames.has(e.name.toLowerCase()),
+        )
+      : [...ARCHITECT_ENTRIES];
+
+  const backfillTodo =
+    REFRESH
+      ? []
+      : existing.filter((entry) => !entryHasCompleteListings(entry));
 
   console.log(
     `Cache: ${existing.length} entries, ${existingNoResults.length} no-result markers (${freshNoResultNames.size} fresh), ${blocklist.length} blocked listings.`,
@@ -149,21 +331,61 @@ async function main() {
   console.log(
     `Fetching ${todo.length} ${SKIP_EXISTING ? "new" : "total"} names (concurrency=${CONCURRENCY}).`,
   );
-  if (!SKIP_EXISTING) console.log("Mode: --refresh (will overwrite existing entries)");
+  if (backfillTodo.length > 0) {
+    console.log(
+      `Backfilling seller listings for ${backfillTodo.length} existing cache entries.`,
+    );
+  }
+  if (REFRESH) console.log("Mode: --refresh (will overwrite existing entries)");
+  if (BACKFILL_LISTINGS_ONLY) {
+    console.log("Mode: --backfill-listings (existing books only, no new issue)");
+  }
 
-  const results = SKIP_EXISTING ? [...existing] : [];
+  const resultsByName = new Map(
+    (REFRESH ? [] : existing).map((entry) => [entry.name.toLowerCase(), entry]),
+  );
   // On --refresh we start noResults fresh; on skip-existing we keep the stale
   // ones (they become eligible again after TTL elapses) and layer new markers
   // from this run on top.
   const nowIso = new Date().toISOString();
   const noResultsByName = new Map(
-    (SKIP_EXISTING ? existingNoResults : []).map((m) => [m.name.toLowerCase(), m]),
+    (REFRESH ? [] : existingNoResults).map((m) => [m.name.toLowerCase(), m]),
   );
   let done = 0;
   let added = 0;
   let empty = 0;
   let errored = 0;
+  let backfilled = 0;
 
+  const persist = () => {
+    writeDiscoverCache([...resultsByName.values()], [...noResultsByName.values()]);
+  };
+
+  for (let i = 0; i < backfillTodo.length; i += CONCURRENCY) {
+    const batch = backfillTodo.slice(i, i + CONCURRENCY);
+    const outcomes = await Promise.all(
+      batch.map((entry) =>
+        backfillEntryListings(entry, blockedItemIds, blockedTitleKeys),
+      ),
+    );
+    for (const outcome of outcomes) {
+      done++;
+      if (outcome.status === "ok") {
+        resultsByName.set(outcome.entry.name.toLowerCase(), outcome.entry);
+        backfilled++;
+      } else if (outcome.status === "error") {
+        errored++;
+      }
+    }
+    if (done % 50 === 0 || done === backfillTodo.length) {
+      persist();
+      process.stdout.write(
+        `  backfill ${Math.min(done, backfillTodo.length)}/${backfillTodo.length} · ${backfilled} updated · ${errored} error\n`,
+      );
+    }
+  }
+
+  done = 0;
   for (let i = 0; i < todo.length; i += CONCURRENCY) {
     const batch = todo.slice(i, i + CONCURRENCY);
     const outcomes = await Promise.all(
@@ -176,7 +398,7 @@ async function main() {
       const entry = batch[j];
       done++;
       if (outcome.status === "ok") {
-        results.push(outcome.snap);
+        resultsByName.set(outcome.snap.name.toLowerCase(), outcome.snap);
         added++;
         // If this name was previously marked no-result, clear the marker now
         // that it's producing listings.
@@ -197,11 +419,26 @@ async function main() {
     }
     // Checkpoint every 50 to avoid losing progress on crash
     if (done % 50 === 0 || done === todo.length) {
-      writeDiscoverCache(results, [...noResultsByName.values()]);
+      persist();
       process.stdout.write(
-        `  ${done}/${todo.length} processed · ${added} added · ${empty} empty · ${errored} error · cache=${results.length}\n`,
+        `  ${done}/${todo.length} processed · ${added} added · ${empty} empty · ${errored} error · cache=${resultsByName.size}\n`,
       );
     }
+  }
+
+  const results = [...resultsByName.values()];
+
+  if (BACKFILL_LISTINGS_ONLY) {
+    persist();
+    console.log(
+      `\nDone. Backfilled listings on ${backfilled} entries. Cache holds ${results.length} entries.`,
+    );
+    if (errored > 0) {
+      console.log(
+        `Note: ${errored} names errored (likely rate-limited) — they will be retried on the next run.`,
+      );
+    }
+    return;
   }
 
   // Bump the publication: a warmup run = a new issue. Checkpoint writes
@@ -214,7 +451,7 @@ async function main() {
   };
   writeDiscoverCache(results, [...noResultsByName.values()], nextPublication);
   console.log(
-    `\nDone. Cache holds ${results.length} entries and ${noResultsByName.size} no-result markers. Published as Vol. ${nextPublication.volume}.`,
+    `\nDone. Cache holds ${results.length} entries and ${noResultsByName.size} no-result markers. Published as Vol. ${nextPublication.volume}. Backfilled listings on ${backfilled} existing entries.`,
   );
   if (errored > 0) {
     console.log(

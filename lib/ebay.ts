@@ -78,15 +78,20 @@ type BrowseItem = {
 export async function searchArchitectureBooks(
   query: string,
   limit = 24,
+  gtin?: string | null,
 ): Promise<Listing[]> {
   const token = await getAccessToken();
 
   const params = new URLSearchParams({
-    q: query,
     limit: String(limit),
     category_ids: "261186",
     filter: "buyingOptions:{FIXED_PRICE}",
   });
+  if (query.trim()) params.set("q", query);
+  if (gtin?.trim()) params.set("gtin", gtin.trim());
+  if (!params.has("q") && !params.has("gtin")) {
+    throw new Error("eBay search requires a query or GTIN");
+  }
 
   const res = await fetch(`${BROWSE_URL}?${params.toString()}`, {
     headers: {
