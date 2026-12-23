@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { filterBlockedBooks } from "@/lib/blocked";
 import { findCachedBooksForQuery } from "@/lib/book-resolve";
+import { readBlocklist } from "@/lib/discover";
 
 export const runtime = "nodejs";
 
@@ -10,5 +12,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Missing q" }, { status: 400 });
   }
 
-  return NextResponse.json({ entries: findCachedBooksForQuery(q) });
+  return NextResponse.json({
+    entries: filterBlockedBooks(findCachedBooksForQuery(q), readBlocklist()),
+  });
 }

@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { sizedEbayImage } from "@/lib/ebay";
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import { CATEGORIES, type Category } from "@/lib/architects";
+import { blockedListingFromBook, blockedRecordsMatch } from "@/lib/blocked";
 import type { BlockedListing, DiscoverEntry } from "@/lib/discover-types";
+import type { RelevanceReviewItem } from "@/lib/relevance-review-types";
 import { ebayLinkForEntry } from "@/lib/ebay-url";
-import { deleteEntry, unblockListing, updateEntry } from "./actions";
+import { deleteEntry, keepFlaggedBook, unblockListing, updateEntry } from "./actions";
 import { useAdminMode } from "@/app/_components/useAdminMode";
 
 type EditableFields = {
@@ -24,21 +26,39 @@ type EditableFields = {
 export function AdminClient({
   entries,
   blocklist,
+  reviewQueue,
 }: {
   entries: DiscoverEntry[];
   blocklist: BlockedListing[];
+  reviewQueue: RelevanceReviewItem[];
 }) {
+  const [books, setBooks] = useState(entries);
+  const [blocked, setBlocked] = useState(blocklist);
   const [filter, setFilter] = useState("");
+  const [blockedFilter, setBlockedFilter] = useState("");
   const [category, setCategory] = useState<Category | "All">("All");
   const [editingName, setEditingName] = useState<string | null>(null);
   const [draft, setDraft] = useState<EditableFields | null>(null);
   const [status, setStatus] = useState<string | null>(null);
+  const [queue, setQueue] = useState(reviewQueue);
   const [isPending, startTransition] = useTransition();
   const [adminMode, setAdminMode] = useAdminMode();
 
+  useEffect(() => {
+    setBooks(entries);
+  }, [entries]);
+
+  useEffect(() => {
+    setBlocked(blocklist);
+  }, [blocklist]);
+
+  useEffect(() => {
+    setQueue(reviewQueue);
+  }, [reviewQueue]);
+
   const filtered = useMemo(() => {
     const needle = filter.trim().toLowerCase();
-    return entries.filter((e) => {
+    return books.filter((e) => {
       if (category !== "All" && e.category !== category) return false;
       if (!needle) return true;
       return (
@@ -48,7 +68,16 @@ export function AdminClient({
         (e.publisher?.toLowerCase().includes(needle) ?? false)
       );
     });
-  }, [entries, filter, category]);
+  }, [books, filter, category]);
+
+  const filteredBlocked = useMemo(() => {
+    const newestFirst = [...blocked].sort((a, b) =>
+      b.blockedAt.localeCompare(a.blockedAt),
+    );
+    const needle = blockedFilter.trim().toLowerCase();
+    if (!needle) return newestFirst;
+    return newestFirst.filter((b) => blockedSearchText(b).includes(needle));
+  }, [blocked, blockedFilter]);
 
   const startEdit = (e: DiscoverEntry) => {
     setEditingName(e.name);
@@ -96,12 +125,46 @@ export function AdminClient({
 
   const doDelete = (name: string, title: string) => {
     if (!confirm(`Block "${title}"?`)) return;
+    const entry = books.find((e) => e.name.toLowerCase() === name.toLowerCase());
     startTransition(async () => {
       const result = await deleteEntry(name);
+      if (!result.ok) {
+        setStatus("Delete failed.");
+        return;
+      }
+      setBooks((current) =>
+        current.filter((e) => e.name.toLowerCase() !== name.toLowerCase()),
+      );
+      setQueue((current) =>
+        current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
+      );
+      if (entry) {
+        const blockedBook = blockedListingFromBook({
+          itemId: entry.itemId ?? null,
+          isbn: entry.isbn ?? null,
+          title: entry.title,
+          slug: entry.slug,
+          name: entry.name,
+          url: entry.url ?? null,
+        });
+        setBlocked((current) => [blockedBook, ...current]);
+      }
+      setStatus(`Blocked "${result.title ?? title}".`);
+    });
+  };
+
+  const doKeep = (name: string, title: string) => {
+    startTransition(async () => {
+      const result = await keepFlaggedBook(name);
+      if (!result.ok) {
+        setStatus("Keep failed — no cached summary for this book.");
+        return;
+      }
+      setQueue((current) =>
+        current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
+      );
       setStatus(
-        result.ok
-          ? `Blocked "${result.title ?? title}". Refresh to update.`
-          : "Delete failed.",
+        `Kept "${result.title ?? title}". It will stay off the review queue.`,
       );
     });
   };
@@ -114,10 +177,15 @@ export function AdminClient({
         titleKey: b.titleKey,
         name: b.name,
       });
+      if (!result.ok) {
+        setStatus("Unblock failed.");
+        return;
+      }
+      setBlocked((current) =>
+        current.filter((entry) => !blockedRecordsMatch(b, entry)),
+      );
       setStatus(
-        result.ok
-          ? `Unblocked "${b.title}". Will be eligible again on the next warmup.`
-          : "Unblock failed.",
+        `Unblocked "${b.title}". It can appear again on the next warmup.`,
       );
     });
   };
@@ -133,8 +201,9 @@ export function AdminClient({
             Admin
           </h1>
           <p className="text-sm text-[#555] max-w-2xl mb-6">
-            Edit or delete entries in the discover cache. Changes are persisted
-            immediately to <code className="font-[family-name:var(--font-mono)]">data/discover-cache.json</code>.
+            Edit or delete entries in the discover cache, and review or unblock
+            books on the blocklist. Changes are persisted immediately to{" "}
+            <code className="font-[family-name:var(--font-mono)]">data/discover-cache.json</code>.
             Not auth-gated — don&apos;t expose this route in production.
           </p>
 
@@ -154,6 +223,128 @@ export function AdminClient({
                 : "OFF — enable to delete books from homepage, discover, and book detail pages."}
             </span>
           </label>
+        </div>
+
+        {status && (
+          <p className="mb-6 text-xs uppercase tracking-[0.25em] text-[#555]">
+            {status}
+          </p>
+        )}
+
+        <details className="group mb-16">
+          <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <div className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-black">
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-3">
+                  Curation
+                </p>
+                <h2
+                  id="blocked-books-heading"
+                  className="text-3xl font-normal tracking-tight"
+                >
+                  Blocked Books · {blocked.length}
+                </h2>
+              </div>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#555]">
+                <span className="group-open:hidden">Show +</span>
+                <span className="hidden group-open:inline">Hide −</span>
+              </p>
+            </div>
+          </summary>
+
+          <div className="pt-6">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-6">
+              <div className="flex-1 min-w-[16rem]">
+                <label
+                  htmlFor="blocked-books-search"
+                  className="block text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-2"
+                >
+                  Search blocked books
+                </label>
+                <input
+                  id="blocked-books-search"
+                  type="search"
+                  value={blockedFilter}
+                  onChange={(e) => setBlockedFilter(e.target.value)}
+                  placeholder="Title, ISBN, name, or item ID…"
+                  className="w-full bg-transparent border-b border-black px-0 py-2 text-sm placeholder:text-[#9A9A9A] outline-none focus:border-b-2"
+                />
+              </div>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+                {filteredBlocked.length} of {blocked.length}
+              </p>
+            </div>
+
+            {blocked.length === 0 ? (
+              <p className="text-sm text-[#555] py-6">
+                No books are blocked. Blocking a catalogue entry adds it here.
+              </p>
+            ) : filteredBlocked.length === 0 ? (
+              <p className="text-sm text-[#555] py-6">
+                No blocked books match “{blockedFilter.trim()}”.
+              </p>
+            ) : (
+              <ul className="border-t border-black">
+                {filteredBlocked.map((b) => {
+                  const isbns = blockedIsbnList(b);
+                  const itemId = displayItemId(b.itemId);
+                  const link = ebayLinkForEntry({
+                    url: b.url,
+                    itemId: b.itemId,
+                    title: b.title,
+                    author: null,
+                  });
+                  return (
+                    <li
+                      key={blockedKey(b)}
+                      className="grid grid-cols-12 gap-4 items-start py-4 border-b border-[#E5E5E5]"
+                    >
+                      <div className="col-span-12 md:col-span-5">
+                        <p className="text-sm leading-snug">{b.title}</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#777] mt-1">
+                          {b.name}
+                        </p>
+                      </div>
+                      <div className="col-span-12 md:col-span-5 text-xs text-[#555] font-[family-name:var(--font-mono)] space-y-1">
+                        {isbns.length > 0 ? <p>ISBN {isbns.join(" · ")}</p> : null}
+                        {itemId ? <p>Item {itemId}</p> : null}
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A] font-[family-name:var(--font-sans)]">
+                          Blocked {formatBlockedDate(b.blockedAt)}
+                        </p>
+                      </div>
+                      <div className="col-span-12 md:col-span-2 flex gap-3 justify-start md:justify-end items-center">
+                        {link ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                          >
+                            {link.exact ? "View ↗" : "Search ↗"}
+                          </a>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => doUnblock(b)}
+                          disabled={isPending}
+                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                        >
+                          Unblock
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </details>
+
+        <div className="mb-6">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-3">
+            Catalogue
+          </p>
+          <h2 className="text-3xl font-normal tracking-tight">Current books</h2>
         </div>
 
         <div className="flex flex-wrap gap-6 items-end mb-8 pb-6 border-b border-black">
@@ -178,9 +369,9 @@ export function AdminClient({
               onChange={(e) => setCategory(e.target.value as Category | "All")}
               className="bg-transparent border-b border-black px-0 py-2 text-sm outline-none cursor-pointer"
             >
-              <option value="All">All · {entries.length}</option>
+              <option value="All">All · {books.length}</option>
               {CATEGORIES.map((cat) => {
-                const n = entries.filter((e) => e.category === cat).length;
+                const n = books.filter((e) => e.category === cat).length;
                 if (n === 0) return null;
                 return (
                   <option key={cat} value={cat}>
@@ -191,78 +382,73 @@ export function AdminClient({
             </select>
           </div>
           <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
-            {filtered.length} of {entries.length}
+            {filtered.length} of {books.length}
           </p>
         </div>
 
-        {status && (
-          <p className="mb-6 text-xs uppercase tracking-[0.25em] text-[#555]">
-            {status}
-          </p>
-        )}
-
-        {blocklist.length > 0 && (
-          <details className="mb-10 border border-[#E5E5E5]" open>
-            <summary className="cursor-pointer px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] hover:bg-[#FAFAFA]">
-              Blocked listings · {blocklist.length}
-            </summary>
+        <details className="mb-10 border border-[#E5E5E5]" open>
+          <summary className="cursor-pointer px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] hover:bg-[#FAFAFA]">
+            Relevance review · {queue.length}
+          </summary>
+          {queue.length === 0 ? (
+            <p className="px-4 py-4 text-sm text-[#555] border-t border-[#E5E5E5]">
+              No books are waiting for review. After summaries are generated,
+              titles flagged as irrelevant or uncertain appear here and stay
+              off the public site until you Keep or Block them.
+            </p>
+          ) : (
             <ul>
-              {blocklist.map((b) => (
+              {queue.map((item) => (
                 <li
-                  key={`${b.name}:${b.itemId ?? b.isbn ?? b.titleKey}`}
-                  className="grid grid-cols-12 gap-4 items-center px-4 py-3 border-t border-[#E5E5E5]"
+                  key={item.key}
+                  className="px-4 py-5 border-t border-[#E5E5E5]"
                 >
-                  <div className="col-span-3">
-                    <p className="text-sm font-medium">{b.name}</p>
-                    <p className="text-[10px] uppercase tracking-[0.2em] text-[#777] font-[family-name:var(--font-mono)]">
-                      {[
-                        b.itemId && `itemId ${b.itemId}`,
-                        b.isbn && `isbn ${b.isbn}`,
-                        !b.itemId && !b.isbn && "title match (legacy)",
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  </div>
-                  <div className="col-span-7">
-                    <p className="text-sm line-clamp-1">{b.title}</p>
-                    <p className="text-[10px] text-[#777] font-[family-name:var(--font-mono)]">
-                      blocked {new Date(b.blockedAt).toLocaleDateString()}
-                    </p>
-                  </div>
-                  <div className="col-span-2 flex gap-3 justify-end items-center">
-                    {(() => {
-                      const link = ebayLinkForEntry({
-                        url: b.url,
-                        itemId: b.itemId,
-                        title: b.title,
-                        author: null,
-                      });
-                      return link ? (
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
+                    <div>
+                      <p className="text-sm font-medium">{item.name}</p>
+                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#777]">
+                        {item.relevance}
+                        {item.isbn ? ` · isbn ${item.isbn}` : ""}
+                      </p>
+                    </div>
+                    <div className="flex gap-4">
+                      {item.ebayHref ? (
                         <a
-                          href={link.href}
+                          href={item.ebayHref}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
                         >
-                          {link.exact ? "View ↗" : "Search ↗"}
+                          View on eBay ↗
                         </a>
-                      ) : null;
-                    })()}
-                    <button
-                      type="button"
-                      onClick={() => doUnblock(b)}
-                      disabled={isPending}
-                      className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
-                    >
-                      Unblock
-                    </button>
+                      ) : null}
+                      <button
+                        type="button"
+                        onClick={() => doKeep(item.name, item.title)}
+                        disabled={isPending}
+                        className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                      >
+                        Keep
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => doDelete(item.name, item.title)}
+                        disabled={isPending}
+                        className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
+                      >
+                        Block
+                      </button>
+                    </div>
                   </div>
+                  <p className="text-sm mb-2">{item.title}</p>
+                  <p className="text-sm text-[#555] mb-2">{item.summary}</p>
+                  <p className="text-xs text-[#777]">{item.relevanceReason}</p>
                 </li>
               ))}
             </ul>
-          </details>
-        )}
+          )}
+        </details>
+
 
         <ul className="border-t border-black">
           {filtered.map((e) => (
@@ -490,4 +676,47 @@ function TextInput({
       className="w-full bg-transparent border-b border-black py-2 text-sm outline-none focus:border-b-2"
     />
   );
+}
+
+function blockedKey(block: BlockedListing): string {
+  return [
+    block.name,
+    block.itemId ?? "",
+    block.isbn ?? "",
+    block.titleKey,
+    block.blockedAt,
+  ].join(":");
+}
+
+function blockedIsbnList(block: BlockedListing): string[] {
+  const values = [block.isbn, ...(block.isbns ?? [])]
+    .map((value) => value?.trim())
+    .filter((value): value is string => Boolean(value));
+  return [...new Set(values)];
+}
+
+function displayItemId(itemId: string | null): string | null {
+  if (!itemId) return null;
+  const parts = itemId.split("|");
+  return parts.length >= 2 ? parts[1] : itemId;
+}
+
+function blockedSearchText(block: BlockedListing): string {
+  return [
+    block.title,
+    block.name,
+    block.itemId,
+    displayItemId(block.itemId),
+    block.titleKey,
+    ...blockedIsbnList(block),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function formatBlockedDate(value: string): string {
+  const isoDay = value.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(isoDay)) return isoDay;
+  return value;
 }

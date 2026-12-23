@@ -15,35 +15,43 @@ export async function deleteEntry(
 ): Promise<{ ok: boolean; title?: string }> {
   const {
     addToBlocklist,
+    blockedListingFromBook,
     deleteCacheEntry,
-    readDiscoverCache,
-    titleKeyFor,
+    pruneBlockedFromDiscoverCache,
+    readDiscoverCacheUnfiltered,
   } = await import("@/lib/discover");
+  const { pruneBlockedSummaries, summaryKey } = await import("@/lib/book-summary");
   const { ebayItemUrl } = await import("@/lib/ebay-url");
 
-  const entry = readDiscoverCache().find(
+  const entry = readDiscoverCacheUnfiltered().find(
     (e) => e.name.toLowerCase() === name.toLowerCase(),
   );
   if (!entry) return { ok: false };
 
-  // Block the book so no future warmup re-picks it.
-  addToBlocklist({
-    itemId: entry.itemId ?? null,
-    isbn: entry.isbn ?? null,
-    titleKey: titleKeyFor(entry.title),
-    name: entry.name,
-    title: entry.title,
-    url: entry.url ?? ebayItemUrl(entry.itemId),
-    blockedAt: new Date().toISOString(),
-  });
+  // Persist ISBN(s) and the normalized title so a later listing of the same
+  // book is caught even if eBay assigns a new item ID.
+  addToBlocklist(
+    blockedListingFromBook({
+      itemId: entry.itemId ?? null,
+      isbn: entry.isbn ?? null,
+      title: entry.title,
+      slug: entry.slug,
+      name: entry.name,
+      url: entry.url ?? ebayItemUrl(entry.itemId),
+    }),
+  );
 
-  const ok = deleteCacheEntry(name);
-  if (ok) {
-    revalidatePath("/");
-    revalidatePath("/discover");
-    revalidatePath("/admin");
-  }
-  return { ok, title: entry.title };
+  deleteCacheEntry(name);
+  pruneBlockedFromDiscoverCache();
+  const remaining = readDiscoverCacheUnfiltered();
+  pruneBlockedSummaries(remaining.map((item) => summaryKey(item)));
+  revalidatePath("/");
+  revalidatePath("/discover");
+  revalidatePath("/browse");
+  revalidatePath("/book");
+  revalidatePath(`/book/${entry.slug}`);
+  revalidatePath("/admin");
+  return { ok: true, title: entry.title };
 }
 
 export async function unblockListing(signature: {
@@ -56,6 +64,29 @@ export async function unblockListing(signature: {
   const ok = removeFromBlocklist(signature);
   if (ok) revalidatePath("/admin");
   return { ok };
+}
+
+export async function keepFlaggedBook(
+  name: string,
+): Promise<{ ok: boolean; title?: string }> {
+  const { readDiscoverCacheUnfiltered } = await import("@/lib/discover");
+  const { keepSummaryReview } = await import("@/lib/book-summary");
+
+  const entry = readDiscoverCacheUnfiltered().find(
+    (e) => e.name.toLowerCase() === name.toLowerCase(),
+  );
+  if (!entry) return { ok: false };
+
+  const ok = keepSummaryReview(entry);
+  if (ok) {
+    revalidatePath("/");
+    revalidatePath("/discover");
+    revalidatePath("/browse");
+    revalidatePath("/book");
+    revalidatePath(`/book/${entry.slug}`);
+    revalidatePath("/admin");
+  }
+  return { ok, title: entry.title };
 }
 
 export async function updateEntry(

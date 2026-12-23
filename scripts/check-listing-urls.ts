@@ -1,4 +1,4 @@
-import { readDiscoverCache } from "../lib/discover";
+import { readDiscoverCacheUnfiltered } from "../lib/discover";
 import {
   ebayItemUrl,
   ebayLinkForEntry,
@@ -97,7 +97,7 @@ assert(
   "similar titles should match the same book",
 );
 
-const entries = readDiscoverCache();
+const entries = readDiscoverCacheUnfiltered();
 assert(entries.length > 0, "discover cache should not be empty");
 
 let withItemLinks = 0;

@@ -8,6 +8,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
 import { bookHref } from "@/lib/book-href";
+import { scoreCollectibility } from "@/lib/collectibility";
+import { CollectibilityPips } from "@/app/_components/CollectibilityPips";
 
 export const dynamic = "force-dynamic";
 
@@ -182,7 +184,14 @@ npm run warm:discover`}
                   <h3 className="text-xs leading-[1.3] line-clamp-2 group-hover:underline mb-1">
                     {e.title}
                   </h3>
-                  {e.year && <p className="text-[10px] text-[#777]">{e.year}</p>}
+                  <div className="flex items-center justify-between gap-2 mt-1">
+                    {e.year ? (
+                      <p className="text-[10px] text-[#777]">{e.year}</p>
+                    ) : (
+                      <span />
+                    )}
+                    <CollectibilityPips result={scoreCollectibility(e)} />
+                  </div>
                 </Link>
               </li>
             ))}

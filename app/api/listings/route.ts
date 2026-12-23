@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { isBlockedBook } from "@/lib/blocked";
 import { findCachedBook } from "@/lib/book-resolve";
+import { readBlocklist } from "@/lib/discover";
 
 export const runtime = "nodejs";
 
@@ -13,5 +15,8 @@ export async function GET(req: Request) {
   }
 
   const entry = findCachedBook(slug, q);
+  if (entry && isBlockedBook(entry, readBlocklist())) {
+    return NextResponse.json({ entry: null });
+  }
   return NextResponse.json({ entry: entry ?? null });
 }

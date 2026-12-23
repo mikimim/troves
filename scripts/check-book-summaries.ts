@@ -1,6 +1,9 @@
-import { readDiscoverCache } from "../lib/discover";
+import { readDiscoverCacheUnfiltered } from "../lib/discover";
 import {
   isAcceptableSummary,
+  parseGrokSummaryPayload,
+  parseSummaryCacheFile,
+  parseSummaryRecord,
   readCachedSummary,
   summaryFingerprint,
   summaryHasForbiddenContent,
@@ -8,6 +11,7 @@ import {
   ensureBookSummary,
   SUMMARY_SYSTEM_PROMPT,
 } from "../lib/book-summary";
+import { isQueuedRelevance } from "../lib/relevance-review";
 import {
   formatGroundedFacts,
   groundedFactsLeakMarketplaceSignals,
@@ -21,7 +25,7 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 async function main() {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   assert(entries.length > 0, "discover cache should not be empty");
 
   const keys = new Set<string>();
@@ -255,8 +259,136 @@ async function main() {
     "a work-level first-publication note should be accepted",
   );
 
+  const grokJson = JSON.stringify({
+    summary: cleanNote,
+    relevance: "relevant",
+    relevanceReason:
+      "Architecture criticism by the matched theorist, grounded in the retrieved description.",
+  });
+  const parsedGrok = parseGrokSummaryPayload(grokJson);
+  assert(parsedGrok?.summary === cleanNote, "JSON summary text should parse");
+  assert(parsedGrok?.relevance === "relevant", "JSON relevance should parse");
+  assert(
+    parsedGrok?.relevanceReason.includes("matched theorist"),
+    "JSON relevanceReason should parse",
+  );
+
+  const fenced = parseGrokSummaryPayload(
+    "```json\n" +
+      JSON.stringify({
+        summary: cleanNote,
+        relevance: "irrelevant",
+        relevanceReason:
+          "Fiction novel by a different author sharing the same surname, unrelated to architecture or design.",
+      }) +
+      "\n```",
+  );
+  assert(fenced?.relevance === "irrelevant", "fenced JSON relevance should parse");
+
+  const leakedJson = parseGrokSummaryPayload(
+    JSON.stringify({
+      summary: leakedPrice,
+      relevance: "relevant",
+      relevanceReason: "Looks like an architecture book from the retrieved sources.",
+    }),
+  );
+  assert(leakedJson === null, "JSON summaries that leak prices should be rejected");
+
+  const unknownJson = parseGrokSummaryPayload(
+    JSON.stringify({
+      summary: "UNKNOWN",
+      relevance: "uncertain",
+      relevanceReason: "Retrieved sources are too thin to identify the work.",
+    }),
+  );
+  assert(unknownJson === null, "UNKNOWN summaries should not be cached");
+
+  const missingRelevance = parseGrokSummaryPayload(
+    JSON.stringify({ summary: cleanNote }),
+  );
+  assert(
+    missingRelevance === null,
+    "Grok JSON without relevance fields should be rejected",
+  );
+
+  const legacyRecord = parseSummaryRecord({
+    text: cleanNote,
+    fingerprint: "legacy-fingerprint",
+    generatedAt: "2026-12-01T00:00:00.000Z",
+    sources: [],
+  });
+  assert(legacyRecord?.text === cleanNote, "legacy summaries without relevance should parse");
+  assert(
+    legacyRecord?.relevance === undefined,
+    "legacy summaries should remain valid without relevance fields",
+  );
+
+  const classifiedRecord = parseSummaryRecord({
+    text: cleanNote,
+    fingerprint: "classified-fingerprint",
+    generatedAt: "2026-12-23T00:00:00.000Z",
+    sources: [],
+    relevance: "uncertain",
+    relevanceReason: "The matched publisher is in scope, but the title looks off-topic.",
+  });
+  assert(
+    classifiedRecord?.relevance === "uncertain",
+    "classified summaries should keep relevance",
+  );
+  assert(
+    classifiedRecord?.relevanceReason?.includes("off-topic"),
+    "classified summaries should keep relevanceReason",
+  );
+
+  const cacheFile = parseSummaryCacheFile({
+    updatedAt: null,
+    summaries: {
+      "Aaron Betsky::architecture-matters": {
+        text: cleanNote,
+        fingerprint: "legacy-fingerprint",
+        generatedAt: "2026-12-01T00:00:00.000Z",
+        sources: [],
+      },
+      "Luster::luster-a-novel": {
+        text: cleanNote,
+        fingerprint: "classified-fingerprint",
+        generatedAt: "2026-12-23T00:00:00.000Z",
+        sources: [],
+        relevance: "irrelevant",
+        relevanceReason:
+          "Fiction novel unrelated to architecture, design, or the matched publisher list.",
+      },
+    },
+  });
+  assert(
+    cacheFile.summaries["Aaron Betsky::architecture-matters"]?.relevance ===
+      undefined,
+    "cache parsing should keep legacy entries without relevance",
+  );
+  assert(
+    cacheFile.summaries["Luster::luster-a-novel"]?.relevance === "irrelevant",
+    "cache parsing should keep classified relevance fields",
+  );
+
+  assert(
+    isQueuedRelevance("irrelevant") && isQueuedRelevance("uncertain"),
+    "irrelevant and uncertain books should enter the review queue",
+  );
+  assert(
+    !isQueuedRelevance("relevant") && !isQueuedRelevance("irrelevant", "kept"),
+    "relevant or kept books should stay out of the review queue",
+  );
+
+  assert(
+    /"relevance"/.test(SUMMARY_SYSTEM_PROMPT) &&
+      /relevanceReason/.test(SUMMARY_SYSTEM_PROMPT) &&
+      /architecture, urbanism, landscape architecture/i.test(SUMMARY_SYSTEM_PROMPT) &&
+      /unrelated novels, cookbooks, self-help, sports/i.test(SUMMARY_SYSTEM_PROMPT),
+    "system prompt should request relevance classification and define Troves scope",
+  );
+
   console.log(
-    `ok: ${entries.length} summary keys, cache reads, missing-key degradation, and marketplace leak guards`,
+    `ok: ${entries.length} summary keys, cache reads, missing-key degradation, marketplace leak guards, and relevance parsing`,
   );
 }
 

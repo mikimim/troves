@@ -1,6 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
-import { normalizeTitle } from "./normalize";
+import {
+  blockedListingFromBook,
+  blockedRecordsMatch,
+  blockedTitleKey,
+  enrichBlockedListing,
+  filterBlockedBooks,
+  mergeBlockedListings,
+} from "./blocked";
 export type {
   BlockedListing,
   DiscoverEntry,
@@ -13,9 +20,10 @@ import type {
   NoResultMarker,
   Publication,
 } from "./discover-types";
+import { filterPublicDiscoverEntries } from "./public-visibility";
 
 export function titleKeyFor(title: string): string {
-  return normalizeTitle(title);
+  return blockedTitleKey(title);
 }
 
 // NoResultMarker is written when a name is searched but nothing matches
@@ -26,6 +34,35 @@ export function titleKeyFor(title: string): string {
 export const NO_RESULT_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 const CACHE_PATH = path.join(process.cwd(), "data", "discover-cache.json");
+
+let cachedFile: { mtimeMs: number; file: CacheFile } | null = null;
+let cachedVisible: {
+  mtimeMs: number;
+  summariesMtimeMs: number;
+  entries: DiscoverEntry[];
+} | null = null;
+
+function cacheMtimeMs(): number {
+  try {
+    return fs.statSync(CACHE_PATH).mtimeMs;
+  } catch {
+    return -1;
+  }
+}
+
+function rememberCache(file: CacheFile): CacheFile {
+  cachedFile = { mtimeMs: cacheMtimeMs(), file };
+  cachedVisible = null;
+  return file;
+}
+
+function writeCacheFile(file: CacheFile): void {
+  const dir = path.dirname(CACHE_PATH);
+  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(CACHE_PATH, JSON.stringify(file, null, 2));
+  cachedFile = null;
+  cachedVisible = null;
+}
 
 type CacheFile = {
   entries: DiscoverEntry[];
@@ -51,16 +88,22 @@ function emptyCache(): CacheFile {
 function readCacheFile(): CacheFile {
   try {
     if (!fs.existsSync(CACHE_PATH)) return emptyCache();
+    const mtimeMs = cacheMtimeMs();
+    if (cachedFile && cachedFile.mtimeMs === mtimeMs) return cachedFile.file;
     const raw = fs.readFileSync(CACHE_PATH, "utf8");
     const parsed = JSON.parse(raw);
     // Legacy shape: a bare array
     if (Array.isArray(parsed))
-      return { ...emptyCache(), entries: parsed };
+      return rememberCache({ ...emptyCache(), entries: parsed });
     if (parsed && Array.isArray(parsed.entries)) {
-      return {
+      return rememberCache({
         entries: parsed.entries,
         noResults: Array.isArray(parsed.noResults) ? parsed.noResults : [],
-        blocklist: Array.isArray(parsed.blocklist) ? parsed.blocklist : [],
+        blocklist: Array.isArray(parsed.blocklist)
+          ? parsed.blocklist.map((entry: BlockedListing) =>
+              enrichBlockedListing(entry),
+            )
+          : [],
         updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : null,
         // Backfill: pre-publication caches default to Vol. 1 and inherit
         // the previous updatedAt as their publication date so the site has
@@ -75,16 +118,44 @@ function readCacheFile(): CacheFile {
             : typeof parsed.updatedAt === "string"
               ? parsed.updatedAt
               : null,
-      };
+      });
     }
-    return emptyCache();
+    return rememberCache(emptyCache());
   } catch {
     return emptyCache();
   }
 }
 
-export function readDiscoverCache(): DiscoverEntry[] {
+export function readDiscoverCacheUnfiltered(): DiscoverEntry[] {
   return readCacheFile().entries;
+}
+
+const SUMMARIES_PATH = path.join(process.cwd(), "data", "book-summaries.json");
+
+function summariesMtimeMs(): number {
+  try {
+    return fs.statSync(SUMMARIES_PATH).mtimeMs;
+  } catch {
+    return -1;
+  }
+}
+
+export function readDiscoverCache(): DiscoverEntry[] {
+  const file = readCacheFile();
+  const mtimeMs = cacheMtimeMs();
+  const summariesMtime = summariesMtimeMs();
+  if (
+    cachedVisible &&
+    cachedVisible.mtimeMs === mtimeMs &&
+    cachedVisible.summariesMtimeMs === summariesMtime
+  ) {
+    return cachedVisible.entries;
+  }
+  const entries = filterPublicDiscoverEntries(
+    filterBlockedBooks(file.entries, file.blocklist),
+  );
+  cachedVisible = { mtimeMs, summariesMtimeMs: summariesMtime, entries };
+  return entries;
 }
 
 export function readDiscoverCacheUpdatedAt(): string | null {
@@ -106,23 +177,23 @@ export function readBlocklist(): BlockedListing[] {
 
 export function addToBlocklist(block: BlockedListing): void {
   const file = readCacheFile();
-  // Dedup if any strong identifier already appears on another block entry.
-  const exists = file.blocklist.some(
-    (b) =>
-      (block.itemId && b.itemId === block.itemId) ||
-      (block.isbn && b.isbn === block.isbn) ||
-      (!block.itemId &&
-        !block.isbn &&
-        b.titleKey === block.titleKey &&
-        b.name === block.name),
+  const incoming = enrichBlockedListing(block);
+  const idx = file.blocklist.findIndex((existing) =>
+    blockedRecordsMatch(incoming, existing),
   );
-  if (exists) return;
+  const blocklist =
+    idx >= 0
+      ? file.blocklist.map((existing, i) =>
+          i === idx ? mergeBlockedListings(existing, incoming) : existing,
+        )
+      : [...file.blocklist, incoming];
   const payload: CacheFile = {
     ...file,
     updatedAt: new Date().toISOString(),
-    blocklist: [...file.blocklist, block],
+    entries: filterBlockedBooks(file.entries, blocklist),
+    blocklist,
   };
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
+  writeCacheFile(payload);
 }
 
 export function removeFromBlocklist(signature: {
@@ -132,27 +203,51 @@ export function removeFromBlocklist(signature: {
   name: string;
 }): boolean {
   const file = readCacheFile();
-  const next = file.blocklist.filter((b) => {
-    if (signature.itemId && b.itemId === signature.itemId) return false;
-    if (signature.isbn && b.isbn === signature.isbn) return false;
-    if (
-      !signature.itemId &&
-      !signature.isbn &&
-      b.titleKey === signature.titleKey &&
-      b.name === signature.name
-    )
-      return false;
-    return true;
+  const needle = enrichBlockedListing({
+    itemId: signature.itemId,
+    isbn: signature.isbn,
+    titleKey: signature.titleKey,
+    name: signature.name,
+    title: signature.titleKey,
+    url: null,
+    blockedAt: "",
   });
+  const next = file.blocklist.filter(
+    (blocked) => !blockedRecordsMatch(needle, blocked),
+  );
   if (next.length === file.blocklist.length) return false;
   const payload: CacheFile = {
     ...file,
     updatedAt: new Date().toISOString(),
     blocklist: next,
   };
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
+  writeCacheFile(payload);
   return true;
 }
+
+export function pruneBlockedFromDiscoverCache(): {
+  removed: DiscoverEntry[];
+  remaining: number;
+} {
+  const file = readCacheFile();
+  const remaining = filterBlockedBooks(file.entries, file.blocklist);
+  const remainingKeys = new Set(
+    remaining.map((entry) => `${entry.name}::${entry.slug}`),
+  );
+  const removed = file.entries.filter(
+    (entry) => !remainingKeys.has(`${entry.name}::${entry.slug}`),
+  );
+  const payload: CacheFile = {
+    ...file,
+    updatedAt: new Date().toISOString(),
+    entries: remaining,
+    blocklist: file.blocklist.map((entry) => enrichBlockedListing(entry)),
+  };
+  writeCacheFile(payload);
+  return { removed, remaining: remaining.length };
+}
+
+export { blockedListingFromBook };
 
 export function readCachedNames(): Set<string> {
   return new Set(readDiscoverCache().map((e) => e.name.toLowerCase()));
@@ -162,7 +257,7 @@ export function updateCacheEntry(
   name: string,
   patch: Partial<Omit<DiscoverEntry, "name">>,
 ): DiscoverEntry | null {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   const idx = entries.findIndex(
     (e) => e.name.toLowerCase() === name.toLowerCase(),
   );
@@ -174,7 +269,7 @@ export function updateCacheEntry(
 }
 
 export function deleteCacheEntry(name: string): boolean {
-  const entries = readDiscoverCache();
+  const entries = readDiscoverCacheUnfiltered();
   const next = entries.filter(
     (e) => e.name.toLowerCase() !== name.toLowerCase(),
   );
@@ -196,13 +291,13 @@ export function writeDiscoverCache(
   const current = readCacheFile();
   const payload: CacheFile = {
     updatedAt: new Date().toISOString(),
-    entries,
+    entries: filterBlockedBooks(entries, current.blocklist),
     noResults: noResults ?? current.noResults,
-    blocklist: current.blocklist,
+    blocklist: current.blocklist.map((entry) => enrichBlockedListing(entry)),
     volume: publication?.volume ?? current.volume,
     publishedAt: publication?.publishedAt ?? current.publishedAt,
   };
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
+  writeCacheFile(payload);
 }
 
 // Deterministic-ish shuffle using a seeded fraction. If no seed, uses Math.random.

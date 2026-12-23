@@ -5,6 +5,8 @@ import type { DiscoverEntry } from "@/lib/discover-types";
 import { FavoriteButton } from "./FavoriteButton";
 import { BookCoverPlaceholder } from "./BookCoverPlaceholder";
 import { bookHref } from "@/lib/book-href";
+import { scoreCollectibility } from "@/lib/collectibility";
+import { CollectibilityPips } from "./CollectibilityPips";
 
 export function LiveBrowseGrid({
   query,
@@ -25,6 +27,7 @@ export function LiveBrowseGrid({
     <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-8 gap-y-16">
       {entries.map((e) => {
         const price = Number.parseFloat(e.price);
+        const collectibility = scoreCollectibility(e);
         return (
           <li key={`${e.name}-${e.slug}`} className="group">
             <Link href={bookHref(e.slug, e.name)} className="block">
@@ -69,11 +72,16 @@ export function LiveBrowseGrid({
                   {[e.publisher, e.year].filter(Boolean).join(", ")}
                 </p>
               )}
-              {Number.isFinite(price) && (
-                <p className="text-xs font-[family-name:var(--font-mono)] text-[#111]">
-                  {e.currency} {price.toFixed(2)}
-                </p>
-              )}
+              <div className="flex items-center justify-between gap-3">
+                {Number.isFinite(price) ? (
+                  <p className="text-xs font-[family-name:var(--font-mono)] text-[#111]">
+                    {e.currency} {price.toFixed(2)}
+                  </p>
+                ) : (
+                  <span />
+                )}
+                <CollectibilityPips result={collectibility} />
+              </div>
             </Link>
           </li>
         );

@@ -5,14 +5,17 @@ import {
 } from "../lib/ebay.ts";
 import { isbn10FromCore, isbn13FromCore } from "../lib/amazon.ts";
 import { ARCHITECT_ENTRIES } from "../lib/architects.ts";
+import { filterBlockedBooks, isBlockedBook } from "../lib/blocked.ts";
 import {
   NO_RESULT_TTL_MS,
+  pruneBlockedFromDiscoverCache,
   readBlocklist,
-  readDiscoverCache,
+  readDiscoverCacheUnfiltered,
   readNoResults,
   readPublication,
   writeDiscoverCache,
 } from "../lib/discover.ts";
+import { pruneBlockedSummaries, summaryKey } from "../lib/book-summary.ts";
 import { normalizeTitle, slugify } from "../lib/group.ts";
 import { listingMatchesPublication } from "../lib/publication.ts";
 import {
@@ -24,14 +27,18 @@ import {
   listingItemHref,
 } from "../lib/ebay-url.ts";
 
-// Pre-filter check using only data available from the search result
-// (itemId + title). ISBN is checked separately after fetchItemDetails,
-// since eBay's search payload doesn't include it.
-function isBlocked(listing, blockedItemIds, blockedTitleKeys) {
-  if (listing.itemId && blockedItemIds.has(listing.itemId)) return true;
-  const key = normalizeTitle(listing.title);
-  if (key && blockedTitleKeys.has(key)) return true;
-  return false;
+function listingCandidate(listing, details, name) {
+  return {
+    itemId: listing.itemId ?? details?.itemId ?? null,
+    isbn: details?.isbn ?? listing.isbn ?? null,
+    title: details?.title ?? listing.title,
+    titles: [listing.title, details?.title],
+    name,
+  };
+}
+
+function listingIsBlocked(listing, details, name, blocklist) {
+  return isBlockedBook(listingCandidate(listing, details, name), blocklist);
 }
 
 function readFlagValue(name) {
@@ -122,12 +129,11 @@ async function searchCopiesForBook(book) {
 async function collectListingsForBook(
   book,
   seedListings,
-  blockedItemIds,
-  blockedTitleKeys,
+  blocklist,
   { followUp },
 ) {
   const seeded = (seedListings ?? []).filter(
-    (listing) => !isBlocked(listing, blockedItemIds, blockedTitleKeys),
+    (listing) => !listingIsBlocked(listing, null, book.name, blocklist),
   );
   if (!followUp) return uniqueListings(seeded);
 
@@ -138,7 +144,7 @@ async function collectListingsForBook(
     copies = [];
   }
   const eligible = copies.filter(
-    (listing) => !isBlocked(listing, blockedItemIds, blockedTitleKeys),
+    (listing) => !listingIsBlocked(listing, null, book.name, blocklist),
   );
   return uniqueListings([...seeded, ...eligible]);
 }
@@ -183,13 +189,7 @@ function detailsFromCache(existing, pick) {
 //   { status: "ok", snap }       — write to cache
 //   { status: "empty" }          — search ran, nothing usable → mark no-result
 //   { status: "error" }          — fetch threw (likely 429) → leave untouched
-async function fetchSnapshot(
-  entry,
-  blockedItemIds,
-  blockedIsbns,
-  blockedTitleKeys,
-  existingEntry,
-) {
+async function fetchSnapshot(entry, blocklist, existingEntry) {
   const isPub = entry.category === "Publications";
   let listings;
   try {
@@ -202,10 +202,10 @@ async function fetchSnapshot(
   }
   if (listings.length === 0) return { status: "empty" };
 
-  // Drop candidates blocked by itemId or search-result titleKey. ISBN is
-  // checked later, once per-listing details are available.
+  // Drop candidates blocked by itemId, ISBN, or normalized title before
+  // paying for item-detail lookups.
   const eligible = listings.filter(
-    (l) => !isBlocked(l, blockedItemIds, blockedTitleKeys),
+    (listing) => !listingIsBlocked(listing, null, entry.name, blocklist),
   );
   if (eligible.length === 0) return { status: "empty" };
 
@@ -230,9 +230,7 @@ async function fetchSnapshot(
         lookups++;
         d = details.get(candidate.itemId) ?? null;
       }
-      if (d?.isbn && blockedIsbns.has(d.isbn)) continue;
-      const detailKey = normalizeTitle(d?.title ?? candidate.title);
-      if (detailKey && blockedTitleKeys.has(detailKey)) continue;
+      if (listingIsBlocked(candidate, d, entry.name, blocklist)) continue;
       if (
         isPub &&
         !listingMatchesPublication(entry.name, d?.publisher, d?.title ?? candidate.title)
@@ -271,6 +269,7 @@ async function fetchSnapshot(
   // are reserved for listings backfill, where there is no name-search page.
   const bookListings = await collectListingsForBook(
     {
+      name: entry.name,
       itemId: pick.itemId,
       title: snap.title,
       author: snap.author,
@@ -278,22 +277,22 @@ async function fetchSnapshot(
       isbn: snap.isbn,
     },
     seedListingsForPick(pick, eligible),
-    blockedItemIds,
-    blockedTitleKeys,
+    blocklist,
     { followUp: false },
   );
 
-  return {
-    status: "ok",
-    snap: withListings(snap, bookListings.length > 0 ? bookListings : uniqueListings([pick])),
-  };
+  const withCopies = withListings(
+    snap,
+    bookListings.length > 0 ? bookListings : uniqueListings([pick]),
+  );
+  if (isBlockedBook(withCopies, blocklist)) return { status: "empty" };
+  return { status: "ok", snap: withCopies };
 }
 
-async function backfillEntryListings(
-  entry,
-  blockedItemIds,
-  blockedTitleKeys,
-) {
+async function backfillEntryListings(entry, blocklist) {
+  if (isBlockedBook(entry, blocklist)) {
+    return { status: "skip", entry };
+  }
   if (entryHasCompleteListings(entry) && entry.itemId && listingItemHref(entry)) {
     return { status: "skip", entry };
   }
@@ -301,6 +300,7 @@ async function backfillEntryListings(
   try {
     const listings = await collectListingsForBook(
       {
+        name: entry.name,
         itemId: entry.itemId ?? null,
         title: entry.title,
         author: entry.author,
@@ -308,8 +308,7 @@ async function backfillEntryListings(
         isbn: entry.isbn,
       },
       entry.listings ?? [],
-      blockedItemIds,
-      blockedTitleKeys,
+      blocklist,
       { followUp: true },
     );
     if (listings.length === 0) {
@@ -324,7 +323,7 @@ async function backfillEntryListings(
           condition: null,
           seller: null,
         },
-      ]);
+      ]).filter((listing) => !listingIsBlocked(listing, null, entry.name, blocklist));
       if (synthesized.length === 0) return { status: "empty", entry };
       return { status: "ok", entry: withListings(entry, synthesized) };
     }
@@ -335,21 +334,25 @@ async function backfillEntryListings(
 }
 
 async function main() {
-  const existing = readDiscoverCache();
+  const pruned = pruneBlockedFromDiscoverCache();
+  if (pruned.removed.length > 0) {
+    pruneBlockedSummaries(
+      readDiscoverCacheUnfiltered().map((entry) => summaryKey(entry)),
+    );
+    console.log(
+      `Pruned ${pruned.removed.length} blocked book(s) from the discover cache.`,
+    );
+  }
+
+  const blocklist = readBlocklist();
+  const existing = filterBlockedBooks(
+    readDiscoverCacheUnfiltered(),
+    blocklist,
+  );
   const existingByName = new Map(
     existing.map((entry) => [entry.name.toLowerCase(), entry]),
   );
   const existingNoResults = readNoResults();
-  const blocklist = readBlocklist();
-  const blockedItemIds = new Set(
-    blocklist.map((b) => b.itemId).filter(Boolean),
-  );
-  const blockedIsbns = new Set(
-    blocklist.map((b) => b.isbn).filter(Boolean),
-  );
-  const blockedTitleKeys = new Set(
-    blocklist.map((b) => b.titleKey).filter(Boolean),
-  );
   const haveNames = new Set(existing.map((e) => e.name.toLowerCase()));
 
   const now = Date.now();
@@ -422,15 +425,16 @@ async function main() {
   let backfilled = 0;
 
   const persist = () => {
-    writeDiscoverCache([...resultsByName.values()], [...noResultsByName.values()]);
+    writeDiscoverCache(
+      filterBlockedBooks([...resultsByName.values()], readBlocklist()),
+      [...noResultsByName.values()],
+    );
   };
 
   for (let i = 0; i < backfillTodo.length; i += CONCURRENCY) {
     const batch = backfillTodo.slice(i, i + CONCURRENCY);
     const outcomes = await Promise.all(
-      batch.map((entry) =>
-        backfillEntryListings(entry, blockedItemIds, blockedTitleKeys),
-      ),
+      batch.map((entry) => backfillEntryListings(entry, blocklist)),
     );
     for (const outcome of outcomes) {
       done++;
@@ -456,9 +460,7 @@ async function main() {
       batch.map((e) =>
         fetchSnapshot(
           e,
-          blockedItemIds,
-          blockedIsbns,
-          blockedTitleKeys,
+          blocklist,
           existingByName.get(e.name.toLowerCase()) ?? null,
         ),
       ),
@@ -503,7 +505,7 @@ async function main() {
     }
   }
 
-  const results = [...resultsByName.values()];
+  const results = filterBlockedBooks([...resultsByName.values()], readBlocklist());
   const browseCalls = getEbayBrowseCallCount();
 
   if (BACKFILL_LISTINGS_ONLY || partialRun) {
@@ -525,6 +527,7 @@ async function main() {
     publishedAt: new Date().toISOString(),
   };
   writeDiscoverCache(results, [...noResultsByName.values()], nextPublication);
+  pruneBlockedSummaries(results.map((entry) => summaryKey(entry)));
   console.log(
     `\nDone. Cache holds ${results.length} entries and ${noResultsByName.size} no-result markers. Published as Vol. ${nextPublication.volume}. Backfilled listings on ${backfilled} existing entries. Browse API calls: ${browseCalls}.`,
   );
