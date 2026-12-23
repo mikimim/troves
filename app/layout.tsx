@@ -8,6 +8,7 @@ import { CollectionCTA } from "./_components/CollectionCTA";
 import { ConsentBanner } from "./_components/ConsentBanner";
 import { ConditionalAnalytics } from "./_components/ConditionalAnalytics";
 import { CookieSettingsLink } from "./_components/CookieSettingsLink";
+import { CollectibilityFooterKey } from "./_components/CollectibilityFooterKey";
 import { ARCHITECT_ENTRIES } from "@/lib/architects";
 import { readCachedNames, readPublication } from "@/lib/discover";
 import {
@@ -94,10 +95,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </div>
           </div>
 
+          <CollectibilityFooterKey />
+
           {/* Legal rail — links on the left, AI disclaimer aligned right
               with Cookie Settings on wider screens. */}
           <div className="mx-auto max-w-7xl px-6 md:px-10 pb-10 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-y-3 gap-x-8">
             <div className="flex flex-wrap gap-x-8 gap-y-3 text-[11px] uppercase tracking-[0.3em] text-[#9A9A9A]">
+              <Link href="/about" className="hover:text-black">
+                About
+              </Link>
               <Link href="/privacy" className="hover:text-black">
                 Privacy
               </Link>
