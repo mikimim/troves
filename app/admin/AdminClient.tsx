@@ -204,104 +204,114 @@ export function AdminClient({
           </p>
         )}
 
-        <section className="mb-16" aria-labelledby="blocked-books-heading">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-6 pb-6 border-b border-black">
-            <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-3">
-                Curation
+        <details className="group mb-16">
+          <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            <div className="flex flex-wrap items-end justify-between gap-6 pb-6 border-b border-black">
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-3">
+                  Curation
+                </p>
+                <h2
+                  id="blocked-books-heading"
+                  className="text-3xl font-normal tracking-tight"
+                >
+                  Blocked Books · {blocked.length}
+                </h2>
+              </div>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#555]">
+                <span className="group-open:hidden">Show +</span>
+                <span className="hidden group-open:inline">Hide −</span>
               </p>
-              <h2
-                id="blocked-books-heading"
-                className="text-3xl font-normal tracking-tight"
-              >
-                Blocked Books
-              </h2>
             </div>
-            <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
-              {filteredBlocked.length} of {blocked.length}
-            </p>
-          </div>
+          </summary>
 
-          <div className="mb-6">
-            <label
-              htmlFor="blocked-books-search"
-              className="block text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-2"
-            >
-              Search blocked books
-            </label>
-            <input
-              id="blocked-books-search"
-              type="search"
-              value={blockedFilter}
-              onChange={(e) => setBlockedFilter(e.target.value)}
-              placeholder="Title, ISBN, name, or item ID…"
-              className="w-full bg-transparent border-b border-black px-0 py-2 text-sm placeholder:text-[#9A9A9A] outline-none focus:border-b-2"
-            />
-          </div>
+          <div className="pt-6">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-6">
+              <div className="flex-1 min-w-[16rem]">
+                <label
+                  htmlFor="blocked-books-search"
+                  className="block text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-2"
+                >
+                  Search blocked books
+                </label>
+                <input
+                  id="blocked-books-search"
+                  type="search"
+                  value={blockedFilter}
+                  onChange={(e) => setBlockedFilter(e.target.value)}
+                  placeholder="Title, ISBN, name, or item ID…"
+                  className="w-full bg-transparent border-b border-black px-0 py-2 text-sm placeholder:text-[#9A9A9A] outline-none focus:border-b-2"
+                />
+              </div>
+              <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A]">
+                {filteredBlocked.length} of {blocked.length}
+              </p>
+            </div>
 
-          {blocked.length === 0 ? (
-            <p className="text-sm text-[#555] py-6">
-              No books are blocked. Blocking a catalogue entry adds it here.
-            </p>
-          ) : filteredBlocked.length === 0 ? (
-            <p className="text-sm text-[#555] py-6">
-              No blocked books match “{blockedFilter.trim()}”.
-            </p>
-          ) : (
-            <ul className="border-t border-black">
-              {filteredBlocked.map((b) => {
-                const isbns = blockedIsbnList(b);
-                const itemId = displayItemId(b.itemId);
-                const link = ebayLinkForEntry({
-                  url: b.url,
-                  itemId: b.itemId,
-                  title: b.title,
-                  author: null,
-                });
-                return (
-                  <li
-                    key={blockedKey(b)}
-                    className="grid grid-cols-12 gap-4 items-start py-4 border-b border-[#E5E5E5]"
-                  >
-                    <div className="col-span-12 md:col-span-5">
-                      <p className="text-sm leading-snug">{b.title}</p>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#777] mt-1">
-                        {b.name}
-                      </p>
-                    </div>
-                    <div className="col-span-12 md:col-span-5 text-xs text-[#555] font-[family-name:var(--font-mono)] space-y-1">
-                      {isbns.length > 0 ? <p>ISBN {isbns.join(" · ")}</p> : null}
-                      {itemId ? <p>Item {itemId}</p> : null}
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A] font-[family-name:var(--font-sans)]">
-                        Blocked {formatBlockedDate(b.blockedAt)}
-                      </p>
-                    </div>
-                    <div className="col-span-12 md:col-span-2 flex gap-3 justify-start md:justify-end items-center">
-                      {link ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+            {blocked.length === 0 ? (
+              <p className="text-sm text-[#555] py-6">
+                No books are blocked. Blocking a catalogue entry adds it here.
+              </p>
+            ) : filteredBlocked.length === 0 ? (
+              <p className="text-sm text-[#555] py-6">
+                No blocked books match “{blockedFilter.trim()}”.
+              </p>
+            ) : (
+              <ul className="border-t border-black">
+                {filteredBlocked.map((b) => {
+                  const isbns = blockedIsbnList(b);
+                  const itemId = displayItemId(b.itemId);
+                  const link = ebayLinkForEntry({
+                    url: b.url,
+                    itemId: b.itemId,
+                    title: b.title,
+                    author: null,
+                  });
+                  return (
+                    <li
+                      key={blockedKey(b)}
+                      className="grid grid-cols-12 gap-4 items-start py-4 border-b border-[#E5E5E5]"
+                    >
+                      <div className="col-span-12 md:col-span-5">
+                        <p className="text-sm leading-snug">{b.title}</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#777] mt-1">
+                          {b.name}
+                        </p>
+                      </div>
+                      <div className="col-span-12 md:col-span-5 text-xs text-[#555] font-[family-name:var(--font-mono)] space-y-1">
+                        {isbns.length > 0 ? <p>ISBN {isbns.join(" · ")}</p> : null}
+                        {itemId ? <p>Item {itemId}</p> : null}
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-[#9A9A9A] font-[family-name:var(--font-sans)]">
+                          Blocked {formatBlockedDate(b.blockedAt)}
+                        </p>
+                      </div>
+                      <div className="col-span-12 md:col-span-2 flex gap-3 justify-start md:justify-end items-center">
+                        {link ? (
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                          >
+                            {link.exact ? "View ↗" : "Search ↗"}
+                          </a>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => doUnblock(b)}
+                          disabled={isPending}
+                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
                         >
-                          {link.exact ? "View ↗" : "Search ↗"}
-                        </a>
-                      ) : null}
-                      <button
-                        type="button"
-                        onClick={() => doUnblock(b)}
-                        disabled={isPending}
-                        className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
-                      >
-                        Unblock
-                      </button>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
+                          Unblock
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </details>
 
         <div className="mb-6">
           <p className="text-xs uppercase tracking-[0.25em] text-[#9A9A9A] mb-3">
