@@ -1,3 +1,5 @@
+import { normalizeIsbn } from "./blocked";
+
 const EBAY_ENV = process.env.EBAY_ENV === "sandbox" ? "sandbox" : "production";
 
 const OAUTH_URL =
@@ -129,14 +131,7 @@ export function sizedEbayImage(
 }
 
 export function canonicalIsbn(raw: string | null | undefined): string | null {
-  if (!raw) return null;
-  const digits = raw.replace(/[^\dXx]/g, "").toUpperCase();
-  if (!digits || digits === "NA") return null;
-  if (digits.length === 10) return digits.slice(0, 9);
-  if (digits.length === 13 && (digits.startsWith("978") || digits.startsWith("979"))) {
-    return digits.slice(3, 12);
-  }
-  return null;
+  return normalizeIsbn(raw);
 }
 
 export type ItemDetails = {

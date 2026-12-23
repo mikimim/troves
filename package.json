@@ -9,7 +9,11 @@
     "warm:discover": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs",
     "warm:discover:refresh": "dotenv -e .env.local -- tsx scripts/warm-discover.mjs --refresh",
     "warm:summaries": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs",
-    "warm:summaries:refresh": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs --refresh"
+    "warm:summaries:refresh": "dotenv -e .env.local -- tsx scripts/warm-summaries.mjs --refresh",
+    "sweep:blocked": "tsx scripts/sweep-blocked.ts",
+    "check:blocked": "tsx scripts/check-blocked-books.ts",
+    "check:resolve": "tsx scripts/check-book-resolve.ts",
+    "check:summaries": "tsx scripts/check-book-summaries.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

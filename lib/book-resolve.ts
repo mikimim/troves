@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { findBlockedMatch, isBlockedBook } from "./blocked";
 import { readBlocklist, readDiscoverCache } from "./discover";
 import type { BlockedListing, DiscoverEntry } from "./discover-types";
 import { decodeSlug } from "./book-href";
@@ -57,20 +58,29 @@ export function findCachedBook(
 ): DiscoverEntry | undefined {
   const decoded = decodeSlug(slug);
   const entries = readDiscoverCache();
+  const blocklist = readBlocklist();
   const q = query?.trim().toLowerCase();
   if (q) {
     const named = entries.find(
-      (e) => e.slug === decoded && e.name.toLowerCase() === q,
+      (e) =>
+        e.slug === decoded &&
+        e.name.toLowerCase() === q &&
+        !isBlockedBook(e, blocklist),
     );
     if (named) return named;
   }
-  return entries.find((e) => e.slug === decoded);
+  return entries.find(
+    (e) => e.slug === decoded && !isBlockedBook(e, blocklist),
+  );
 }
 
 export function findCachedBooksForQuery(query: string): DiscoverEntry[] {
   const q = normalizeQuery(query);
   if (!q) return [];
-  const entries = readDiscoverCache();
+  const blocklist = readBlocklist();
+  const entries = readDiscoverCache().filter(
+    (entry) => !isBlockedBook(entry, blocklist),
+  );
   const exactName = entries.filter((e) => e.name.toLowerCase() === q);
   if (exactName.length > 0) return exactName;
   return entries.filter((e) => {
@@ -82,9 +92,20 @@ export function findCachedBooksForQuery(query: string): DiscoverEntry[] {
   });
 }
 
-function findBlockedBook(slug: string): BlockedListing | undefined {
-  const titleKeyFromSlug = decodeSlug(slug).replace(/-/g, " ").trim();
-  return readBlocklist().find((b) => b.titleKey === titleKeyFromSlug);
+function findBlockedBook(
+  slug: string,
+  query?: string,
+): BlockedListing | undefined {
+  const decoded = decodeSlug(slug);
+  return findBlockedMatch(
+    {
+      slug: decoded,
+      title: decoded.replace(/-/g, " "),
+      titleKey: decoded.replace(/-/g, " "),
+      name: query,
+    },
+    readBlocklist(),
+  );
 }
 
 function resolveBookDetailUncached(
@@ -95,6 +116,8 @@ function resolveBookDetailUncached(
   const query = queryParam?.trim() ?? "";
   const cached = findCachedBook(decoded, query);
   if (cached) {
+    const blockedCached = findBlockedMatch(cached, readBlocklist());
+    if (blockedCached) return { status: "blocked", blocked: blockedCached };
     return {
       status: "ok",
       book: detailFromCache(cached),
@@ -102,7 +125,7 @@ function resolveBookDetailUncached(
     };
   }
 
-  const blocked = findBlockedBook(decoded);
+  const blocked = findBlockedBook(decoded, query);
   if (blocked) return { status: "blocked", blocked };
 
   // Older browse links used live eBay slugs that are not in the weekly
@@ -115,6 +138,10 @@ function resolveBookDetailUncached(
     );
     const fallback = exactName[0] ?? (matches.length === 1 ? matches[0] : null);
     if (fallback) {
+      const blockedFallback = findBlockedMatch(fallback, readBlocklist());
+      if (blockedFallback) {
+        return { status: "blocked", blocked: blockedFallback };
+      }
       return {
         status: "ok",
         book: detailFromCache(fallback),

@@ -1,24 +1,27 @@
 import { searchArchitectureBooks, fetchItemDetails } from "../lib/ebay.ts";
 import { ARCHITECT_ENTRIES } from "../lib/architects.ts";
+import { filterBlockedBooks, isBlockedBook } from "../lib/blocked.ts";
 import {
   NO_RESULT_TTL_MS,
+  pruneBlockedFromDiscoverCache,
   readBlocklist,
-  readDiscoverCache,
+  readDiscoverCacheUnfiltered,
   readNoResults,
   readPublication,
   writeDiscoverCache,
 } from "../lib/discover.ts";
+import { pruneBlockedSummaries, summaryKey } from "../lib/book-summary.ts";
 import { normalizeTitle, slugify } from "../lib/group.ts";
 import { listingMatchesPublication } from "../lib/publication.ts";
 
-// Pre-filter check using only data available from the search result
-// (itemId + title). ISBN is checked separately after fetchItemDetails,
-// since eBay's search payload doesn't include it.
-function isBlocked(listing, blockedItemIds, blockedTitleKeys) {
-  if (listing.itemId && blockedItemIds.has(listing.itemId)) return true;
-  const key = normalizeTitle(listing.title);
-  if (key && blockedTitleKeys.has(key)) return true;
-  return false;
+function listingCandidate(listing, details, name) {
+  return {
+    itemId: listing.itemId ?? details?.itemId ?? null,
+    isbn: details?.isbn ?? listing.isbn ?? null,
+    title: details?.title ?? listing.title,
+    titles: [listing.title, details?.title],
+    name,
+  };
 }
 
 const CONCURRENCY = 10;
@@ -28,12 +31,7 @@ const SKIP_EXISTING = process.argv.includes("--skip-existing") || !process.argv.
 //   { status: "ok", snap }       — write to cache
 //   { status: "empty" }          — search ran, nothing usable → mark no-result
 //   { status: "error" }          — fetch threw (likely 429) → leave untouched
-async function fetchSnapshot(
-  entry,
-  blockedItemIds,
-  blockedIsbns,
-  blockedTitleKeys,
-) {
+async function fetchSnapshot(entry, blocklist) {
   const isPub = entry.category === "Publications";
   let listings;
   try {
@@ -46,10 +44,10 @@ async function fetchSnapshot(
   }
   if (listings.length === 0) return { status: "empty" };
 
-  // Drop candidates blocked by itemId or search-result titleKey. ISBN is
-  // checked later, once per-listing details are available.
+  // Drop candidates blocked by itemId, ISBN, or normalized title before
+  // paying for item-detail lookups.
   const eligible = listings.filter(
-    (l) => !isBlocked(l, blockedItemIds, blockedTitleKeys),
+    (listing) => !isBlockedBook(listingCandidate(listing, null, entry.name), blocklist),
   );
   if (eligible.length === 0) return { status: "empty" };
 
@@ -61,15 +59,18 @@ async function fetchSnapshot(
       const details = await fetchItemDetails(eligible.map((l) => l.itemId));
       const matching = eligible.filter((l) => {
         const d = details.get(l.itemId);
-        if (d?.isbn && blockedIsbns.has(d.isbn)) return false;
+        if (isBlockedBook(listingCandidate(l, d, entry.name), blocklist)) {
+          return false;
+        }
         return listingMatchesPublication(entry.name, d?.publisher, d?.title ?? l.title);
       });
       pick = matching.find((l) => l.image) ?? matching[0];
       pickDetails = pick ? details.get(pick.itemId) ?? null : null;
     } else {
       // Walk candidates in image-preferred order, fetching details one-by-one.
-      // Skip any whose ISBN matches a blocked entry. Stops at the first pick
-      // that passes, so extra Item API calls are paid only when a block hits.
+      // Skip any whose ISBN or canonical title matches a blocked book. Stops
+      // at the first pick that passes, so extra Item API calls are paid only
+      // when a block hits.
       const ordered = [
         ...eligible.filter((l) => l.image),
         ...eligible.filter((l) => !l.image),
@@ -77,7 +78,9 @@ async function fetchSnapshot(
       for (const candidate of ordered) {
         const details = await fetchItemDetails([candidate.itemId]);
         const d = details.get(candidate.itemId) ?? null;
-        if (d?.isbn && blockedIsbns.has(d.isbn)) continue;
+        if (isBlockedBook(listingCandidate(candidate, d, entry.name), blocklist)) {
+          continue;
+        }
         pick = candidate;
         pickDetails = d;
         break;
@@ -90,39 +93,42 @@ async function fetchSnapshot(
   if (!pick) return { status: "empty" };
 
   const title = pickDetails?.title ?? pick.title;
-  return {
-    status: "ok",
-    snap: {
-      name: entry.name,
-      category: entry.category,
-      title,
-      author: pickDetails?.author ?? null,
-      publisher: pickDetails?.publisher ?? null,
-      year: pickDetails?.year ?? null,
-      image: pick.image,
-      isbn: pickDetails?.isbn ?? null,
-      slug: slugify(normalizeTitle(title)),
-      price: pick.price,
-      currency: pick.currency,
-      itemId: pick.itemId,
-      url: pick.url,
-    },
+  const snap = {
+    name: entry.name,
+    category: entry.category,
+    title,
+    author: pickDetails?.author ?? null,
+    publisher: pickDetails?.publisher ?? null,
+    year: pickDetails?.year ?? null,
+    image: pick.image,
+    isbn: pickDetails?.isbn ?? null,
+    slug: slugify(normalizeTitle(title)),
+    price: pick.price,
+    currency: pick.currency,
+    itemId: pick.itemId,
+    url: pick.url,
   };
+  if (isBlockedBook(snap, blocklist)) return { status: "empty" };
+  return { status: "ok", snap };
 }
 
 async function main() {
-  const existing = readDiscoverCache();
+  const pruned = pruneBlockedFromDiscoverCache();
+  if (pruned.removed.length > 0) {
+    pruneBlockedSummaries(
+      readDiscoverCacheUnfiltered().map((entry) => summaryKey(entry)),
+    );
+    console.log(
+      `Pruned ${pruned.removed.length} blocked book(s) from the discover cache.`,
+    );
+  }
+
+  const existing = filterBlockedBooks(
+    readDiscoverCacheUnfiltered(),
+    readBlocklist(),
+  );
   const existingNoResults = readNoResults();
   const blocklist = readBlocklist();
-  const blockedItemIds = new Set(
-    blocklist.map((b) => b.itemId).filter(Boolean),
-  );
-  const blockedIsbns = new Set(
-    blocklist.map((b) => b.isbn).filter(Boolean),
-  );
-  const blockedTitleKeys = new Set(
-    blocklist.map((b) => b.titleKey).filter(Boolean),
-  );
   const haveNames = new Set(existing.map((e) => e.name.toLowerCase()));
 
   const now = Date.now();
@@ -167,9 +173,7 @@ async function main() {
   for (let i = 0; i < todo.length; i += CONCURRENCY) {
     const batch = todo.slice(i, i + CONCURRENCY);
     const outcomes = await Promise.all(
-      batch.map((e) =>
-        fetchSnapshot(e, blockedItemIds, blockedIsbns, blockedTitleKeys),
-      ),
+      batch.map((e) => fetchSnapshot(e, blocklist)),
     );
     for (let j = 0; j < outcomes.length; j++) {
       const outcome = outcomes[j];
@@ -197,7 +201,10 @@ async function main() {
     }
     // Checkpoint every 50 to avoid losing progress on crash
     if (done % 50 === 0 || done === todo.length) {
-      writeDiscoverCache(results, [...noResultsByName.values()]);
+      writeDiscoverCache(
+        filterBlockedBooks(results, blocklist),
+        [...noResultsByName.values()],
+      );
       process.stdout.write(
         `  ${done}/${todo.length} processed · ${added} added · ${empty} empty · ${errored} error · cache=${results.length}\n`,
       );
@@ -212,9 +219,11 @@ async function main() {
     volume: prev.volume + 1,
     publishedAt: new Date().toISOString(),
   };
-  writeDiscoverCache(results, [...noResultsByName.values()], nextPublication);
+  const unblockedResults = filterBlockedBooks(results, readBlocklist());
+  writeDiscoverCache(unblockedResults, [...noResultsByName.values()], nextPublication);
+  pruneBlockedSummaries(unblockedResults.map((entry) => summaryKey(entry)));
   console.log(
-    `\nDone. Cache holds ${results.length} entries and ${noResultsByName.size} no-result markers. Published as Vol. ${nextPublication.volume}.`,
+    `\nDone. Cache holds ${unblockedResults.length} entries and ${noResultsByName.size} no-result markers. Published as Vol. ${nextPublication.volume}.`,
   );
   if (errored > 0) {
     console.log(

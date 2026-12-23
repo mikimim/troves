@@ -33,6 +33,9 @@ jobs:
           EBAY_ENV: ${{ secrets.EBAY_ENV || 'production' }}
         run: npx tsx scripts/warm-discover.mjs
 
+      - name: Sweep blocked books
+        run: npx tsx scripts/sweep-blocked.ts
+
       - name: Warm book summaries
         env:
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}

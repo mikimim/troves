@@ -1,5 +1,4 @@
 {
-  "updatedAt": "2026-12-21T13:56:40.260Z",
   "entries": [
     {
       "name": "6a architects",
@@ -792,19 +791,6 @@
       "isbn": "030024751",
       "slug": "atlas-of-the-senseable-city",
       "price": "49.62",
-      "currency": "USD"
-    },
-    {
-      "name": "Antoni Gaudí",
-      "category": "Architects",
-      "title": "Follow image 2 to get 20% off",
-      "author": "Theodora Freud",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/l4cAAeSw50trHEXp/s-l225.jpg",
-      "isbn": null,
-      "slug": "follow-image-2-to-get-20-off",
-      "price": "9.74",
       "currency": "USD"
     },
     {
@@ -14902,21 +14888,6 @@
       "url": "https://www.ebay.com/itm/237131193336?_skw=A.M.+Cassandre&hash=item37361edbf8:g:hdEAAeSwAj9pv~eM"
     },
     {
-      "name": "Absalon",
-      "category": "Artists",
-      "title": "Absalon, absalon",
-      "author": "William Faulkner",
-      "publisher": null,
-      "year": "1988",
-      "image": "https://i.ebayimg.com/images/g/2v8AAOSwoxJh6G0X/s-l225.jpg",
-      "isbn": "842061305",
-      "slug": "absalon-absalon",
-      "price": "12.99",
-      "currency": "USD",
-      "itemId": "v1|275125028882|0",
-      "url": "https://www.ebay.com/itm/275125028882?_skw=Absalon&hash=item400ebac812:g:2v8AAOSwoxJh6G0X"
-    },
-    {
       "name": "Alexey Brodovitch",
       "category": "Designers",
       "title": "Alexey Brodovitch: Astonish Me",
@@ -15022,21 +14993,6 @@
       "url": "https://www.ebay.com/itm/227547807700?_skw=Atelier+5&hash=item34fae7ffd4:g:YT0AAeSwm~FqvpHo"
     },
     {
-      "name": "Bedford Press",
-      "category": "Publications",
-      "title": "The Motown Story",
-      "author": "Adam White",
-      "publisher": "Bedford Press",
-      "year": "1985",
-      "image": "https://i.ebayimg.com/images/g/LG0AAOSw6OJoLUDJ/s-l225.jpg",
-      "isbn": null,
-      "slug": "the-motown-story",
-      "price": "14.99",
-      "currency": "USD",
-      "itemId": "v1|146596253498|0",
-      "url": "https://www.ebay.com/itm/146596253498?_skw=Bedford+Press&hash=item2221d14f3a:g:LG0AAOSw6OJoLUDJ"
-    },
-    {
       "name": "Carlos Mijares",
       "category": "Architects",
       "title": "Mezclill",
@@ -15050,21 +15006,6 @@
       "currency": "USD",
       "itemId": "v1|318274754416|0",
       "url": "https://www.ebay.com/itm/318274754416?_skw=Carlos+Mijares&hash=item4a1aa75770:g:FgQAAeSwG5Vp~wKy"
-    },
-    {
-      "name": "Chronicle Books",
-      "category": "Publications",
-      "title": "Anne Taintor 2027 Wall Calendar",
-      "author": "Chronicle Books",
-      "publisher": "Chronicle Books",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/yuwAAeSw3yxq08vE/s-l225.jpg",
-      "isbn": null,
-      "slug": "anne-taintor-wall-calendar",
-      "price": "17.46",
-      "currency": "USD",
-      "itemId": "v1|366605477389|0",
-      "url": "https://www.ebay.com/itm/366605477389?_skw=Chronicle+Books&hash=item555b63a60d:g:yuwAAeSw3yxq08vE"
     },
     {
       "name": "CIAM",
@@ -15095,21 +15036,6 @@
       "currency": "USD",
       "itemId": "v1|318896742823|0",
       "url": "https://www.ebay.com/itm/318896742823?_skw=Cipe+Pineles&hash=item4a3fba21a7:g:WmUAAeSwmuBqsFwj"
-    },
-    {
-      "name": "Circa Press",
-      "category": "Publications",
-      "title": "Family Passover Haggadah",
-      "author": "Michel S. Schwartz (Design  Artwork)",
-      "publisher": "Circa Press, Inc.",
-      "year": "1999",
-      "image": "https://i.ebayimg.com/images/g/HAwAAeSwdYBqz-vd/s-l225.jpg",
-      "isbn": null,
-      "slug": "family-passover-haggadah",
-      "price": "39.99",
-      "currency": "USD",
-      "itemId": "v1|227567675347|0",
-      "url": "https://www.ebay.com/itm/227567675347?_skw=Circa+Press&hash=item34fc1727d3:g:HAwAAeSwdYBqz-vd&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiK%2F1BIhxPKszWC6a6mHsWNsY8NNZNzHnvUmW0wTkFi5rbCQ4O26leYADl9%2BTgVbUNQV%2BR7lwwsfcLUfEu%2Fe4MLyqu5%2B96X15prpRIDxAwUpnoIh5gHjLHiRsbASc%2BPrBIKBsm53bhYbG1VTLxvFYvzOu60J36Dlc2bEpMicyBgTL%2FfcbOeI7baS432shNGamxs9phxK4qQALiV0nugqbQJvqFyiUb9LEnV%2FueHBSpHp2tsuEjfSjyb14EPbevmQPdwNV6F3IDxvYFOnhegoHI%2Fd1uvk0bvSsCKWIGTF5XOAOg%3D%3D"
     },
     {
       "name": "Dan Wood",
@@ -15172,21 +15098,6 @@
       "url": "https://www.ebay.com/itm/204328509248?_skw=Edition+Selene&hash=item2f92ed9f40:g:UYkAAOSwYZVkVprP"
     },
     {
-      "name": "Editorial Blume",
-      "category": "Publications",
-      "title": "Grand Prix En Las Carreras",
-      "author": "Michael Frewin",
-      "publisher": "Editorial Blume",
-      "year": "1968",
-      "image": "https://i.ebayimg.com/images/g/MWgAAeSwFFJq~2gm/s-l225.jpg",
-      "isbn": null,
-      "slug": "grand-prix-en-las-carreras",
-      "price": "21.21",
-      "currency": "USD",
-      "itemId": "v1|900105219024|0",
-      "url": "https://www.ebay.com/itm/900105219024?_skw=Editorial+Blume&hash=itemd19273abd0:g:MWgAAeSwFFJq~2gm"
-    },
-    {
       "name": "Elizabeth Plater-Zyberk",
       "category": "Architects",
       "title": "Suburban Nation : the Rise of Sprawl and the Decline of the American Dream",
@@ -15217,21 +15128,6 @@
       "url": "https://www.ebay.com/itm/264628032171?_skw=Ellen+Lupton&hash=item3d9d0f52ab:g:ATYAAeSwllxq9P3t"
     },
     {
-      "name": "Elías Torres",
-      "category": "Architects",
-      "title": "Vida y Hechos De Francisco Villa",
-      "author": "Ing. Elías Torres",
-      "publisher": "Editorial Época",
-      "year": "2008",
-      "image": "https://i.ebayimg.com/images/g/qWkAAeSw5o1pzs-S/s-l225.jpg",
-      "isbn": null,
-      "slug": "vida-y-hechos-de-francisco-villa",
-      "price": "7.99",
-      "currency": "USD",
-      "itemId": "v1|198249836582|0",
-      "url": "https://www.ebay.com/itm/198249836582?_skw=El%C3%ADas+Torres&hash=item2e289c7026:g:qWkAAeSw5o1pzs-S"
-    },
-    {
       "name": "Emil Ruder",
       "category": "Designers",
       "title": "Typography: A Manual of Design",
@@ -15245,21 +15141,6 @@
       "currency": "USD",
       "itemId": "v1|366873549448|0",
       "url": "https://www.ebay.com/itm/366873549448?_skw=Emil+Ruder&hash=item556b5e1a88:g:z7QAAeSwx8VqyT09"
-    },
-    {
-      "name": "Eric Parry",
-      "category": "Architects",
-      "title": "Vegetable Simple: a Cookbook",
-      "author": "Eric Ripert",
-      "publisher": "Random House Publishing Group",
-      "year": "2021",
-      "image": "https://i.ebayimg.com/images/g/72AAAeSwZoJqn2hQ/s-l225.jpg",
-      "isbn": "059313248",
-      "slug": "vegetable-simple-a-cookbook",
-      "price": "7.35",
-      "currency": "USD",
-      "itemId": "v1|298654747725|0",
-      "url": "https://www.ebay.com/itm/298654747725?_skw=Eric+Parry&hash=item458935cc4d:g:72AAAeSwZoJqn2hQ&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiISZ84VRMdhUEm9iLxPLUi1gThCi2tboKf4ElyU193cd%2B289kgJ3636PEhvbEjDm6CZN14eT419liiq0L51vVbuGRWbGEMfy8ynCp2lcYuM66CMq6tIxlrabftcKQ0C%2FTEgnrSah0Bq7HUmUkdBcwvmLMP7OpZV9tKKU6BUum6MOkuAgoXEuIPH%2FtjqQDzPWh09WZ0NzEkXhyNM1fuVQlayL2VUB6%2FAtMj5ZRcuyDjQpjj%2FCbPR6WkIuN1EkvlCimfDg3fynAOX%2FMDCYmYTSN1zqhdp%2ByWOnBmQjHhAM7al%2FQ%3D%3D"
     },
     {
       "name": "Erik Spiekermann",
@@ -15487,21 +15368,6 @@
       "url": "https://www.ebay.com/itm/307306695430?_skw=Jane+Drew&hash=item478ce80b06:g:WsQAAMXQuu9Rk-Mg"
     },
     {
-      "name": "Jean Ginsberg",
-      "category": "Architects",
-      "title": "COSMOPOLITAN GREETINGS: POEMS 1986-1992",
-      "author": "Allen Ginsberg",
-      "publisher": "HarperCollins",
-      "year": "1994",
-      "image": "https://i.ebayimg.com/images/g/gsUAAeSwLAVpnzqI/s-l225.jpg",
-      "isbn": null,
-      "slug": "cosmopolitan-greetings-poems",
-      "price": "34.99",
-      "currency": "USD",
-      "itemId": "v1|376991648336|0",
-      "url": "https://www.ebay.com/itm/376991648336?_skw=Jean+Ginsberg&hash=item57c6740a50:g:gsUAAeSwLAVpnzqI"
-    },
-    {
       "name": "Joel Sanders",
       "category": "Architects",
       "title": "Joel Sanders",
@@ -15682,21 +15548,6 @@
       "url": "https://www.ebay.com/itm/860248501037?_skw=Log&hash=itemc84ace6b2d:g:VPMAAeSwIVxrJzGb"
     },
     {
-      "name": "Luster",
-      "category": "Publications",
-      "title": "Luster : A Novel",
-      "author": "Raven Leilani",
-      "publisher": "Picador",
-      "year": "2021",
-      "image": "https://i.ebayimg.com/images/g/kKEAAeSwo~5rJnwd/s-l225.jpg",
-      "isbn": "125079867",
-      "slug": "luster-a-novel",
-      "price": "5.46",
-      "currency": "USD",
-      "itemId": "v1|840028721015|0",
-      "url": "https://www.ebay.com/itm/840028721015?_skw=Luster&hash=itemc3959d0f77:g:kKEAAeSwo~5rJnwd&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiLXJpCLRdnVhZGNOgTVpQAoqCmm%2Ftjx34LBSVe8%2FOOEwNvfa3%2B8l%2FCIn30nQ8hwhSRP849hla6psqj8OWCciiP0FyRP0hcwn0E%2F4%2BUc7tngVjb5QfpJRD3JH%2FwDkFAi2KPiwDqEPwxEa15TFksaI4ik0R6ibs%2BAjtvJk9kGcfLTXMkaCoBYWFYkjUcaxDWAwtpmLLIT5ObJ5aLWdkBJPn901N6hyWQDvmGPAXO3IB0LAxKFYuYI6dT8WudRGfgFotMqTo8kzEqPh%2BMUM1n2WhGw"
-    },
-    {
       "name": "Marsilio",
       "category": "Publications",
       "title": "Palladio and His Legacy : a Transatlantic Journey",
@@ -15785,21 +15636,6 @@
       "currency": "USD",
       "itemId": "v1|407314553419|0",
       "url": "https://www.ebay.com/itm/407314553419?_skw=Orfeu+Negro&hash=item5ed5d6da4b:g:P9UAAeSweP5rJe4o&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIKrYp7f7e6I3YxsLyfyBw%2FfdjGw6Z8f9gBffisusHjzf76ylstCzEDsx1xj%2FNDjEp5JHIF9pQ2NjdPey%2FH%2FwRDKqQDfGmwdwgUn%2Bj6RDSCSDSZxHzZ1qqBN1tDBKW1jvdAL2%2F6OpW34zjwbSiDJN7oj1tGiM%2FJ7rGtl2NGE7za9fCgPBSr2nARF4eiL2KKUMuEavfbTCHYP7MdkadcLIY7p8QyB4Af9SiLZGdPn%2BPKDb0LRYsk0piUnBrIgiJWyo44VeV4MN0w1%2Fo%2FYSlaeeIHHZtCTMcnkJIJfnOba3CysA%3D%3D"
-    },
-    {
-      "name": "Orion Press",
-      "category": "Publications",
-      "title": "Songs of Innocence and Experience",
-      "author": "William Blake",
-      "publisher": "Orion Press",
-      "year": "1967",
-      "image": "https://i.ebayimg.com/images/g/oawAAeSwICVp~M6i/s-l225.jpg",
-      "isbn": null,
-      "slug": "songs-of-innocence-and-experience",
-      "price": "55.99",
-      "currency": "USD",
-      "itemId": "v1|377168254579|0",
-      "url": "https://www.ebay.com/itm/377168254579?_skw=Orion+Press&hash=item57d0fad673:g:oawAAeSwICVp~M6i"
     },
     {
       "name": "Otl Aicher",
@@ -15982,21 +15818,6 @@
       "url": "https://www.ebay.com/itm/128242861585?_skw=Saul+Bass&hash=item1ddbdec611:g:A8YAAeSwI2xrJwKa"
     },
     {
-      "name": "Scala Arts & Heritage Publishers",
-      "category": "Publications",
-      "title": "The Houses of Guinness",
-      "author": "Adrian Tinniswood",
-      "publisher": "Scala Arts & Heritage Publishers",
-      "year": "2021",
-      "image": "https://i.ebayimg.com/images/g/5egAAeSwSzBqC8CH/s-l225.jpg",
-      "isbn": null,
-      "slug": "the-houses-of-guinness",
-      "price": "30.00",
-      "currency": "USD",
-      "itemId": "v1|820370933488|0",
-      "url": "https://www.ebay.com/itm/820370933488?_skw=Scala+Arts+%26+Heritage+Publishers&hash=itembf01eb06f0:g:5egAAeSwSzBqC8CH"
-    },
-    {
       "name": "Seung H-Sang",
       "category": "Architects",
       "title": "Seung H-Sang",
@@ -16055,21 +15876,6 @@
       "currency": "USD",
       "itemId": "v1|227510902477|0",
       "url": "https://www.ebay.com/itm/227510902477?_skw=Stefan+Sagmeister&hash=item34f8b4decd:g:Tq8AAeSwoiJqnxZy"
-    },
-    {
-      "name": "Stichting Kunstboek",
-      "category": "Publications",
-      "title": "International Floral Art 2016/2017",
-      "author": "Stichting Kunstboek",
-      "publisher": "Stichting Kunstboek",
-      "year": "2016",
-      "image": "https://i.ebayimg.com/images/g/8jYAAeSwOAhrAgGg/s-l225.jpg",
-      "isbn": null,
-      "slug": "international-floral-art",
-      "price": "15.00",
-      "currency": "USD",
-      "itemId": "v1|800948352831|0",
-      "url": "https://www.ebay.com/itm/800948352831?_skw=Stichting+Kunstboek&hash=itemba7c3df73f:g:8jYAAeSwOAhrAgGg"
     },
     {
       "name": "Studio Sumo",
@@ -16312,21 +16118,6 @@
       "url": "https://www.ebay.com/itm/117513721630?_skw=Wim+Crouwel&hash=item1b5c5d171e:g:o2AAAeSwXhlq8smC"
     },
     {
-      "name": "Adam Khan",
-      "category": "Architects",
-      "title": "Secret of the Himalayas",
-      "author": "Adam Gidwitz, Hena Khan",
-      "publisher": "Penguin Young Readers Group",
-      "year": "2021",
-      "image": "https://i.ebayimg.com/images/g/aN4AAOSwslZhXuSE/s-l225.jpg",
-      "isbn": "073523145",
-      "slug": "secret-of-the-himalayas",
-      "price": "6.76",
-      "currency": "USD",
-      "itemId": "v1|198882481532|0",
-      "url": "https://www.ebay.com/itm/198882481532?_skw=Adam+Khan&hash=item2e4e51d57c:g:aN4AAOSwslZhXuSE"
-    },
-    {
       "name": "Alan Fletcher",
       "category": "Designers",
       "title": "The Art of Looking Sideways",
@@ -16417,21 +16208,6 @@
       "url": "https://www.ebay.com/itm/287807653473?_skw=CoBrA&hash=item4302ac4661:g:OfQAAeSwR5VrJwzy"
     },
     {
-      "name": "David Harvey",
-      "category": "Theorists, Critics & Historians",
-      "title": "Follow image 2 to get 20% off",
-      "author": "David Harvey",
-      "publisher": null,
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/p6QAAeSw1edrHEXW/s-l225.jpg",
-      "isbn": null,
-      "slug": "follow-image-2-to-get-20-off",
-      "price": "39.59",
-      "currency": "USD",
-      "itemId": "v1|198862147039|0",
-      "url": "https://www.ebay.com/itm/198862147039?_skw=David+Harvey&hash=item2e4d1b8ddf:g:p6QAAeSw1edrHEXW&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIiQuJFoIsxCm2YziiAEkzg%2BgOqUCn%2BfZq33VMEWyJzlfKN5ee3JYVpKxeAjfBom2%2BhTb0PQb%2FhNNQJLjhu9pHit3IN7MZKYzWbWRX71IwKBc%2FeLT5QtKxx%2BASFzuX0tUXp1LZe5iJ5a6L7UhK6WKsuergyfREo%2FFBzEqdv0p7e5p45aNc5WFagDQNB19fFISXBpoGGjB5frMQ3M4VShw42UufbR65Y3lcI9w8XXHj0dvM4ll2bVj3263S842yPX8ALI626ZBodlvz39IJkpzt1r0neINrXF3%2BupweqYyb0sg%3D%3D"
-    },
-    {
       "name": "Editorial Reverté",
       "category": "Publications",
       "title": "Good to Great (Spanish Edition)",
@@ -16445,21 +16221,6 @@
       "currency": "USD",
       "itemId": "v1|377706755043|0",
       "url": "https://www.ebay.com/itm/377706755043?_skw=Editorial+Revert%C3%A9&hash=item57f113b3e3:g:kSsAAeSw9jRrKAGs"
-    },
-    {
-      "name": "Eyal Weizman",
-      "category": "Theorists, Critics & Historians",
-      "title": "Hollow Land : Israel's Architecture of Occupation",
-      "author": "Eyal Weizman",
-      "publisher": "Verso Books",
-      "year": "2012",
-      "image": "https://i.ebayimg.com/images/g/K3MAAeSw-~tqQPYp/s-l225.jpg",
-      "isbn": "184467868",
-      "slug": "hollow-land-israel-s-architecture-of-occupation",
-      "price": "21.74",
-      "currency": "USD",
-      "itemId": "v1|287424193723|0",
-      "url": "https://www.ebay.com/itm/287424193723?_skw=Eyal+Weizman&hash=item42ebd124bb:g:K3MAAeSw-~tqQPYp"
     },
     {
       "name": "Georg Simmel",
@@ -16520,36 +16281,6 @@
       "currency": "USD",
       "itemId": "v1|860166957482|0",
       "url": "https://www.ebay.com/itm/860166957482?_skw=Li+Xiaodong&hash=itemc845f229aa:g:J54AAeSwtUBq9kFr&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiIUtkl69NIgPNFhnhzMcMoJraMA3mge%2BUooM8W7fE%2FDGjlWCwOtIm7AaX1vdiYxdyVuXd5RqX7nXp3%2B8Bp4Ae7YYOr7Qj7JmqHY3qKXUAIaorTKst0985gw4Rsj%2FbOrP6csEvwzhxaSmdD9CE6vL16xmkdsHiMK1FcKHWDnqfIdMGGOlhN79V6j4fGcHdqoYoK4z99N%2BrlQglscPZ1MwGS3iPrwj5%2BsaHxzZEsnRz7g2vji%2BP3O8JkEln3%2BH5ugk5z2V%2FEfxJouZJMiECooCjBXxKee4YfaYEXVJV%2Bsh0Zqlw%3D%3D"
-    },
-    {
-      "name": "Marshall Berman",
-      "category": "Theorists, Critics & Historians",
-      "title": "Adventures in Marxism",
-      "author": "Marshall Berman",
-      "publisher": "Verso Books",
-      "year": "1999",
-      "image": "https://i.ebayimg.com/images/g/k94AAeSwUfNrKKAH/s-l225.jpg",
-      "isbn": "185984734",
-      "slug": "adventures-in-marxism",
-      "price": "11.07",
-      "currency": "USD",
-      "itemId": "v1|307340730672|0",
-      "url": "https://www.ebay.com/itm/307340730672?_skw=Marshall+Berman&hash=item478eef6130:g:k94AAeSwUfNrKKAH"
-    },
-    {
-      "name": "Metabolism",
-      "category": "Collectives & Movements",
-      "title": "Guide",
-      "author": "Ben Azadi",
-      "publisher": "Hay House Inc",
-      "year": "2025",
-      "image": "https://i.ebayimg.com/images/g/eCAAAeSwknFqYa3W/s-l225.jpg",
-      "isbn": null,
-      "slug": "guide",
-      "price": "9.97",
-      "currency": "USD",
-      "itemId": "v1|147604817024|0",
-      "url": "https://www.ebay.com/itm/147604817024?_skw=Metabolism&hash=item225deec480:g:eCAAAeSwknFqYa3W"
     },
     {
       "name": "Michael Scott",
@@ -16685,21 +16416,6 @@
       "currency": "USD",
       "itemId": "v1|147239351289|0",
       "url": "https://www.ebay.com/itm/147239351289?_skw=Stefan+Antoni&hash=item22482633f9:g:hVkAAOxyYANTbUhv&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiJrAps7%2Bk2Fzuj2LcOgbsaYhELG%2FG%2FfK8YqbrM7Opmvxc6ChMa3un%2FfDeNfpWoLu7x0W02xrZ%2B5yZq0fyyYdhQ%2B2hcjyDSXlsuLvnC4SlcCu99hMHnQAzZ6MnLbq5PhjtbLRgEjF5Kg3snn6WZgerdZa68ssmXcEZTzIPJDI%2FGJpvvU6CeeJ21ADwxioNr4qCJcgHRZzULC864HSFME4zYXhL%2FUbM265o0PZFZILExWqGAi24RICtBfCO7TIo426zupN%2B2CDpT1CMZcWrWbqaxtAzWFNjE%2Bl3F6ZOjoWT2%2FCQ%3D%3D"
-    },
-    {
-      "name": "Superflex",
-      "category": "Artists",
-      "title": "Superflex Curriculum 2nd Edition Kit Curriculum, Storybook, and",
-      "author": "various",
-      "publisher": "social thinking",
-      "year": null,
-      "image": "https://i.ebayimg.com/images/g/c0QAAeSwN55qpab7/s-l225.jpg",
-      "isbn": null,
-      "slug": "superflex-curriculum-kit-curriculum-storybook-and",
-      "price": "40.33",
-      "currency": "USD",
-      "itemId": "v1|278368803044|0",
-      "url": "https://www.ebay.com/itm/278368803044?_skw=Superflex&hash=item40d012d8e4:g:c0QAAeSwN55qpab7"
     },
     {
       "name": "SuperNormal",
@@ -18051,14 +17767,20 @@
       "titleKey": "absalon absalon",
       "name": "Absalon",
       "title": "Absalon, absalon",
-      "blockedAt": "2026-12-16T02:14:48.100Z"
+      "blockedAt": "2026-12-16T02:14:48.100Z",
+      "isbn": null,
+      "slug": "absalon-absalon",
+      "url": null
     },
     {
       "itemId": null,
       "titleKey": "self help stuff that works how to become more effective with your actions and feel more often",
       "name": "Adam Khan",
       "title": "Self-Help Stuff That Works : How to Become more Effective with Your Actions and Feel Good more Often",
-      "blockedAt": "2026-12-16T02:15:14.189Z"
+      "blockedAt": "2026-12-16T02:15:14.189Z",
+      "isbn": null,
+      "slug": "self-help-stuff-that-works-how-to-become-more-effective-with-your-actions-and-fe",
+      "url": null
     },
     {
       "itemId": null,
@@ -18066,7 +17788,12 @@
       "titleKey": "a parents guide to raggedy ann andy s gro louis wolfe 155802",
       "name": "Andy MacMillan",
       "title": "A parents' Guide to Raggedy Ann & Andy's Gro- Louis Wolfe, 155802",
-      "blockedAt": "2026-12-16T02:18:09.926Z"
+      "blockedAt": "2026-12-16T02:18:09.926Z",
+      "isbns": [
+        "155802120"
+      ],
+      "slug": "a-parents-guide-to-raggedy-ann-andy-s-gro-louis-wolfe-155802",
+      "url": null
     },
     {
       "itemId": null,
@@ -18074,7 +17801,12 @@
       "titleKey": "ant farm",
       "name": "Ant Farm",
       "title": "Ant Farm",
-      "blockedAt": "2026-12-16T02:22:26.652Z"
+      "blockedAt": "2026-12-16T02:22:26.652Z",
+      "isbns": [
+        "153295689"
+      ],
+      "slug": "ant-farm",
+      "url": null
     },
     {
       "itemId": null,
@@ -18082,7 +17814,9 @@
       "titleKey": "holocaust",
       "name": "Anthony McCall",
       "title": "Holocaust",
-      "blockedAt": "2026-12-16T02:22:37.022Z"
+      "blockedAt": "2026-12-16T02:22:37.022Z",
+      "slug": "holocaust",
+      "url": null
     },
     {
       "itemId": null,
@@ -18090,7 +17824,12 @@
       "titleKey": "computer systems digital design fundamentals of computer architecture and arm assembly language",
       "name": "ARM Architecture",
       "title": "Computer Systems : Digital Design, Fundamentals of Computer Architecture and Arm Assembly Language",
-      "blockedAt": "2026-12-16T02:23:47.019Z"
+      "blockedAt": "2026-12-16T02:23:47.019Z",
+      "isbns": [
+        "303093448"
+      ],
+      "slug": "computer-systems-digital-design-fundamentals-of-computer-architecture-and-arm-as",
+      "url": null
     },
     {
       "itemId": null,
@@ -18098,16 +17837,25 @@
       "titleKey": "witch hat atelier 5",
       "name": "Atelier 5",
       "title": "Witch Hat Atelier 5",
-      "blockedAt": "2026-12-16T02:24:17.544Z"
+      "blockedAt": "2026-12-16T02:24:17.544Z",
+      "isbns": [
+        "163236929"
+      ],
+      "slug": "witch-hat-atelier-5",
+      "url": null
     },
     {
       "itemId": null,
       "isbn": "150654885",
-      "titleKey": "pol tica con manzanas",
+      "titleKey": "politica con manzanas",
       "name": "Carlos Mijares",
       "title": "Política Con Manzanas",
       "url": null,
-      "blockedAt": "2026-12-16T05:14:59.990Z"
+      "blockedAt": "2026-12-16T05:14:59.990Z",
+      "isbns": [
+        "150654885"
+      ],
+      "slug": "politica-con-manzanas"
     },
     {
       "itemId": null,
@@ -18116,7 +17864,11 @@
       "name": "CIAM",
       "title": "Outrage",
       "url": null,
-      "blockedAt": "2026-12-16T05:16:14.944Z"
+      "blockedAt": "2026-12-16T05:16:14.944Z",
+      "isbns": [
+        "143914927"
+      ],
+      "slug": "outrage"
     },
     {
       "itemId": null,
@@ -18125,7 +17877,11 @@
       "name": "Dan Wood",
       "title": "Straw House, Wood House, Brick House, Blow : Four Novellas by Daniel Nayeri",
       "url": null,
-      "blockedAt": "2026-12-16T05:19:34.711Z"
+      "blockedAt": "2026-12-16T05:19:34.711Z",
+      "isbns": [
+        "076366343"
+      ],
+      "slug": "straw-house-wood-house-brick-house-blow-four-novellas-by-daniel-nayeri"
     },
     {
       "itemId": null,
@@ -18134,7 +17890,8 @@
       "name": "Dogma",
       "title": "Holocaust Dogma of Judaism: New World Order",
       "url": null,
-      "blockedAt": "2026-12-16T05:20:58.508Z"
+      "blockedAt": "2026-12-16T05:20:58.508Z",
+      "slug": "holocaust-dogma-of-judaism-world-order"
     },
     {
       "itemId": null,
@@ -18143,7 +17900,11 @@
       "name": "Elizabeth Plater-Zyberk",
       "title": "I Am Still Alive: Poetry",
       "url": null,
-      "blockedAt": "2026-12-16T05:22:22.381Z"
+      "blockedAt": "2026-12-16T05:22:22.381Z",
+      "isbns": [
+        "861568471"
+      ],
+      "slug": "i-am-still-alive-poetry"
     },
     {
       "itemId": null,
@@ -18152,7 +17913,8 @@
       "name": "Elías Torres",
       "title": "Vida y Hechos De Francisco Villa",
       "url": null,
-      "blockedAt": "2026-12-16T05:23:14.626Z"
+      "blockedAt": "2026-12-16T05:23:14.626Z",
+      "slug": "vida-y-hechos-de-francisco-villa"
     },
     {
       "itemId": null,
@@ -18161,7 +17923,11 @@
       "name": "Eric Parry",
       "title": "Vegetable Simple: A Cookbook",
       "url": null,
-      "blockedAt": "2026-12-16T05:23:35.451Z"
+      "blockedAt": "2026-12-16T05:23:35.451Z",
+      "isbns": [
+        "052561079"
+      ],
+      "slug": "vegetable-simple-a-cookbook"
     },
     {
       "itemId": null,
@@ -18170,7 +17936,11 @@
       "name": "Esther Choi",
       "title": "Hand Taste : Cook Like a Korean Grandmother",
       "url": null,
-      "blockedAt": "2026-12-16T05:23:58.131Z"
+      "blockedAt": "2026-12-16T05:23:58.131Z",
+      "isbns": [
+        "031658261"
+      ],
+      "slug": "hand-taste-cook-like-a-korean-grandmother"
     },
     {
       "itemId": null,
@@ -18179,7 +17949,11 @@
       "name": "Expressionism",
       "title": "Atomic Habits",
       "url": null,
-      "blockedAt": "2026-12-16T05:24:23.518Z"
+      "blockedAt": "2026-12-16T05:24:23.518Z",
+      "isbns": [
+        "059318964"
+      ],
+      "slug": "atomic-habits"
     },
     {
       "itemId": null,
@@ -18188,7 +17962,11 @@
       "name": "Eyal Weizman",
       "title": "Ungrounding : The Architecture of Genocide",
       "url": null,
-      "blockedAt": "2026-12-16T05:24:35.944Z"
+      "blockedAt": "2026-12-16T05:24:35.944Z",
+      "isbns": [
+        "059383502"
+      ],
+      "slug": "ungrounding-the-architecture-of-genocide"
     },
     {
       "itemId": null,
@@ -18197,7 +17975,8 @@
       "name": "Fearon Hay",
       "title": "Teacher",
       "url": null,
-      "blockedAt": "2026-12-16T05:25:17.758Z"
+      "blockedAt": "2026-12-16T05:25:17.758Z",
+      "slug": "teacher"
     },
     {
       "itemId": null,
@@ -18206,7 +17985,11 @@
       "name": "Germán del Sol",
       "title": "L?Grimas Del Sol",
       "url": null,
-      "blockedAt": "2026-12-16T05:26:56.758Z"
+      "blockedAt": "2026-12-16T05:26:56.758Z",
+      "isbns": [
+        "108818943"
+      ],
+      "slug": "l-grimas-del-sol"
     },
     {
       "itemId": null,
@@ -18215,7 +17998,11 @@
       "name": "Global Tools",
       "title": "Create a World That Works : Tools for Personal and Global Transformation",
       "url": null,
-      "blockedAt": "2026-12-16T05:28:14.701Z"
+      "blockedAt": "2026-12-16T05:28:14.701Z",
+      "isbns": [
+        "157863497"
+      ],
+      "slug": "create-a-world-that-works-tools-for-personal-and-global-transformation"
     },
     {
       "itemId": null,
@@ -18224,7 +18011,11 @@
       "name": "Gloria Cabral",
       "title": "Gloria the Gladiator : (Fusion Reader)",
       "url": null,
-      "blockedAt": "2026-12-16T05:28:18.831Z"
+      "blockedAt": "2026-12-16T05:28:18.831Z",
+      "isbns": [
+        "183511038"
+      ],
+      "slug": "gloria-the-gladiator"
     },
     {
       "itemId": null,
@@ -18233,7 +18024,11 @@
       "name": "Greg Lynn",
       "title": "Winter Waits",
       "url": null,
-      "blockedAt": "2026-12-16T05:28:41.116Z"
+      "blockedAt": "2026-12-16T05:28:41.116Z",
+      "isbns": [
+        "068983268"
+      ],
+      "slug": "winter-waits"
     },
     {
       "itemId": null,
@@ -18242,7 +18037,11 @@
       "name": "Gregory Burgess",
       "title": "Trees Are Majestic : a Salute to Arbor Day",
       "url": null,
-      "blockedAt": "2026-12-16T05:28:54.617Z"
+      "blockedAt": "2026-12-16T05:28:54.617Z",
+      "isbns": [
+        "198457243"
+      ],
+      "slug": "trees-are-majestic-a-salute-to-arbor-day"
     },
     {
       "itemId": null,
@@ -18251,16 +18050,24 @@
       "name": "Gruppo 7",
       "title": "Nuovi messaggi dal mondo dello spirito",
       "url": null,
-      "blockedAt": "2026-12-16T05:30:06.921Z"
+      "blockedAt": "2026-12-16T05:30:06.921Z",
+      "isbns": [
+        "882720676"
+      ],
+      "slug": "nuovi-messaggi-dal-mondo-dello-spirito"
     },
     {
       "itemId": null,
       "isbn": "383653192",
-      "titleKey": "vel zquez",
+      "titleKey": "velazquez",
       "name": "Guillermo Vázquez Consuegra",
       "title": "Velázquez",
       "url": null,
-      "blockedAt": "2026-12-16T05:30:47.536Z"
+      "blockedAt": "2026-12-16T05:30:47.536Z",
+      "isbns": [
+        "383653192"
+      ],
+      "slug": "velazquez"
     },
     {
       "itemId": null,
@@ -18269,7 +18076,11 @@
       "name": "Herbst Architects",
       "title": "Keswick Theatre",
       "url": null,
-      "blockedAt": "2026-12-16T05:40:38.557Z"
+      "blockedAt": "2026-12-16T05:40:38.557Z",
+      "isbns": [
+        "073853561"
+      ],
+      "slug": "keswick-theatre"
     },
     {
       "itemId": null,
@@ -18278,7 +18089,8 @@
       "name": "Hisao Suzuki",
       "title": "Nanjing Massacre Illusion Akira Suzuki Bungeishunju [TOKO]/Ensign Mukai/Hisao",
       "url": null,
-      "blockedAt": "2026-12-16T05:41:31.130Z"
+      "blockedAt": "2026-12-16T05:41:31.130Z",
+      "slug": "nanjing-massacre-illusion-akira-suzuki-bungeishunju-ensign-mukai-hisao"
     },
     {
       "itemId": null,
@@ -18287,7 +18099,8 @@
       "name": "Joel Sanders",
       "title": "Various",
       "url": null,
-      "blockedAt": "2026-12-16T16:02:23.622Z"
+      "blockedAt": "2026-12-16T16:02:23.622Z",
+      "slug": "various"
     },
     {
       "itemId": null,
@@ -18296,7 +18109,11 @@
       "name": "John Wardle",
       "title": "Mckeesport",
       "url": null,
-      "blockedAt": "2026-12-16T16:02:40.186Z"
+      "blockedAt": "2026-12-16T16:02:40.186Z",
+      "isbns": [
+        "073857564"
+      ],
+      "slug": "mckeesport"
     },
     {
       "itemId": null,
@@ -18305,7 +18122,11 @@
       "name": "Jones & Jones",
       "title": "Shirley Jones",
       "url": null,
-      "blockedAt": "2026-12-16T16:02:54.045Z"
+      "blockedAt": "2026-12-16T16:02:54.045Z",
+      "isbns": [
+        "147672595"
+      ],
+      "slug": "shirley-jones"
     },
     {
       "itemId": null,
@@ -18314,7 +18135,11 @@
       "name": "Thames & Hudson",
       "title": "Mouse's Wood: A Year in Nature Hardcover by Thames & Hudson",
       "url": null,
-      "blockedAt": "2026-12-16T16:16:58.891Z"
+      "blockedAt": "2026-12-16T16:16:58.891Z",
+      "isbns": [
+        "050065270"
+      ],
+      "slug": "mouse-s-wood-a-year-in-nature-by-thames-hudson"
     },
     {
       "itemId": null,
@@ -18323,7 +18148,8 @@
       "name": "Scala Arts & Heritage Publishers",
       "title": "The Houses of Guinness",
       "url": null,
-      "blockedAt": "2026-12-16T16:17:03.884Z"
+      "blockedAt": "2026-12-16T16:17:03.884Z",
+      "slug": "the-houses-of-guinness"
     },
     {
       "itemId": null,
@@ -18332,7 +18158,11 @@
       "name": "Mike Nelson",
       "title": "Mike Nelson's Death Rat! : A Novel",
       "url": null,
-      "blockedAt": "2026-12-16T16:17:17.463Z"
+      "blockedAt": "2026-12-16T16:17:17.463Z",
+      "isbns": [
+        "006093472"
+      ],
+      "slug": "mike-nelson-s-death-rat-a-novel"
     },
     {
       "itemId": null,
@@ -18341,7 +18171,8 @@
       "name": "Robert Irwin",
       "title": "Australia  Zoo  Creating a Conservation  Legacy",
       "url": null,
-      "blockedAt": "2026-12-16T16:17:33.598Z"
+      "blockedAt": "2026-12-16T16:17:33.598Z",
+      "slug": "australia-zoo-creating-a-conservation-legacy"
     },
     {
       "itemId": null,
@@ -18350,7 +18181,11 @@
       "name": "SuperNormal",
       "title": "Supernormal Sleuthing Service #1: the Lost Legacy",
       "url": null,
-      "blockedAt": "2026-12-16T16:18:20.413Z"
+      "blockedAt": "2026-12-16T16:18:20.413Z",
+      "isbns": [
+        "006245994"
+      ],
+      "slug": "supernormal-sleuthing-service-1-the-lost-legacy"
     },
     {
       "itemId": null,
@@ -18359,7 +18194,11 @@
       "name": "Luster",
       "title": "Luster : a Novel",
       "url": null,
-      "blockedAt": "2026-12-16T16:43:38.208Z"
+      "blockedAt": "2026-12-16T16:43:38.208Z",
+      "isbns": [
+        "037419432"
+      ],
+      "slug": "luster-a-novel"
     },
     {
       "itemId": null,
@@ -18368,7 +18207,11 @@
       "name": "Tim Griffith",
       "title": "Beyond the Human Condition",
       "url": null,
-      "blockedAt": "2026-12-16T17:40:13.808Z"
+      "blockedAt": "2026-12-16T17:40:13.808Z",
+      "isbns": [
+        "064603994"
+      ],
+      "slug": "beyond-the-human-condition"
     },
     {
       "itemId": null,
@@ -18377,7 +18220,11 @@
       "name": "Ranjit Sabikhi",
       "title": "Karna",
       "url": null,
-      "blockedAt": "2026-12-16T17:41:09.904Z"
+      "blockedAt": "2026-12-16T17:41:09.904Z",
+      "isbns": [
+        "935357140"
+      ],
+      "slug": "karna"
     },
     {
       "itemId": null,
@@ -18386,7 +18233,11 @@
       "name": "Tatiana Trouvé",
       "title": "Tatiana",
       "url": null,
-      "blockedAt": "2026-12-16T17:42:56.583Z"
+      "blockedAt": "2026-12-16T17:42:56.583Z",
+      "isbns": [
+        "143914021"
+      ],
+      "slug": "tatiana"
     },
     {
       "itemId": null,
@@ -18395,7 +18246,11 @@
       "name": "Leslie Martin",
       "title": "Your Forever Dog : How It Feels When Someone Loves You",
       "url": null,
-      "blockedAt": "2026-12-16T17:43:06.665Z"
+      "blockedAt": "2026-12-16T17:43:06.665Z",
+      "isbns": [
+        "173493352"
+      ],
+      "slug": "your-forever-dog-how-it-feels-when-someone-loves-you"
     },
     {
       "itemId": null,
@@ -18404,7 +18259,11 @@
       "name": "Owen Jones",
       "title": "Chavs : the Demonization of the Working Class",
       "url": null,
-      "blockedAt": "2026-12-16T17:56:28.348Z"
+      "blockedAt": "2026-12-16T17:56:28.348Z",
+      "isbns": [
+        "184467864"
+      ],
+      "slug": "chavs-the-demonization-of-the-working-class"
     },
     {
       "itemId": null,
@@ -18413,7 +18272,8 @@
       "name": "Bedford Press",
       "title": "The Motown Story",
       "url": null,
-      "blockedAt": "2026-12-16T17:56:35.805Z"
+      "blockedAt": "2026-12-16T17:56:35.805Z",
+      "slug": "the-motown-story"
     },
     {
       "itemId": null,
@@ -18422,7 +18282,11 @@
       "name": "Laurie Baker",
       "title": "Homestyle Quilts",
       "url": null,
-      "blockedAt": "2026-12-16T18:51:42.857Z"
+      "blockedAt": "2026-12-16T18:51:42.857Z",
+      "isbns": [
+        "160468163"
+      ],
+      "slug": "homestyle-quilts"
     },
     {
       "itemId": null,
@@ -18431,7 +18295,11 @@
       "name": "Mario Roberto Álvarez",
       "title": "Latin American Perspectives on Globalization : Ethics, Politics, and Alternative Visions",
       "url": null,
-      "blockedAt": "2026-12-16T18:53:27.917Z"
+      "blockedAt": "2026-12-16T18:53:27.917Z",
+      "isbns": [
+        "074250777"
+      ],
+      "slug": "latin-american-perspectives-on-globalization-ethics-politics-and-alternative-vis"
     },
     {
       "itemId": null,
@@ -18440,7 +18308,11 @@
       "name": "Sam Jacob",
       "title": "Sam the Sea Cow",
       "url": null,
-      "blockedAt": "2026-12-16T18:53:46.331Z"
+      "blockedAt": "2026-12-16T18:53:46.331Z",
+      "isbns": [
+        "080277373"
+      ],
+      "slug": "sam-the-sea-cow"
     },
     {
       "itemId": null,
@@ -18449,7 +18321,11 @@
       "name": "Gautam Bhatia",
       "title": "Punchtantra : Parables for the 21st Century",
       "url": null,
-      "blockedAt": "2026-12-16T18:54:47.681Z"
+      "blockedAt": "2026-12-16T18:54:47.681Z",
+      "isbns": [
+        "014027116"
+      ],
+      "slug": "punchtantra-parables-for-the-21st-century"
     },
     {
       "itemId": null,
@@ -18458,7 +18334,11 @@
       "name": "Richard Rogers",
       "title": "Judges",
       "url": null,
-      "blockedAt": "2026-12-16T18:55:30.941Z"
+      "blockedAt": "2026-12-16T18:55:30.941Z",
+      "isbns": [
+        "085151377"
+      ],
+      "slug": "judges"
     },
     {
       "itemId": null,
@@ -18467,7 +18347,8 @@
       "name": "Jean Ginsberg",
       "title": "COSMOPOLITAN GREETINGS: POEMS 1986-1992",
       "url": null,
-      "blockedAt": "2026-12-16T18:55:56.243Z"
+      "blockedAt": "2026-12-16T18:55:56.243Z",
+      "slug": "cosmopolitan-greetings-poems"
     },
     {
       "itemId": null,
@@ -18476,7 +18357,11 @@
       "name": "Marte.Marte",
       "title": "G581: : Marte: Marte",
       "url": null,
-      "blockedAt": "2026-12-16T18:56:40.971Z"
+      "blockedAt": "2026-12-16T18:56:40.971Z",
+      "isbns": [
+        "195515065"
+      ],
+      "slug": "g581-marte-marte"
     },
     {
       "itemId": null,
@@ -18485,7 +18370,8 @@
       "name": "Jane Drew",
       "title": "Lot of 5 Paperback Books",
       "url": null,
-      "blockedAt": "2026-12-16T18:57:11.728Z"
+      "blockedAt": "2026-12-16T18:57:11.728Z",
+      "slug": "lot-of-5-books"
     },
     {
       "itemId": null,
@@ -18494,7 +18380,11 @@
       "name": "Kuldip Singh",
       "title": "Kuldip Singh",
       "url": null,
-      "blockedAt": "2026-12-16T18:57:35.495Z"
+      "blockedAt": "2026-12-16T18:57:35.495Z",
+      "isbns": [
+        "936952102"
+      ],
+      "slug": "kuldip-singh"
     },
     {
       "itemId": null,
@@ -18503,7 +18393,11 @@
       "name": "Lilly Reich",
       "title": "The Viennese Pastry Cookbook",
       "url": null,
-      "blockedAt": "2026-12-16T18:57:40.063Z"
+      "blockedAt": "2026-12-16T18:57:40.063Z",
+      "isbns": [
+        "096436005"
+      ],
+      "slug": "the-viennese-pastry-cookbook"
     },
     {
       "itemId": null,
@@ -18512,7 +18406,8 @@
       "name": "Studio Sumo",
       "title": "80 Years Of Grand Sumo",
       "url": null,
-      "blockedAt": "2026-12-16T18:58:30.597Z"
+      "blockedAt": "2026-12-16T18:58:30.597Z",
+      "slug": "80-years-of-grand-sumo"
     },
     {
       "itemId": null,
@@ -18521,7 +18416,8 @@
       "name": "University of Texas Press",
       "title": "The Ben Lilly Legend",
       "url": null,
-      "blockedAt": "2026-12-16T19:01:02.337Z"
+      "blockedAt": "2026-12-16T19:01:02.337Z",
+      "slug": "the-ben-lilly-legend"
     },
     {
       "itemId": null,
@@ -18530,7 +18426,11 @@
       "name": "Edition Selene",
       "title": "Labios de cristal Spanish Edition Selene Ortega",
       "url": null,
-      "blockedAt": "2026-12-16T22:52:39.369Z"
+      "blockedAt": "2026-12-16T22:52:39.369Z",
+      "isbns": [
+        "607292277"
+      ],
+      "slug": "labios-de-cristal-spanish-selene-ortega"
     },
     {
       "itemId": null,
@@ -18539,7 +18439,11 @@
       "name": "Praxis",
       "title": "Praxis Core Study Guide 2024-2025: 5 Full-Length Practice Tests,",
       "url": null,
-      "blockedAt": "2026-12-17T00:19:14.918Z"
+      "blockedAt": "2026-12-17T00:19:14.918Z",
+      "isbns": [
+        "151672421"
+      ],
+      "slug": "praxis-core-study-guide-5-full-length-practice-tests"
     },
     {
       "itemId": null,
@@ -18548,7 +18452,8 @@
       "name": "Circa Press",
       "title": "Family Passover Haggadah",
       "url": null,
-      "blockedAt": "2026-12-17T00:19:22.580Z"
+      "blockedAt": "2026-12-17T00:19:22.580Z",
+      "slug": "family-passover-haggadah"
     },
     {
       "itemId": null,
@@ -18557,25 +18462,37 @@
       "name": "Hannibal Books",
       "title": "War with Hannibal : Books Xxi-Xxx of the History of Rome from Its Foundation",
       "url": null,
-      "blockedAt": "2026-12-17T00:20:01.328Z"
+      "blockedAt": "2026-12-17T00:20:01.328Z",
+      "isbns": [
+        "014044145"
+      ],
+      "slug": "war-with-hannibal-books-xxi-xxx-of-the-history-of-rome-from-its-foundation"
     },
     {
       "itemId": null,
       "isbn": "849460661",
-      "titleKey": "los primeros 90 d as",
+      "titleKey": "los primeros 90 dias",
       "name": "Editorial Reverté",
       "title": "Los Primeros 90 Días (The First 90 Days, Updated and Expanded Edition Spanish Edition)",
       "url": null,
-      "blockedAt": "2026-12-17T00:20:08.886Z"
+      "blockedAt": "2026-12-17T00:20:08.886Z",
+      "isbns": [
+        "849460661"
+      ],
+      "slug": "los-primeros-90-dias"
     },
     {
       "itemId": null,
       "isbn": "162414542",
-      "titleKey": "french d cor easy and elegant diy projects for any home",
+      "titleKey": "french decor easy and elegant diy projects for any home",
       "name": "Any",
       "title": "French Vintage Décor : Easy and Elegant Diy Projects for Any Home",
       "url": null,
-      "blockedAt": "2026-12-17T00:20:20.434Z"
+      "blockedAt": "2026-12-17T00:20:20.434Z",
+      "isbns": [
+        "162414542"
+      ],
+      "slug": "french-decor-easy-and-elegant-diy-projects-for-any-home"
     },
     {
       "itemId": null,
@@ -18584,7 +18501,8 @@
       "name": "University of Chicago Press",
       "title": "Journal Of Law And Courts",
       "url": null,
-      "blockedAt": "2026-12-17T00:23:20.005Z"
+      "blockedAt": "2026-12-17T00:23:20.005Z",
+      "slug": "journal-of-law-and-courts"
     },
     {
       "itemId": null,
@@ -18593,7 +18511,8 @@
       "name": "W. W. Norton",
       "title": "Lot",
       "url": null,
-      "blockedAt": "2026-12-17T00:24:06.786Z"
+      "blockedAt": "2026-12-17T00:24:06.786Z",
+      "slug": "lot"
     },
     {
       "itemId": null,
@@ -18602,7 +18521,8 @@
       "name": "Ashgate",
       "title": "Orlando Gibbons and the Gibbons Family of Musicians",
       "url": null,
-      "blockedAt": "2026-12-17T00:24:32.484Z"
+      "blockedAt": "2026-12-17T00:24:32.484Z",
+      "slug": "orlando-gibbons-and-the-gibbons-family-of-musicians"
     },
     {
       "itemId": null,
@@ -18611,7 +18531,8 @@
       "name": "Yale University Press",
       "title": "Collected Studies on the Pathology of War Gas Poisoning",
       "url": null,
-      "blockedAt": "2026-12-17T00:25:03.104Z"
+      "blockedAt": "2026-12-17T00:25:03.104Z",
+      "slug": "collected-studies-on-the-pathology-of-war-gas-poisoning"
     },
     {
       "itemId": null,
@@ -18620,7 +18541,8 @@
       "name": "Chronicle Books",
       "title": "Anne Taintor 2027 Wall Calendar",
       "url": null,
-      "blockedAt": "2026-12-17T00:25:15.290Z"
+      "blockedAt": "2026-12-17T00:25:15.290Z",
+      "slug": "anne-taintor-wall-calendar"
     },
     {
       "itemId": null,
@@ -18629,7 +18551,8 @@
       "name": "Editorial Blume",
       "title": "Grand Prix En Las Carreras",
       "url": null,
-      "blockedAt": "2026-12-17T00:28:53.934Z"
+      "blockedAt": "2026-12-17T00:28:53.934Z",
+      "slug": "grand-prix-en-las-carreras"
     },
     {
       "itemId": null,
@@ -18638,7 +18561,11 @@
       "name": "Gibbs Smith",
       "title": "The Call of the Wild",
       "url": null,
-      "blockedAt": "2026-12-17T00:28:59.650Z"
+      "blockedAt": "2026-12-17T00:28:59.650Z",
+      "isbns": [
+        "142365322"
+      ],
+      "slug": "the-call-of-the-wild"
     },
     {
       "itemId": null,
@@ -18647,7 +18574,11 @@
       "name": "Dover Publications",
       "title": "Burst of Light : and Other Essays",
       "url": null,
-      "blockedAt": "2026-12-17T00:29:41.278Z"
+      "blockedAt": "2026-12-17T00:29:41.278Z",
+      "isbns": [
+        "048681899"
+      ],
+      "slug": "burst-of-light-and-other-essays"
     },
     {
       "itemId": null,
@@ -18656,7 +18587,11 @@
       "name": "Van Nostrand Reinhold",
       "title": "Jade",
       "url": null,
-      "blockedAt": "2026-12-17T00:31:53.590Z"
+      "blockedAt": "2026-12-17T00:31:53.590Z",
+      "isbns": [
+        "044230847"
+      ],
+      "slug": "jade"
     },
     {
       "itemId": null,
@@ -18665,7 +18600,11 @@
       "name": "Cobe",
       "title": "In the Beginning : after Cobe and before the Big Bang",
       "url": null,
-      "blockedAt": "2026-12-17T00:37:12.777Z"
+      "blockedAt": "2026-12-17T00:37:12.777Z",
+      "isbns": [
+        "031632833"
+      ],
+      "slug": "in-the-beginning-after-cobe-and-before-the-big-bang"
     },
     {
       "itemId": null,
@@ -18674,7 +18613,11 @@
       "name": "University of Pennsylvania Press",
       "title": "The Philadelphia Negro",
       "url": null,
-      "blockedAt": "2026-12-17T00:41:43.751Z"
+      "blockedAt": "2026-12-17T00:41:43.751Z",
+      "isbns": [
+        "081221573"
+      ],
+      "slug": "the-philadelphia-negro"
     },
     {
       "itemId": null,
@@ -18683,7 +18626,11 @@
       "name": "Verso",
       "title": "Jo Verso's Complete Cross Stitch Course",
       "url": null,
-      "blockedAt": "2026-12-18T16:17:54.400Z"
+      "blockedAt": "2026-12-18T16:17:54.400Z",
+      "isbns": [
+        "089577943"
+      ],
+      "slug": "jo-verso-s-complete-cross-stitch-course"
     },
     {
       "itemId": null,
@@ -18692,7 +18639,8 @@
       "name": "University of California Press",
       "title": "Henry VIII",
       "url": null,
-      "blockedAt": "2026-12-18T16:31:35.103Z"
+      "blockedAt": "2026-12-18T16:31:35.103Z",
+      "slug": "henry-viii"
     },
     {
       "itemId": null,
@@ -18701,7 +18649,11 @@
       "name": "Universe Publishing",
       "title": "Spanish Splendor",
       "url": null,
-      "blockedAt": "2026-12-18T16:31:37.424Z"
+      "blockedAt": "2026-12-18T16:31:37.424Z",
+      "isbns": [
+        "078930013"
+      ],
+      "slug": "spanish-splendor"
     },
     {
       "itemId": null,
@@ -18710,7 +18662,11 @@
       "name": "Thresholds",
       "title": "Thresholds : How to Thrive Through Life's Transitions to Live Fearlessly and Regret-Free",
       "url": null,
-      "blockedAt": "2026-12-18T16:31:45.569Z"
+      "blockedAt": "2026-12-18T16:31:45.569Z",
+      "isbns": [
+        "030759083"
+      ],
+      "slug": "thresholds-how-to-thrive-through-life-s-transitions-to-live-fearlessly-and-regre"
     },
     {
       "itemId": null,
@@ -18719,7 +18675,11 @@
       "name": "Thames & Hudson Australia",
       "title": "Cosmic Numerology: How to Harness Your Full Potential Using the P",
       "url": null,
-      "blockedAt": "2026-12-18T16:31:49.758Z"
+      "blockedAt": "2026-12-18T16:31:49.758Z",
+      "isbns": [
+        "176076247"
+      ],
+      "slug": "cosmic-numerology-how-to-harness-your-full-potential-using-the-p"
     },
     {
       "itemId": null,
@@ -18728,7 +18688,8 @@
       "name": "Stichting Kunstboek",
       "title": "International Floral Art 2016/2017",
       "url": null,
-      "blockedAt": "2026-12-18T16:32:03.218Z"
+      "blockedAt": "2026-12-18T16:32:03.218Z",
+      "slug": "international-floral-art"
     },
     {
       "itemId": null,
@@ -18737,7 +18698,11 @@
       "name": "Skira",
       "title": "Add \"Genieve Figgis\"",
       "url": null,
-      "blockedAt": "2026-12-18T16:32:33.795Z"
+      "blockedAt": "2026-12-18T16:32:33.795Z",
+      "isbns": [
+        "084786064"
+      ],
+      "slug": "add-genieve-figgis"
     },
     {
       "itemId": null,
@@ -18746,7 +18711,11 @@
       "name": "Routledge",
       "title": "Actor Prepares",
       "url": null,
-      "blockedAt": "2026-12-18T16:32:59.199Z"
+      "blockedAt": "2026-12-18T16:32:59.199Z",
+      "isbns": [
+        "087830001"
+      ],
+      "slug": "actor-prepares"
     },
     {
       "itemId": null,
@@ -18755,7 +18724,8 @@
       "name": "Preservation Press",
       "title": "Assorted",
       "url": null,
-      "blockedAt": "2026-12-18T16:34:26.422Z"
+      "blockedAt": "2026-12-18T16:34:26.422Z",
+      "slug": "assorted"
     },
     {
       "itemId": null,
@@ -18764,7 +18734,11 @@
       "name": "Pallas Athene",
       "title": "In the Kitchens of Castile",
       "url": null,
-      "blockedAt": "2026-12-18T16:34:55.617Z"
+      "blockedAt": "2026-12-18T16:34:55.617Z",
+      "isbns": [
+        "187342904"
+      ],
+      "slug": "in-the-kitchens-of-castile"
     },
     {
       "itemId": null,
@@ -18773,7 +18747,8 @@
       "name": "Orion Press",
       "title": "Songs of Innocence and Experience",
       "url": null,
-      "blockedAt": "2026-12-18T16:35:13.355Z"
+      "blockedAt": "2026-12-18T16:35:13.355Z",
+      "slug": "songs-of-innocence-and-experience"
     },
     {
       "itemId": null,
@@ -18782,7 +18757,8 @@
       "name": "Orfeu Negro",
       "title": "Orfeu Negro",
       "url": null,
-      "blockedAt": "2026-12-18T16:35:20.311Z"
+      "blockedAt": "2026-12-18T16:35:20.311Z",
+      "slug": "orfeu-negro"
     },
     {
       "itemId": null,
@@ -18791,7 +18767,11 @@
       "name": "Nikkei BP",
       "title": "Koseicho Taishitsu ni Naru",
       "url": null,
-      "blockedAt": "2026-12-18T16:35:39.321Z"
+      "blockedAt": "2026-12-18T16:35:39.321Z",
+      "isbns": [
+        "429620971"
+      ],
+      "slug": "koseicho-taishitsu-ni-naru"
     },
     {
       "itemId": null,
@@ -18800,7 +18780,11 @@
       "name": "Marsilio",
       "title": "Meditations on the Soul : Selected Letters of Marsilio Ficino",
       "url": null,
-      "blockedAt": "2026-12-18T16:36:02.171Z"
+      "blockedAt": "2026-12-18T16:36:02.171Z",
+      "isbns": [
+        "089281658"
+      ],
+      "slug": "meditations-on-the-soul-selected-letters-of-marsilio-ficino"
     },
     {
       "itemId": null,
@@ -18809,7 +18793,8 @@
       "name": "Horizon Press",
       "title": "Those Drinking Days: Myself and Other Writers",
       "url": null,
-      "blockedAt": "2026-12-18T16:36:48.110Z"
+      "blockedAt": "2026-12-18T16:36:48.110Z",
+      "slug": "those-drinking-days-myself-and-other-writers"
     },
     {
       "itemId": null,
@@ -18818,7 +18803,11 @@
       "name": "Historic England",
       "title": "Historic England: Bath : Unique Images from the Archives of Historic England",
       "url": null,
-      "blockedAt": "2026-12-18T16:36:54.218Z"
+      "blockedAt": "2026-12-18T16:36:54.218Z",
+      "isbns": [
+        "144567606"
+      ],
+      "slug": "historic-england-bath-unique-images-from-the-archives-of-historic-england"
     },
     {
       "itemId": "v1|900182739304|0",
@@ -18827,7 +18816,8 @@
       "name": "Alan Fletcher",
       "title": "Irish Preaching 700-1700",
       "url": "https://www.ebay.com/itm/900182739304?_skw=Alan+Fletcher&hash=itemd197128968:g:pFwAAeSwraZrJuw7",
-      "blockedAt": "2026-12-20T02:09:00.441Z"
+      "blockedAt": "2026-12-20T02:09:00.441Z",
+      "slug": "irish-preaching-700-1700"
     },
     {
       "itemId": "v1|237161395396|0",
@@ -18836,7 +18826,8 @@
       "name": "Alvin Lustig",
       "title": "Selected Poems",
       "url": "https://www.ebay.com/itm/237161395396?_skw=Alvin+Lustig&hash=item3737ebb4c4:g:emwAAeSwARRq6jif",
-      "blockedAt": "2026-12-20T02:09:00.441Z"
+      "blockedAt": "2026-12-20T02:09:00.441Z",
+      "slug": "selected-poems"
     },
     {
       "itemId": "v1|206758909604|0",
@@ -18845,7 +18836,11 @@
       "name": "Herbert Matter",
       "title": "God Matters",
       "url": "https://www.ebay.com/itm/206758909604?_skw=Herbert+Matter&hash=item3023ca96a4:g:wgAAAeSwsvVrJr8r",
-      "blockedAt": "2026-12-20T02:09:00.441Z"
+      "blockedAt": "2026-12-20T02:09:00.441Z",
+      "isbns": [
+        "082647668"
+      ],
+      "slug": "god-matters"
     },
     {
       "itemId": "v1|198877178486|0",
@@ -18854,7 +18849,8 @@
       "name": "Milton Glaser",
       "title": "Shakespeare Plays Lot of 7",
       "url": "https://www.ebay.com/itm/198877178486?_skw=Milton+Glaser&hash=item2e4e00ea76:g:u08AAeSwyStrJTqB",
-      "blockedAt": "2026-12-20T02:09:00.441Z"
+      "blockedAt": "2026-12-20T02:09:00.441Z",
+      "slug": "shakespeare-plays-lot-of-7"
     },
     {
       "itemId": "v1|318222108161|0",
@@ -18863,7 +18859,11 @@
       "name": "SuperNormal",
       "title": "Supernormal : Science, Yoga, and the Evidence for Extraordinary Psychic Abilities",
       "url": "https://www.ebay.com/itm/318222108161?_skw=SuperNormal&hash=item4a17840601:g:VBQAAeSwamJp8kFa",
-      "blockedAt": "2026-12-20T02:09:00.441Z"
+      "blockedAt": "2026-12-20T02:09:00.441Z",
+      "isbns": [
+        "030798690"
+      ],
+      "slug": "supernormal-science-yoga-and-the-evidence-for-extraordinary-psychic-abilities"
     },
     {
       "itemId": null,
@@ -18872,7 +18872,11 @@
       "name": "Ron Herron",
       "title": "Common Sense Parenting : Using Your Head As Well As Your Heart to Raise School-Aged Children",
       "url": null,
-      "blockedAt": "2026-12-20T02:26:02.644Z"
+      "blockedAt": "2026-12-20T02:26:02.644Z",
+      "isbns": [
+        "193449081"
+      ],
+      "slug": "common-sense-parenting-using-your-head-as-well-as-your-heart-to-raise-school-age"
     },
     {
       "itemId": "v1|336820088490|0",
@@ -18881,7 +18885,11 @@
       "name": "Verso",
       "title": "Red State Revolt : the Teachers' Strike Wave and Working-Class Politics",
       "url": "https://www.ebay.com/itm/336820088490?_skw=Verso&hash=item4e6c0aaeaa:g:Ul0AAeSw~DtqvI5q&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiLW2WBxtnsfV769y6q%2F1Pw9UaSOe7nnFbNZyJxH5DvvUY3PNsvr7eS17x3enDbUcbNbljnHu--eoZhbkEfGu462atj0%2FVhWF2kWl7M4loeiV4FHJzqE0DcyJYXtsDwbEu6brD9qRXj4hE%2BKDCQmYEUwgtzt%2BJA7BpGEFj01RNeZGZQUu0gIksqxGFKEI%2F0pWpTfMiP5nek4pVOUrJ%2Be6YxQVWaHN2WJIjf4Wvhj5DqdmUPejkGz0TYQPvhvHxVsGxEUPOJtVvZrHY6rJXICRPFm",
-      "blockedAt": "2026-12-20T02:26:28.728Z"
+      "blockedAt": "2026-12-20T02:26:28.728Z",
+      "isbns": [
+        "178873574"
+      ],
+      "slug": "red-state-revolt-the-teachers-strike-wave-and-working-class-politics"
     },
     {
       "itemId": null,
@@ -18890,7 +18898,11 @@
       "name": "Georg Simmel",
       "title": "Philosophy of Money",
       "url": null,
-      "blockedAt": "2026-12-20T02:26:39.543Z"
+      "blockedAt": "2026-12-20T02:26:39.543Z",
+      "isbns": [
+        "071009205"
+      ],
+      "slug": "philosophy-of-money"
     },
     {
       "itemId": null,
@@ -18899,7 +18911,11 @@
       "name": "CoBrA",
       "title": "Cobra: The First 40 Years",
       "url": null,
-      "blockedAt": "2026-12-20T02:27:20.777Z"
+      "blockedAt": "2026-12-20T02:27:20.777Z",
+      "isbns": [
+        "076032423"
+      ],
+      "slug": "cobra-the-first-40-years"
     },
     {
       "itemId": "v1|147355021320|0",
@@ -18908,7 +18924,11 @@
       "name": "Eyal Weizman",
       "title": "Hollow Land : Israel's Architecture of Occupation",
       "url": "https://www.ebay.com/itm/147355021320?_skw=Eyal+Weizman&hash=item224f0b3008:g:PesAAeSwhLBqI6Jq&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLNJIO7wDhk1PyB7lAnePSV%2BObnv%2B6TgCI8ZxXXEHMZdzD1aJsi5U%2F0v%2FozwBzaVgjQGZBgzdb%2F%2B4dVxd%2Bt0i1cf5gnGzErCNSda7LQjXBNNDF0jicu4VK%2BaTJFcUN5tH7grkHq2p2DgzOHWAkrtwr4pQ16WooiCtSlfN2H%2FDtbYaPExwboQ7PEQg8TSsnnsMWDtY9pHwf3YkbT5Q%2ByqoljZoOVW0%2FmczWTNDdIKRBaO3I8Fq0T6HsrEzQ9mOQpYbq40r2GBIOGexfWI3OuYovRto83Soq4OkPfAjPIseOAcw%3D%3D",
-      "blockedAt": "2026-12-20T02:30:19.579Z"
+      "blockedAt": "2026-12-20T02:30:19.579Z",
+      "isbns": [
+        "184467125"
+      ],
+      "slug": "hollow-land-israel-s-architecture-of-occupation"
     },
     {
       "itemId": null,
@@ -18917,7 +18937,8 @@
       "name": "Superflex",
       "title": "Superflex Curriculum 2nd Edition Kit Curriculum, Storybook, and",
       "url": null,
-      "blockedAt": "2026-12-20T02:31:18.919Z"
+      "blockedAt": "2026-12-20T02:31:18.919Z",
+      "slug": "superflex-curriculum-kit-curriculum-storybook-and"
     },
     {
       "itemId": null,
@@ -18926,7 +18947,11 @@
       "name": "Stefan Antoni",
       "title": "Muslim Family's Chair for the Pope : a True Story from Bosnia and Herzegovina",
       "url": null,
-      "blockedAt": "2026-12-20T02:44:30.087Z"
+      "blockedAt": "2026-12-20T02:44:30.087Z",
+      "isbns": [
+        "099860880"
+      ],
+      "slug": "muslim-family-s-chair-for-the-pope-a-true-story-from-bosnia-and-herzegovina"
     },
     {
       "itemId": "v1|406805681838|0",
@@ -18935,7 +18960,11 @@
       "name": "Adam Khan",
       "title": "Secret of the Himalayas",
       "url": "https://www.ebay.com/itm/406805681838?_skw=Adam+Khan&hash=item5eb78216ae:g:k94AAeSwa6JrJnOJ",
-      "blockedAt": "2026-12-20T02:44:35.325Z"
+      "blockedAt": "2026-12-20T02:44:35.325Z",
+      "isbns": [
+        "073523147"
+      ],
+      "slug": "secret-of-the-himalayas"
     },
     {
       "itemId": null,
@@ -18944,7 +18973,11 @@
       "name": "Michael Scott",
       "title": "Entertaining",
       "url": null,
-      "blockedAt": "2026-12-20T02:44:39.436Z"
+      "blockedAt": "2026-12-20T02:44:39.436Z",
+      "isbns": [
+        "051754419"
+      ],
+      "slug": "entertaining"
     },
     {
       "itemId": null,
@@ -18953,7 +18986,11 @@
       "name": "Robin Evans",
       "title": "Sun Gods in Exile: Secrets of the Dzopa of Tibet Karyl Robin-Evan",
       "url": null,
-      "blockedAt": "2026-12-20T02:44:48.911Z"
+      "blockedAt": "2026-12-20T02:44:48.911Z",
+      "isbns": [
+        "072217417"
+      ],
+      "slug": "sun-gods-in-exile-secrets-of-the-dzopa-of-tibet-karyl-robin-evan"
     },
     {
       "itemId": null,
@@ -18962,7 +18999,11 @@
       "name": "Sarah Wigglesworth",
       "title": "Smith Wigglesworth: The Power Of Faith",
       "url": null,
-      "blockedAt": "2026-12-20T02:45:12.191Z"
+      "blockedAt": "2026-12-20T02:45:12.191Z",
+      "isbns": [
+        "088368608"
+      ],
+      "slug": "smith-wigglesworth-the-power-of-faith"
     },
     {
       "itemId": null,
@@ -18971,7 +19012,11 @@
       "name": "Li Xiaodong",
       "title": "Modern Emergency Management – Jie Cao, Xiaodong Zhu, He Han, Li Zhu",
       "url": null,
-      "blockedAt": "2026-12-20T02:45:23.403Z"
+      "blockedAt": "2026-12-20T02:45:23.403Z",
+      "isbns": [
+        "981105719"
+      ],
+      "slug": "modern-emergency-management-jie-cao-xiaodong-zhu-he-han-li-zhu"
     },
     {
       "itemId": null,
@@ -18980,7 +19025,11 @@
       "name": "Pierre Koenig",
       "title": "Bolt Action: Armies of France: Third Edition",
       "url": null,
-      "blockedAt": "2026-12-20T02:45:32.861Z"
+      "blockedAt": "2026-12-20T02:45:32.861Z",
+      "isbns": [
+        "147286411"
+      ],
+      "slug": "bolt-action-armies-of-france"
     },
     {
       "itemId": null,
@@ -18989,7 +19038,8 @@
       "name": "Patterson Associates",
       "title": "The Philosophy of William Ellery Channing",
       "url": null,
-      "blockedAt": "2026-12-20T02:45:38.472Z"
+      "blockedAt": "2026-12-20T02:45:38.472Z",
+      "slug": "the-philosophy-of-william-ellery-channing"
     },
     {
       "itemId": null,
@@ -18998,7 +19048,11 @@
       "name": "Marshall Berman",
       "title": "Adventures in Marxism",
       "url": null,
-      "blockedAt": "2026-12-20T02:45:42.822Z"
+      "blockedAt": "2026-12-20T02:45:42.822Z",
+      "isbns": [
+        "185984309"
+      ],
+      "slug": "adventures-in-marxism"
     },
     {
       "itemId": "v1|840155159108|0",
@@ -19007,7 +19061,8 @@
       "name": "Anthony McCall",
       "title": "Holocaust",
       "url": "https://www.ebay.com/itm/840155159108?_skw=Anthony+McCall&hash=itemc39d265a44:g:vl4AAeSwWl9qSX5L",
-      "blockedAt": "2026-12-20T02:45:47.190Z"
+      "blockedAt": "2026-12-20T02:45:47.190Z",
+      "slug": "holocaust"
     },
     {
       "itemId": "v1|227154481674|0",
@@ -19016,7 +19071,11 @@
       "name": "Cobe",
       "title": "Stay Close Doubleday Large Print Home Library Edition Harlan Cobe",
       "url": "https://www.ebay.com/itm/227154481674?_skw=Cobe&hash=item34e376520a:g:a5gAAeSweq5pVV4u",
-      "blockedAt": "2026-12-20T02:46:07.061Z"
+      "blockedAt": "2026-12-20T02:46:07.061Z",
+      "isbns": [
+        "161793707"
+      ],
+      "slug": "stay-close-doubleday-home-library-harlan-cobe"
     },
     {
       "itemId": "v1|146319633117|0",
@@ -19025,16 +19084,21 @@
       "name": "Kuldip Singh",
       "title": "Folk Medicine of Himalaya",
       "url": "https://www.ebay.com/itm/146319633117?_skw=Kuldip+Singh&hash=item2211546add:g:~XwAAOSwMyVnfRjx&amdata=enc%3AAQAMAAAA8DjpraP0y%2FlFjxwOn%2FEnhiLeZ3sHrhmXX381zlGBt33Eswm4FVjYgYATJF9dzEdc%2BDFgsZ%2Fh%2FheiQ1HvpoOq9%2BaZUh%2FM55axWuKQI%2FaybTcshyFMXUrMQmciqYaSq2j9HgfLRpuXCo%2FqXfRxUoIeuOOFvQyLuMZTkxX7lqYCCmyCBNEmVx7Pix3djtd%2BYZVZZvu4oBjMgMDazDV9y%2BJhNR3G7OmcDOCNOOyUn4%2BaHvMoWv1K56nL1wXH3a2O3LdVJYhf7i8eOq%2BoanyK1O49SU3ad068ijiPfV6oHd5hPZ2k64Mu36vS4it8C%2FMW4y6LSg%3D%3D",
-      "blockedAt": "2026-12-20T02:46:23.222Z"
+      "blockedAt": "2026-12-20T02:46:23.222Z",
+      "slug": "folk-medicine-of-himalaya"
     },
     {
       "itemId": "v1|198575932715|0",
       "isbn": "841796345",
-      "titleKey": "humanocracia creando organizaciones tan incre bles como las personas que las componen",
+      "titleKey": "humanocracia creando organizaciones tan increibles como las personas que las componen",
       "name": "Editorial Reverté",
       "title": "Humanocracia (Humanocracy, Spanish Edition) : Creando Organizaciones Tan Increíbles Como Las Personas Que Las Componen",
       "url": "https://www.ebay.com/itm/198575932715?_skw=Editorial+Revert%C3%A9&hash=item2e3c0c452b:g:7HYAAeSwAT1rJsTg",
-      "blockedAt": "2026-12-20T02:46:48.575Z"
+      "blockedAt": "2026-12-20T02:46:48.575Z",
+      "isbns": [
+        "841796345"
+      ],
+      "slug": "humanocracia-creando-organizaciones-tan-increibles-como-las-personas-que-las-com"
     },
     {
       "itemId": "v1|266043222200|0",
@@ -19043,7 +19107,11 @@
       "name": "Sam Jacob",
       "title": "Kind Folks Finish First : the Considerate Path to Success in Business and Life",
       "url": "https://www.ebay.com/itm/266043222200?_skw=Sam+Jacob&hash=item3df16968b8:g:ujwAAeSwjh9rIgpb&amdata=enc%3AAQAMAAAA4DjpraP0y%2FlFjxwOn%2FEnhiJpM2j47YEDoaIH10HvzEKmuXCnhaIf%2FbSqPaaUl%2B0vo%2BTxLWuaZCF%2F4epFOd7egaLFEY%2Bp56C3PWsFzwwyLw3in825QnM%2Bbs7hnhUuloQoUoPglWzkF%2F2PF0uA9b7UoXweLpQjLvpzveonBvQ%2FujNSGALPEJEuphqX4%2FtqvQM0559KDi49kunD6%2B60hwfDXawstey8RojVhvul5N347OBQ06GFncOeySoLUUyxmyAbbPQzFMtuNr2%2BbJ2a2Icqj9cvtr7pYEMETSGjUbEkeOUK",
-      "blockedAt": "2026-12-20T02:47:45.180Z"
+      "blockedAt": "2026-12-20T02:47:45.180Z",
+      "isbns": [
+        "111998300"
+      ],
+      "slug": "kind-folks-finish-first-the-considerate-path-to-success-in-business-and-life"
     },
     {
       "itemId": "v1|138018531538|0",
@@ -19052,7 +19120,11 @@
       "name": "Yale University Press",
       "title": "Republic of Letters",
       "url": "https://www.ebay.com/itm/138018531538?_skw=Yale+University+Press&hash=item20228ba8d2:g:MpIAAeSwhg5rJtQu",
-      "blockedAt": "2026-12-20T02:49:23.049Z"
+      "blockedAt": "2026-12-20T02:49:23.049Z",
+      "isbns": [
+        "030022160"
+      ],
+      "slug": "republic-of-letters"
     },
     {
       "itemId": null,
@@ -19061,7 +19133,11 @@
       "name": "Casabella",
       "title": "Casabella",
       "url": null,
-      "blockedAt": "2026-12-20T02:50:11.585Z"
+      "blockedAt": "2026-12-20T02:50:11.585Z",
+      "isbns": [
+        "149108816"
+      ],
+      "slug": "casabella"
     },
     {
       "itemId": null,
@@ -19070,7 +19146,11 @@
       "name": "Public Works",
       "title": "Follow image 2 to get 20% off",
       "url": null,
-      "blockedAt": "2026-12-20T02:50:24.044Z"
+      "blockedAt": "2026-12-20T02:50:24.044Z",
+      "isbns": [
+        "899758740"
+      ],
+      "slug": "follow-image-2-to-get-20-off"
     },
     {
       "itemId": null,
@@ -19079,7 +19159,11 @@
       "name": "David Harvey",
       "title": "Spaces of Global Capitalism : a Theory of Uneven Geographical Development",
       "url": null,
-      "blockedAt": "2026-12-20T02:50:32.238Z"
+      "blockedAt": "2026-12-20T02:50:32.238Z",
+      "isbns": [
+        "184467550"
+      ],
+      "slug": "spaces-of-global-capitalism-a-theory-of-uneven-geographical-development"
     },
     {
       "itemId": null,
@@ -19088,9 +19172,11 @@
       "name": "Metabolism",
       "title": "Guide",
       "url": null,
-      "blockedAt": "2026-12-20T02:51:31.937Z"
+      "blockedAt": "2026-12-20T02:51:31.937Z",
+      "slug": "guide"
     }
   ],
+  "updatedAt": "2026-12-23T04:10:44.816Z",
   "volume": 2,
   "publishedAt": "2026-12-21T13:56:40.258Z"
 }

@@ -29,7 +29,9 @@ export type NoResultMarker = {
 export type BlockedListing = {
   itemId: string | null;
   isbn: string | null;
+  isbns?: string[];
   titleKey: string;
+  slug?: string;
   name: string;
   title: string;
   url: string | null;

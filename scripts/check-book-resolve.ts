@@ -1,4 +1,5 @@
-import { readDiscoverCache } from "../lib/discover";
+import { isBlockedBook } from "../lib/blocked";
+import { readBlocklist, readDiscoverCache } from "../lib/discover";
 import { bookHref, decodeSlug } from "../lib/book-href";
 import {
   findCachedBook,
@@ -11,9 +12,14 @@ function assert(condition: unknown, message: string): asserts condition {
 }
 
 const entries = readDiscoverCache();
+const blocklist = readBlocklist();
 assert(entries.length > 0, "discover cache should not be empty");
 
 for (const entry of entries) {
+  assert(
+    !isBlockedBook(entry, blocklist),
+    `blocked book leaked into resolve cache: ${entry.name} / ${entry.title}`,
+  );
   const found = findCachedBook(entry.slug, entry.name);
   assert(found, `cache miss for ${entry.slug} / ${entry.name}`);
   assert(
