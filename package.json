@@ -17,7 +17,8 @@
     "check:blocked": "tsx scripts/check-blocked-books.ts",
     "check:resolve": "tsx scripts/check-book-resolve.ts",
     "check:summaries": "tsx scripts/check-book-summaries.ts",
-    "check:titles": "tsx scripts/check-listing-titles.ts"
+    "check:titles": "tsx scripts/check-listing-titles.ts",
+    "check:publications": "tsx scripts/check-publication-copies.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

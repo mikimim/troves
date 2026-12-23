@@ -30,6 +30,7 @@ import {
 import { normalizeTitle, slugify } from "../lib/group.ts";
 import { listingMatchesPublication } from "../lib/publication.ts";
 import {
+  listingLooksLikeSameBook,
   listingMatchesBook,
   sortListingsByPrice,
 } from "../lib/listing-match.ts";
@@ -124,10 +125,13 @@ async function searchCopiesForBook(book) {
   const isbn10 = isbn10FromCore(book.isbn);
   const isbn13 = isbn13FromCore(book.isbn);
 
+  const sameBook = (listing) => listingLooksLikeSameBook(listing, book);
+
   if (isbn10) {
     try {
       const found = await searchArchitectureBooks("", SEARCH_LIMIT, isbn10);
-      if (found.length > 0) return found;
+      const matched = found.filter(sameBook);
+      if (matched.length > 0) return matched;
     } catch {
       // Fall through to ISBN-13 / keyword search.
     }
@@ -135,7 +139,8 @@ async function searchCopiesForBook(book) {
   if (isbn13) {
     try {
       const found = await searchArchitectureBooks("", SEARCH_LIMIT, isbn13);
-      if (found.length > 0) return found;
+      const matched = found.filter(sameBook);
+      if (matched.length > 0) return matched;
     } catch {
       // Fall through to keyword search.
     }
@@ -144,7 +149,7 @@ async function searchCopiesForBook(book) {
   const query = [book.title, book.author].filter(Boolean).join(" ").trim();
   if (!query) return [];
   const keyword = await searchArchitectureBooks(query, SEARCH_LIMIT);
-  return keyword.filter((listing) => listingMatchesBook(listing, book));
+  return keyword.filter(sameBook);
 }
 
 async function collectListingsForBook(
@@ -154,7 +159,9 @@ async function collectListingsForBook(
   { followUp },
 ) {
   const seeded = (seedListings ?? []).filter(
-    (listing) => !listingIsBlocked(listing, null, book.name, blocklist),
+    (listing) =>
+      listingLooksLikeSameBook(listing, book) &&
+      !listingIsBlocked(listing, null, book.name, blocklist),
   );
   if (!followUp) return uniqueListings(seeded);
 

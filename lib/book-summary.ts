@@ -361,7 +361,7 @@ async function generateSummary(
   if (!process.env.XAI_API_KEY?.trim()) return null;
 
   const facts = await fetchBibliographicFacts(book);
-  if (!hasEnoughBibliographicFacts(facts)) return null;
+  if (!facts || !hasEnoughBibliographicFacts(facts)) return null;
 
   const groundedFacts = formatGroundedFacts(book, facts);
   if (groundedFactsLeakMarketplaceSignals(groundedFacts, book)) return null;

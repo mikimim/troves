@@ -7,10 +7,14 @@ import {
 import {
   bibliographicMatchAgrees,
   chooseCatalogueTitle,
+  cleanSearchTitle,
   isGenericOneWordTitle,
+  isMessyAuthor,
   repairDiscoverEntryTitle,
+  searchTitleQueries,
   titlesDescribeSameBook,
 } from "../lib/listing-title";
+import { hasEnoughBibliographicFacts } from "../lib/book-sources";
 import type { DiscoverEntry } from "../lib/discover-types";
 
 function assert(condition: unknown, message: string): asserts condition {
@@ -82,6 +86,77 @@ assert(
     "Architecture Matters",
   ),
   "ordinary matching titles should still be accepted",
+);
+assert(
+  titlesDescribeSameBook("Gunter Behnisch", "Günter Behnisch"),
+  "accented and unaccented author-titles should match",
+);
+assert(
+  titlesDescribeSameBook("Ma(r)king Ground : Three Projects", "Making Ground"),
+  "optional parenthetical letters should fold into the same title",
+);
+assert(
+  bibliographicMatchAgrees(
+    {
+      title:
+        "Tall Building Artistically Reconsidered : the Search for a Skyscraper Style",
+    },
+    "The tall building artistically reconsidered",
+    "the search for a skyscraper style",
+  ),
+  "ISBN matches should keep a separately stored subtitle",
+);
+assert(
+  bibliographicMatchAgrees({ title: "I. M. Pei" }, "I.M. Pei"),
+  "short distinctive titles such as I. M. Pei should still match",
+);
+assert(
+  !titlesDescribeSameBook(
+    "Leadership: Essential Writings by Our Greatest Thinkers",
+    "Leadership",
+  ),
+  "a longer distinctive listing must not match a different one-word Leadership work",
+);
+assert(
+  !titlesDescribeSameBook("Die Lebenskunst", "Nietzsche und Die Lebenskunst"),
+  "a short listing title must not match a longer unrelated work that contains it",
+);
+assert(
+  !titlesDescribeSameBook("Die Lebenskunst", "Die kleine LebensKunst"),
+  "an extra content word such as kleine must keep Die Lebenskunst from matching a different book",
+);
+assert(
+  titlesDescribeSameBook("Paolo Portoghesi Architetto", "Portoghesi Paolo"),
+  "reordered architect-name titles should still match",
+);
+assert(
+  !bibliographicMatchAgrees(
+    {
+      title: "Nigel Coates Body Buildings and City Scapes",
+      author: "Nigel Coates",
+    },
+    "Nigel Coates",
+    null,
+    ["Jonathan Glancey"],
+  ),
+  "a weak architect-name title match must still agree with the listing author",
+);
+assert(
+  cleanSearchTitle("Ma(r)king Ground : Three Projects")
+    .toLowerCase()
+    .includes("making ground"),
+  "search titles should inline optional parenthetical letters",
+);
+assert(
+  searchTitleQueries("Stronghold A History Of Military Architecture")[0] ===
+    "Stronghold A History Of Military Architecture",
+  "cleaned Stronghold headlines should stay searchable",
+);
+assert(
+  isMessyAuthor("Hans Werner Holzwarth, Ai Weiwei") &&
+    isMessyAuthor("Unknown") &&
+    isMessyAuthor("Various Authors"),
+  "multi-author and placeholder seller authors should be treated as messy",
 );
 
 const cachedArm: DiscoverEntry = {
@@ -170,22 +245,105 @@ async function main() {
     year: null,
     isbn: null,
   });
-  if (headlineFacts?.title) {
-    assert(
-      !/military advisors in korea/i.test(headlineFacts.title),
-      "Stronghold headline lookup must not accept Military advisors in Korea",
-    );
+  assert(headlineFacts?.title, "Stronghold headline lookup should find a bibliographic record");
+  assert(
+    !/military advisors in korea/i.test(headlineFacts.title),
+    "Stronghold headline lookup must not accept Military advisors in Korea",
+  );
+  assert(
+    bibliographicMatchAgrees(
+      { title: LISTING_HEADLINE, listingTitle: LISTING_HEADLINE },
+      headlineFacts.title,
+    ),
+    `Stronghold lookup returned a different book: ${headlineFacts.title}`,
+  );
+  assert(
+    /stronghold/i.test(headlineFacts.title),
+    `Stronghold lookup should recover the Stronghold work, got ${headlineFacts.title}`,
+  );
+  assert(
+    hasEnoughBibliographicFacts(headlineFacts),
+    "Stronghold lookup should retrieve enough subjects or description to ground a summary",
+  );
+
+  const messyAuthorFacts = await fetchBibliographicFacts({
+    name: "Ai Weiwei",
+    title: "Ai Weiwei",
+    author: "Hans Werner Holzwarth, Ai Weiwei",
+    publisher: null,
+    year: null,
+    isbn: null,
+  });
+  if (messyAuthorFacts?.title) {
     assert(
       bibliographicMatchAgrees(
-        { title: LISTING_HEADLINE, listingTitle: LISTING_HEADLINE },
-        headlineFacts.title,
+        { title: "Ai Weiwei" },
+        messyAuthorFacts.title,
       ),
-      `Stronghold lookup returned a different book: ${headlineFacts.title}`,
+      `messy-author retry returned a different book: ${messyAuthorFacts.title}`,
     );
   }
 
+  const markingFacts = await fetchBibliographicFacts({
+    name: "Ada Karmi-Melamede",
+    title: "Ma(r)king Ground : Three Projects",
+    author: "Ada Karmi-Melamede",
+    publisher: "Quarto Publishing Group UK",
+    year: "2013",
+    isbn: "071123463",
+  });
+  assert(markingFacts?.title, "Ma(r)king Ground lookup should find a bibliographic record");
+  assert(
+    /making ground/i.test(markingFacts.title),
+    `Ma(r)king Ground lookup returned ${markingFacts.title}`,
+  );
+  assert(
+    hasEnoughBibliographicFacts(markingFacts),
+    "Ma(r)king Ground lookup should retrieve enough facts to ground a summary",
+  );
+
+  const huxtableFacts = await fetchBibliographicFacts({
+    name: "Ada Louise Huxtable",
+    title:
+      "Tall Building Artistically Reconsidered : the Search for a Skyscraper Style",
+    author: "Ada Louise Huxtable",
+    publisher: null,
+    year: null,
+    isbn: "039453773",
+  });
+  assert(
+    huxtableFacts?.title,
+    "Huxtable ISBN lookup should keep the separately stored subtitle",
+  );
+  assert(
+    /tall building artistically reconsidered/i.test(huxtableFacts.title),
+    `Huxtable lookup returned ${huxtableFacts.title}`,
+  );
+  assert(
+    hasEnoughBibliographicFacts(huxtableFacts),
+    "Huxtable lookup should retrieve enough facts to ground a summary",
+  );
+
+  const behnischFacts = await fetchBibliographicFacts({
+    name: "Gunter Behnisch",
+    title: "Gunter Behnisch",
+    author: "Peter Blundell-Jones",
+    publisher: null,
+    year: null,
+    isbn: "376436046",
+  });
+  assert(behnischFacts?.title, "Gunter Behnisch lookup should match Günter Behnisch");
+  assert(
+    /behnisch/i.test(behnischFacts.title),
+    `Behnisch lookup returned ${behnischFacts.title}`,
+  );
+  assert(
+    hasEnoughBibliographicFacts(behnischFacts),
+    "Behnisch lookup should retrieve enough facts to ground a summary",
+  );
+
   console.log(
-    "ok: ARM Architecture / Stronghold title repair, generic-fragment rejection, and summary invalidation",
+    "ok: ARM Architecture / Stronghold title repair, generic-fragment rejection, lookup recovery, and summary invalidation",
   );
 }
 
