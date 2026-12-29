@@ -13,15 +13,18 @@ import {
   summaryFingerprint,
   summaryHasForbiddenContent,
   summaryKey,
+  classifyBookRelevance,
   ensureBookRelevance,
   ensureBookSummary,
   formatRelevanceSignals,
+  formatHeldRelevanceSignals,
   keepSummaryReview,
   clearSummaryMemoryForTests,
   cachedRelevanceIsCurrent,
   relevanceNeedsRedo,
   RELEVANCE_CACHE_VERSION,
   RELEVANCE_SYSTEM_PROMPT,
+  RELEVANCE_TITLE_SYSTEM_PROMPT,
   SUMMARY_SYSTEM_PROMPT,
 } from "../lib/book-summary";
 import { isQueuedRelevance, readRelevanceReviewQueue } from "../lib/relevance-review";
@@ -397,7 +400,9 @@ async function main() {
   assert(
     /"relevance"/.test(SUMMARY_SYSTEM_PROMPT) &&
       /relevanceReason/.test(SUMMARY_SYSTEM_PROMPT) &&
-      /architecture, urbanism, landscape architecture/i.test(SUMMARY_SYSTEM_PROMPT) &&
+      /architecture, urbanism and cities, landscape architecture/i.test(
+        SUMMARY_SYSTEM_PROMPT,
+      ) &&
       /unrelated novels, cookbooks, self-help, sports/i.test(SUMMARY_SYSTEM_PROMPT),
     "system prompt should request relevance classification and define Troves scope",
   );
@@ -470,8 +475,19 @@ async function main() {
     "relevance signals should include the catalogue title",
   );
   assert(
+    dukeSignals.indexOf("Catalogue title:") <
+      dukeSignals.indexOf("Catalogue name, context only:"),
+    "relevance signals should present the catalogue title before the catalogue name",
+  );
+  assert(
     Boolean(duke.listingTitle) && dukeSignals.includes(duke.listingTitle ?? ""),
     "relevance signals should include the listing headline when it is stored",
+  );
+  assert(
+    Boolean(duke.author) &&
+      dukeSignals.indexOf("Listing headline:") <
+        dukeSignals.indexOf("Author metadata, may be wrong:"),
+    "relevance signals should present the listing headline before author metadata",
   );
   assert(
     !dukeSignals.includes(duke.price) && !/listing price/i.test(dukeSignals),
@@ -480,7 +496,7 @@ async function main() {
   assert(
     /name or surname alone is not evidence/i.test(RELEVANCE_SYSTEM_PROMPT) &&
       /promotional or coupon listings/i.test(RELEVANCE_SYSTEM_PROMPT) &&
-      /set relevance to uncertain when the metadata is too thin/i.test(
+      /set relevance to uncertain when the title and listing headline are too thin/i.test(
         RELEVANCE_SYSTEM_PROMPT,
       ) &&
       /mismatch must not make an in-scope book irrelevant/i.test(
@@ -493,8 +509,23 @@ async function main() {
         RELEVANCE_SYSTEM_PROMPT,
       ) &&
       /fashion design/i.test(RELEVANCE_SYSTEM_PROMPT) &&
-      /general philosophy/i.test(RELEVANCE_SYSTEM_PROMPT),
+      /general philosophy/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /typography/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /jewelry design/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /do not use uncertain merely because metadata fields conflict/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /read the catalogue title and listing headline first/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ),
     "relevance prompt should judge the book itself, reject invented facts, and hold unclear philosophy",
+  );
+  assert(
+    /title and listing headline/i.test(RELEVANCE_TITLE_SYSTEM_PROMPT) &&
+      /do not set relevance to relevant even when the listing headline names a real book/i.test(
+        RELEVANCE_TITLE_SYSTEM_PROMPT,
+      ),
+    "held-title second look should judge from title and headline and keep promotional titles held",
   );
   assert(
     /connected to the matched name/i.test(SUMMARY_SYSTEM_PROMPT) === false &&
@@ -544,9 +575,23 @@ async function main() {
     "relevance signals should include a listing headline that identifies the work",
   );
   assert(
-    /fields below may conflict/i.test(wigglesworthSignals) &&
+    /may be wrong/i.test(wigglesworthSignals) &&
+      /must not override a clear in-scope title/i.test(wigglesworthSignals) &&
       /do not invent facts/i.test(wigglesworthSignals),
-    "relevance input should tell the classifier to weigh conflicts and avoid invented facts",
+    "relevance input should treat author metadata as fallible and avoid invented facts",
+  );
+  const heldRykwertSignals = formatHeldRelevanceSignals(rykwert);
+  assert(
+    heldRykwertSignals.includes("Seduction of Place") &&
+      Boolean(rykwert.listingTitle) &&
+      heldRykwertSignals.includes(rykwert.listingTitle ?? ""),
+    "held second-look input should keep the title and listing headline",
+  );
+  assert(
+    !heldRykwertSignals.includes("Chris Ware") &&
+      !heldRykwertSignals.includes("Catalogue name") &&
+      !heldRykwertSignals.includes("Author metadata"),
+    "held second-look input should omit conflicting author and catalogue-name fields",
   );
 
   const summariesPath = path.join(process.cwd(), "data", "book-summaries.json");
@@ -725,8 +770,10 @@ async function main() {
       "filling a missing verdict should keep the current summary text",
     );
     assert(
-      grokCalls.length === 1 && grokCalls[0] === RELEVANCE_SYSTEM_PROMPT,
-      "a current summary without a verdict should be classified without regenerating the note",
+      grokCalls.length === 2 &&
+        grokCalls[0] === RELEVANCE_SYSTEM_PROMPT &&
+        grokCalls[1] === RELEVANCE_TITLE_SYSTEM_PROMPT,
+      "a held first verdict on a current summary should get one title-only second look",
     );
     assert(
       readCachedRelevance(currentNote.book)?.relevance === "uncertain",
@@ -860,6 +907,59 @@ async function main() {
     assert(
       isHeldForRelevanceReview(pendingHold),
       "a held book should stay hidden if the redo call fails",
+    );
+
+    fs.writeFileSync(
+      summariesPath,
+      JSON.stringify({ updatedAt: null, summaries: {} }, null, 2),
+    );
+    clearSummaryMemoryForTests();
+    grokCalls.length = 0;
+    setGrokCompleterForTests(async (options) => {
+      grokCalls.push(options.system);
+      if (options.system === RELEVANCE_TITLE_SYSTEM_PROMPT) {
+        return JSON.stringify({
+          relevance: "relevant",
+          relevanceReason:
+            "The catalogue title and listing headline describe a city and architecture book.",
+        });
+      }
+      return JSON.stringify({
+        relevance: "irrelevant",
+        relevanceReason:
+          "The author metadata does not match the catalogue name.",
+      });
+    });
+    const rescued = await classifyBookRelevance(rykwert);
+    assert(
+      rescued?.relevance === "relevant",
+      "a title-only second look should be able to publish a held in-scope book",
+    );
+    assert(
+      grokCalls.length === 2 &&
+        grokCalls[0] === RELEVANCE_SYSTEM_PROMPT &&
+        grokCalls[1] === RELEVANCE_TITLE_SYSTEM_PROMPT,
+      "a held first verdict should trigger exactly one title-only second look",
+    );
+
+    grokCalls.length = 0;
+    setGrokCompleterForTests(async (options) => {
+      grokCalls.push(options.system);
+      if (options.system === RELEVANCE_TITLE_SYSTEM_PROMPT) {
+        return JSON.stringify({
+          relevance: "irrelevant",
+          relevanceReason: "The catalogue title identifies the item as a novel.",
+        });
+      }
+      return JSON.stringify({
+        relevance: "irrelevant",
+        relevanceReason: "The catalogue title identifies the item as a novel.",
+      });
+    });
+    const stillHeld = await classifyBookRelevance(duke);
+    assert(
+      stillHeld?.relevance === "irrelevant",
+      "a title-only second look should keep a clearly off-topic book held",
     );
 
     setGrokCompleterForTests(async () => null);
