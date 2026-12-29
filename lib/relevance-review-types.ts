@@ -7,7 +7,7 @@ export type RelevanceReviewItem = {
   publisher: string | null;
   year: string | null;
   isbn: string | null;
-  summary: string;
+  summary: string | null;
   relevance: "irrelevant" | "uncertain";
   relevanceReason: string;
   ebayHref: string | null;

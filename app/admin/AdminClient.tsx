@@ -157,7 +157,7 @@ export function AdminClient({
     startTransition(async () => {
       const result = await keepFlaggedBook(name);
       if (!result.ok) {
-        setStatus("Keep failed — no cached summary for this book.");
+        setStatus("Keep failed — no current relevance verdict for this book.");
         return;
       }
       setQueue((current) =>
@@ -392,7 +392,7 @@ export function AdminClient({
           </summary>
           {queue.length === 0 ? (
             <p className="px-4 py-4 text-sm text-[#555] border-t border-[#E5E5E5]">
-              No books are waiting for review. After summaries are generated,
+              No books are waiting for review. After relevance is classified,
               titles flagged as irrelevant or uncertain appear here and stay
               off the public site until you Keep or Block them.
             </p>
@@ -441,7 +441,9 @@ export function AdminClient({
                     </div>
                   </div>
                   <p className="text-sm mb-2">{item.title}</p>
-                  <p className="text-sm text-[#555] mb-2">{item.summary}</p>
+                  {item.summary ? (
+                    <p className="text-sm text-[#555] mb-2">{item.summary}</p>
+                  ) : null}
                   <p className="text-xs text-[#777]">{item.relevanceReason}</p>
                 </li>
               ))}

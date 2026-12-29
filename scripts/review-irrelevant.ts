@@ -37,7 +37,7 @@ function printQueue() {
         `  View on eBay: ${item.ebayHref}${item.ebayExact ? "" : " (search fallback)"}`,
       );
     }
-    console.log(`  Summary: ${item.summary}`);
+    if (item.summary) console.log(`  Summary: ${item.summary}`);
     console.log(`  Reason: ${item.relevanceReason}`);
     console.log(
       `  Keep:  npm run review:irrelevant -- --keep=${JSON.stringify(item.name)}`,
@@ -59,7 +59,7 @@ function keepNamed(name: string) {
   const ok = keepSummaryReview(entry);
   if (!ok) {
     console.error(
-      `No cached summary for "${entry.name}". Generate summaries before reviewing.`,
+      `No current relevance verdict for "${entry.name}". Run npm run warm:summaries before reviewing.`,
     );
     process.exit(1);
   }

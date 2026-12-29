@@ -6,8 +6,10 @@ import {
 } from "../lib/discover.ts";
 import {
   cachedSummaryHasRelevance,
+  ensureBookRelevance,
   ensureBookSummary,
   pruneBlockedSummaries,
+  readCachedRelevance,
   readCachedSummary,
   readSummaryCacheStats,
   summaryKey,
@@ -42,11 +44,11 @@ async function main() {
   let skipped = 0;
 
   for (const entry of entries) {
-    if (
-      !REFRESH &&
-      readCachedSummary(entry) &&
-      cachedSummaryHasRelevance(entry)
-    ) {
+    const hasSummary = Boolean(readCachedSummary(entry));
+    const hasRelevance = cachedSummaryHasRelevance(entry);
+    // Reuse current summaries. Still retry books that have a verdict but no
+    // grounded note, and classify books that have a note but no verdict.
+    if (!REFRESH && hasSummary && hasRelevance) {
       skipped++;
       continue;
     }
@@ -56,41 +58,67 @@ async function main() {
 
   const before = readSummaryCacheStats();
   console.log(
-    `Summaries cache: ${before.count} stored. ${skipped} already current. Generating ${todo.length}${REFRESH ? " (refresh)" : ""}.`,
+    `Summaries cache: ${before.count} stored. ${skipped} already current. Processing ${todo.length}${REFRESH ? " (refresh)" : ""}.`,
   );
 
   let done = 0;
-  let added = 0;
+  let summariesWritten = 0;
+  let relevanceWritten = 0;
   let failed = 0;
+  const unclassified = [];
 
   for (let i = 0; i < todo.length; i += CONCURRENCY) {
     const batch = todo.slice(i, i + CONCURRENCY);
     const outcomes = await Promise.all(
       batch.map(async (entry) => {
-        const text = await ensureBookSummary(entry, { requireRelevance: true });
-        return { entry, text };
+        const hadSummary = Boolean(readCachedSummary(entry));
+        const hadRelevance = cachedSummaryHasRelevance(entry);
+        if (REFRESH || !hadSummary) {
+          await ensureBookSummary(entry, { requireRelevance: true });
+        } else if (!hadRelevance) {
+          await ensureBookRelevance(entry);
+        }
+        return {
+          entry,
+          hadSummary,
+          hadRelevance,
+          summary: readCachedSummary(entry),
+          relevance: readCachedRelevance(entry),
+        };
       }),
     );
     for (const outcome of outcomes) {
       done++;
-      if (outcome.text) added++;
-      else failed++;
+      if (outcome.summary && !outcome.hadSummary) summariesWritten++;
+      if (outcome.relevance && !outcome.hadRelevance) relevanceWritten++;
+      if (!outcome.relevance) {
+        failed++;
+        unclassified.push(outcome.entry);
+      }
     }
     process.stdout.write(
-      `  ${done}/${todo.length} processed · ${added} written · ${failed} failed\n`,
+      `  ${done}/${todo.length} processed · ${summariesWritten} summaries · ${relevanceWritten} verdicts · ${failed} unclassified\n`,
     );
   }
 
   const after = readSummaryCacheStats();
   const flagged = readRelevanceReviewQueue();
+  const stillUnclassified = entries.filter(
+    (entry) => !cachedSummaryHasRelevance(entry),
+  );
   console.log(
-    `\nDone. Cache holds ${after.count} summaries. ${added} generated this run, ${failed} failed, ${skipped} reused.`,
+    `\nDone. Cache holds ${after.count} records. ${summariesWritten} summaries generated this run, ${relevanceWritten} relevance verdicts written, ${failed} unclassified this run, ${skipped} reused.`,
   );
   console.log(
     `Review queue: ${flagged.length} irrelevant or uncertain book${flagged.length === 1 ? "" : "s"}. Run npm run review:irrelevant to inspect them.`,
   );
-  if (failed > 0) {
-    console.log("Failed titles will be retried on the next run.");
+  if (stillUnclassified.length > 0) {
+    console.log(
+      `${stillUnclassified.length} book${stillUnclassified.length === 1 ? "" : "s"} still have no current relevance verdict. They stay public until a later run classifies them, then retry automatically.`,
+    );
+    for (const entry of stillUnclassified) {
+      console.log(`  unclassified: ${entry.name} — ${entry.title}`);
+    }
   }
 }
 

@@ -1,17 +1,28 @@
+import fs from "node:fs";
+import path from "node:path";
 import { readDiscoverCacheUnfiltered } from "../lib/discover";
 import {
   isAcceptableSummary,
+  parseGrokRelevancePayload,
   parseGrokSummaryPayload,
   parseSummaryCacheFile,
   parseSummaryRecord,
+  readCachedRelevance,
   readCachedSummary,
   summaryFingerprint,
   summaryHasForbiddenContent,
   summaryKey,
+  ensureBookRelevance,
   ensureBookSummary,
+  formatRelevanceSignals,
+  keepSummaryReview,
+  clearSummaryMemoryForTests,
+  RELEVANCE_SYSTEM_PROMPT,
   SUMMARY_SYSTEM_PROMPT,
 } from "../lib/book-summary";
-import { isQueuedRelevance } from "../lib/relevance-review";
+import { isQueuedRelevance, readRelevanceReviewQueue } from "../lib/relevance-review";
+import { isHeldForRelevanceReview } from "../lib/public-visibility";
+import { setGrokCompleterForTests } from "../lib/xai";
 import {
   formatGroundedFacts,
   groundedFactsLeakMarketplaceSignals,
@@ -387,9 +398,312 @@ async function main() {
     "system prompt should request relevance classification and define Troves scope",
   );
 
+  const rejectedWithVerdict = JSON.stringify({
+    summary: leakedPrice,
+    relevance: "irrelevant",
+    relevanceReason:
+      "The listing is a cookbook unrelated to architecture or the matched architect.",
+  });
+  assert(
+    parseGrokSummaryPayload(rejectedWithVerdict) === null,
+    "a leaked summary should still be rejected",
+  );
+  assert(
+    parseGrokRelevancePayload(rejectedWithVerdict)?.relevance === "irrelevant",
+    "a valid relevance verdict should survive a rejected summary",
+  );
+
+  const relevanceOnly = parseSummaryRecord({
+    text: "",
+    fingerprint: "relevance-only-fingerprint",
+    generatedAt: "2026-12-29T00:00:00.000Z",
+    sources: [],
+    relevance: "uncertain",
+    relevanceReason:
+      "The catalogue metadata is too thin to tell whether this item is in scope.",
+  });
+  assert(
+    relevanceOnly?.relevance === "uncertain" && relevanceOnly.text === "",
+    "relevance-only cache records should parse without summary text",
+  );
+  assert(
+    parseSummaryRecord({
+      text: "",
+      fingerprint: "empty-without-verdict",
+      generatedAt: "2026-12-29T00:00:00.000Z",
+      sources: [],
+    }) === null,
+    "empty records without a verdict should still be rejected",
+  );
+
+  const duke = entries.find(
+    (entry) => entry.slug === "the-duke-of-brooklyn-a-novel",
+  );
+  const cookbook = entries.find(
+    (entry) => entry.slug === "tell-your-neighbor-cookbook-wmfr-1230-high-point",
+  );
+  const womenInWhite = entries.find(
+    (entry) => entry.slug === "the-women-in-white-a-novel",
+  );
+  const promo = entries.find(
+    (entry) =>
+      entry.name === "Marshall McLuhan" &&
+      entry.title === "Follow image 2 to get 40% off",
+  );
+  assert(
+    duke && cookbook && womenInWhite && promo,
+    "named off-topic and promotional examples should exist in the discover cache",
+  );
+
+  const dukeSignals = formatRelevanceSignals(duke);
+  assert(dukeSignals.includes("Forensic Architecture"), "relevance signals should include the catalogue name");
+  assert(
+    dukeSignals.includes("Collectives & Movements"),
+    "relevance signals should include the catalogue category",
+  );
+  assert(
+    dukeSignals.includes("The Duke of Brooklyn"),
+    "relevance signals should include the catalogue title",
+  );
+  assert(
+    Boolean(duke.listingTitle) && dukeSignals.includes(duke.listingTitle ?? ""),
+    "relevance signals should include the listing headline when it is stored",
+  );
+  assert(
+    !dukeSignals.includes(duke.price) && !/listing price/i.test(dukeSignals),
+    "relevance signals must not include listing prices",
+  );
+  assert(
+    /name or surname alone is not evidence/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /promotional or coupon listings/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /set relevance to uncertain when the metadata is too thin/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ),
+    "relevance prompt should reject name-only matches, catch promotions, and allow uncertainty",
+  );
+
+  const summariesPath = path.join(process.cwd(), "data", "book-summaries.json");
+  const originalSummaries = fs.readFileSync(summariesPath, "utf8");
+  const grokCalls: string[] = [];
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const url = String(input);
+    if (url.includes("openlibrary.org") || url.includes("googleapis.com")) {
+      return new Response("{}", {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    return originalFetch(input, init);
+  }) as typeof fetch;
+
+  try {
+    fs.writeFileSync(
+      summariesPath,
+      JSON.stringify({ updatedAt: null, summaries: {} }, null, 2),
+    );
+    clearSummaryMemoryForTests();
+
+    setGrokCompleterForTests(async (options) => {
+      grokCalls.push(options.system);
+      if (options.system === SUMMARY_SYSTEM_PROMPT) {
+        return JSON.stringify({
+          summary: leakedPrice,
+          relevance: "relevant",
+          relevanceReason:
+            "The retrieved sources describe an architecture monograph by the matched author.",
+        });
+      }
+      const user = options.user.toLowerCase();
+      if (user.includes("follow image 2 to get 40% off")) {
+        return JSON.stringify({
+          relevance: "irrelevant",
+          relevanceReason:
+            "The catalogue title is a promotional discount instruction rather than a book.",
+        });
+      }
+      if (user.includes("cookbook") || user.includes("a novel")) {
+        return JSON.stringify({
+          relevance: "irrelevant",
+          relevanceReason:
+            "The title is an off-topic novel or cookbook, and a shared catalogue name is not evidence of relevance.",
+        });
+      }
+      return JSON.stringify({
+        relevance: "uncertain",
+        relevanceReason:
+          "The available catalogue metadata is too thin to confirm Troves relevance.",
+      });
+    });
+
+    const dukeSummary = await ensureBookSummary(duke, { requireRelevance: true });
+    assert(dukeSummary === null, "a book without bibliographic facts should not invent a summary");
+    assert(
+      readCachedSummary(duke) === null,
+      "pages should not receive an empty or invented summary",
+    );
+    assert(
+      readCachedRelevance(duke)?.relevance === "irrelevant",
+      "the Duke of Brooklyn novel should receive a separate irrelevant verdict",
+    );
+    assert(
+      isHeldForRelevanceReview(duke),
+      "an irrelevant book without a summary should be held for review",
+    );
+
+    await ensureBookSummary(cookbook, { requireRelevance: true });
+    await ensureBookSummary(womenInWhite, { requireRelevance: true });
+    await ensureBookSummary(promo, { requireRelevance: true });
+    assert(
+      readCachedRelevance(cookbook)?.relevance === "irrelevant",
+      "the Wes Jones cookbook should be classified from title metadata",
+    );
+    assert(
+      readCachedRelevance(womenInWhite)?.relevance === "irrelevant",
+      "the Sarah Whiting novel should be classified from title metadata",
+    );
+    assert(
+      readCachedRelevance(promo)?.relevance === "irrelevant",
+      "the Marshall McLuhan promotional listing should be caught",
+    );
+
+    const queue = readRelevanceReviewQueue();
+    for (const example of [duke, cookbook, womenInWhite, promo]) {
+      const item = queue.find((entry) => entry.name === example.name);
+      assert(item, `${example.name} should appear in the admin relevance queue`);
+      assert(item.summary === null, `${example.name} should queue without an empty summary`);
+      assert(item.ebayHref, `${example.name} should link to the original eBay details page`);
+      assert(item.ebayExact, `${example.name} should use the exact eBay item URL`);
+    }
+
+    const callsAfterFirstPass = grokCalls.length;
+    await ensureBookRelevance(duke);
+    await ensureBookSummary(duke, { requireRelevance: true });
+    assert(
+      grokCalls.length === callsAfterFirstPass,
+      "a current verdict should not be classified again",
+    );
+
+    assert(keepSummaryReview(duke), "keep should work for a relevance-only record");
+    assert(
+      !isHeldForRelevanceReview(duke),
+      "a kept relevance-only book should return to the public catalogue",
+    );
+
+    const changed = { ...cookbook, title: `${cookbook.title} revised` };
+    assert(
+      readCachedRelevance(changed) === null,
+      "a verdict should go stale when the book title changes",
+    );
+    assert(
+      !isHeldForRelevanceReview(changed),
+      "a stale verdict should not keep a changed book hidden before reclassification",
+    );
+
+    const currentNote = {
+      ...relevantFixture(entries),
+    };
+    fs.writeFileSync(
+      summariesPath,
+      JSON.stringify(
+        {
+          updatedAt: "2026-12-29T00:00:00.000Z",
+          summaries: {
+            [summaryKey(currentNote.book)]: currentNote.record,
+          },
+        },
+        null,
+        2,
+      ),
+    );
+    clearSummaryMemoryForTests();
+    grokCalls.length = 0;
+    const reused = await ensureBookSummary(currentNote.book, {
+      requireRelevance: true,
+    });
+    assert(
+      reused === currentNote.record.text,
+      "a current summary should be reused",
+    );
+    assert(
+      grokCalls.length === 0,
+      "warmup should not regenerate a current summary that already has a verdict",
+    );
+
+    const summaryWithoutVerdict = {
+      ...currentNote.record,
+      relevance: undefined,
+      relevanceReason: undefined,
+    };
+    fs.writeFileSync(
+      summariesPath,
+      JSON.stringify(
+        {
+          updatedAt: "2026-12-29T00:00:00.000Z",
+          summaries: {
+            [summaryKey(currentNote.book)]: summaryWithoutVerdict,
+          },
+        },
+        null,
+        2,
+      ),
+    );
+    clearSummaryMemoryForTests();
+    grokCalls.length = 0;
+    const keptNote = await ensureBookSummary(currentNote.book, {
+      requireRelevance: true,
+    });
+    assert(
+      keptNote === currentNote.record.text,
+      "filling a missing verdict should keep the current summary text",
+    );
+    assert(
+      grokCalls.length === 1 && grokCalls[0] === RELEVANCE_SYSTEM_PROMPT,
+      "a current summary without a verdict should be classified without regenerating the note",
+    );
+    assert(
+      readCachedRelevance(currentNote.book)?.relevance === "uncertain",
+      "the separate relevance call should store a verdict on the existing summary",
+    );
+
+    setGrokCompleterForTests(async () => null);
+    const transient = {
+      ...womenInWhite,
+      slug: `${womenInWhite.slug}-transient-check`,
+      title: `${womenInWhite.title} transient`,
+    };
+    const transientVerdict = await ensureBookRelevance(transient);
+    assert(
+      transientVerdict === null,
+      "a transient Grok failure should leave the book unclassified for the next run",
+    );
+  } finally {
+    setGrokCompleterForTests(null);
+    globalThis.fetch = originalFetch;
+    fs.writeFileSync(summariesPath, originalSummaries);
+    clearSummaryMemoryForTests();
+  }
+
   console.log(
     `ok: ${entries.length} summary keys, cache reads, missing-key degradation, marketplace leak guards, and relevance parsing`,
   );
+}
+
+function relevantFixture(entries: ReturnType<typeof readDiscoverCacheUnfiltered>) {
+  const book = entries.find((entry) => entry.name === "Aaron Betsky");
+  if (!book) throw new Error("Aaron Betsky fixture should exist");
+  return {
+    book,
+    record: {
+      text: "Architecture Matters, Aaron Betsky's 2017 Thames & Hudson essay, argues that buildings shape civic life as much as they shelter it. The book remains a compact primer for readers who want criticism tied to lived cities rather than isolated monuments.",
+      fingerprint: summaryFingerprint(book),
+      generatedAt: "2026-12-23T00:00:00.000Z",
+      sources: [],
+      relevance: "relevant" as const,
+      relevanceReason:
+        "Architecture criticism by the matched theorist, grounded in the retrieved description.",
+    },
+  };
 }
 
 main().catch((error) => {

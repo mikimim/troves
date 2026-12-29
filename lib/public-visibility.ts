@@ -16,6 +16,8 @@ export function isHeldForRelevanceReview(entry: VisibilityEntry): boolean {
     year: entry.year,
     isbn: entry.isbn,
   });
+  // Unclassified books stay public until warmup writes a current verdict.
+  // That keeps a deploy from hiding hundreds of titles before classification.
   if (!record) return false;
   if (record.reviewDecision === "kept") return false;
   return record.relevance === "irrelevant" || record.relevance === "uncertain";

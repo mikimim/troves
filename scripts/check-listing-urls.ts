@@ -8,6 +8,7 @@ import {
 } from "../lib/ebay-url";
 import { listingMatchesBook } from "../lib/listing-match";
 import { resolveBookDetail } from "../lib/book-resolve";
+import { isHeldForRelevanceReview } from "../lib/public-visibility";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -118,6 +119,14 @@ for (const entry of entries) {
         !listing.url.includes("/sch/"),
         `${entry.name} listing should not link to search results`,
       );
+    }
+    if (isHeldForRelevanceReview(entry)) {
+      const resolvedHeld = resolveBookDetail(entry.slug, entry.name);
+      assert(
+        resolvedHeld.status === "missing",
+        `held book ${entry.slug} should stay off public detail pages`,
+      );
+      continue;
     }
     const resolved = resolveBookDetail(entry.slug, entry.name);
     assert(resolved.status === "ok", `detail resolve failed for ${entry.slug}`);

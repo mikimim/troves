@@ -65,6 +65,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
       listings: entry.listings,
     });
 
+    const summary = record.text.trim();
     queue.push({
       key,
       name: entry.name,
@@ -74,7 +75,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
       publisher: entry.publisher,
       year: entry.year,
       isbn: entry.isbn,
-      summary: record.text,
+      summary: summary || null,
       relevance: record.relevance,
       relevanceReason: reason,
       ebayHref: ebayLink?.href ?? null,

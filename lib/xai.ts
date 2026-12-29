@@ -2,16 +2,40 @@ const XAI_CHAT_URL = "https://api.x.ai/v1/chat/completions";
 // Fast current non-reasoning Grok model. Override with XAI_MODEL if needed.
 export const DEFAULT_XAI_MODEL = "grok-4.20-non-reasoning";
 
-export function getXaiModel(): string {
-  return process.env.XAI_MODEL?.trim() || DEFAULT_XAI_MODEL;
-}
-
-export async function completeGrok(options: {
+export type GrokCompleteOptions = {
   system: string;
   user: string;
   maxTokens: number;
   temperature?: number;
-}): Promise<string | null> {
+};
+
+type GrokCompleter = (options: GrokCompleteOptions) => Promise<string | null>;
+
+let grokCompleterForTests: GrokCompleter | null = null;
+
+export function getXaiModel(): string {
+  return process.env.XAI_MODEL?.trim() || DEFAULT_XAI_MODEL;
+}
+
+// Check scripts mock Grok here so classification can be exercised without a
+// live xAI key. Production callers leave this unset.
+export function setGrokCompleterForTests(completer: GrokCompleter | null): void {
+  grokCompleterForTests = completer;
+}
+
+export function grokCompleterIsMocked(): boolean {
+  return grokCompleterForTests !== null;
+}
+
+export function canCallGrok(): boolean {
+  return Boolean(process.env.XAI_API_KEY?.trim()) || grokCompleterIsMocked();
+}
+
+export async function completeGrok(
+  options: GrokCompleteOptions,
+): Promise<string | null> {
+  if (grokCompleterForTests) return grokCompleterForTests(options);
+
   const apiKey = process.env.XAI_API_KEY?.trim();
   if (!apiKey) return null;
 
