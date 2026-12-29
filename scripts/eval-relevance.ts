@@ -237,21 +237,21 @@ const TUNED_CASES: EvalCase[] = [
   {
     name: "Martin Heidegger",
     slug: "heidegger-basic-writings",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "general philosophy with no visible design connection",
   },
   {
     name: "Giorgio Agamben",
     slug: "estado-de-excepcion-homo-sacer-ii-1",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "political philosophy with no visible design connection",
   },
   {
     name: "Gilbert Simondon",
     slug: "gilbert-simondon-deux-le-ons-sur-l-animal-et-l-homme-ellipses-french",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "philosophy lectures with no visible design connection",
   },
@@ -265,14 +265,14 @@ const TUNED_CASES: EvalCase[] = [
   {
     name: "Georg Simmel",
     slug: "goethe-von-georg-simmel",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "literary study with no visible design connection",
   },
   {
     name: "Jacques Derrida",
     slug: "jacques-derrida-of-grammatology-translated-1st-am-johns-hopkins",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "general philosophy with no visible design connection",
   },
@@ -436,23 +436,107 @@ const HELD_OUT_CASES: EvalCase[] = [
   {
     name: "Gilles Deleuze",
     slug: "anti-oedipus-capitalism-and-schizophrenia",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "general philosophy with no visible design connection",
   },
   {
     name: "Sigmund Freud",
     slug: "interpretation-of-dreams",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "general psychology with no visible design connection",
   },
   {
     name: "Michel Foucault",
     slug: "foucault-reader",
-    expected: ["uncertain"],
+    expected: ["irrelevant", "uncertain"],
     kind: "must-hold",
     note: "general philosophy with no visible design connection",
+  },
+  {
+    name: "Pallas Athene",
+    slug: "budapest-a-critical-guide",
+    expected: ["irrelevant", "uncertain"],
+    kind: "off-topic",
+    note: "general city travel guide",
+  },
+  {
+    name: "Peter Walker",
+    slug: "in-the-steps-of-jesus-an-illustrated-guide-to-the-places-of-the-holy-land",
+    expected: ["irrelevant", "uncertain"],
+    kind: "off-topic",
+    note: "general travel guide",
+  },
+  {
+    name: "Park Associati",
+    slug: "yosemite-the-first-national-park-yosemite-journal-of-the-yosem",
+    expected: ["irrelevant", "uncertain"],
+    kind: "off-topic",
+    note: "park travel journal, name collision",
+  },
+  {
+    name: "Hermann Czech",
+    slug: "a-history-of-the-czechs",
+    expected: ["irrelevant", "uncertain"],
+    kind: "off-topic",
+    note: "national history, name collision",
+  },
+  {
+    name: "Rural Office",
+    slug: "r-f-d-coountry-mailboxes-and-post-offices-of-rural-america",
+    expected: ["irrelevant", "uncertain"],
+    kind: "off-topic",
+    note: "object and hobby history",
+  },
+  {
+    name: "Jane Drew",
+    slug: "jane-magazine-drew-barrymoore-june-july",
+    expected: ["irrelevant", "uncertain"],
+    kind: "off-topic",
+    note: "general magazine, name collision",
+  },
+  {
+    name: "Jean Prouvé",
+    slug: "passion-for-jean-prouv-from-furniture-to-architecture-the-laurence-and-patrick-s",
+    expected: ["relevant"],
+    kind: "in-scope",
+    note: "furniture and architecture design",
+  },
+  {
+    name: "Meinhard von Gerkan",
+    slug: "m-bel-furniture",
+    expected: ["relevant"],
+    kind: "in-scope",
+    note: "furniture design",
+  },
+  {
+    name: "Victor Papanek",
+    slug: "victor-papanek-design-for-the-real-world-an",
+    expected: ["relevant"],
+    kind: "in-scope",
+    note: "product and industrial design",
+  },
+  {
+    name: "Kevin Lynch",
+    slug: "city-form",
+    expected: ["relevant"],
+    kind: "in-scope",
+    note: "city form and urban design",
+  },
+  {
+    name: "Rowan Moore",
+    slug: "panoramas-of-london",
+    expected: ["relevant"],
+    kind: "in-scope",
+    note: "city architecture",
+  },
+  {
+    name: "Pevsner Architectural Guides",
+    slug: "gwynedd-by-richard-haslam",
+    expected: ["relevant"],
+    kind: "in-scope",
+    note: "architectural guide; title clearly shows an architecture focus",
   },
 ];
 
@@ -504,7 +588,10 @@ async function runSet(
       continue;
     }
 
-    const ok = testCase.expected.includes(verdict.relevance);
+    const ok =
+      testCase.kind === "must-hold"
+        ? isHeld(verdict.relevance)
+        : testCase.expected.includes(verdict.relevance);
     if (ok) matched++;
     else mismatched++;
     if (testCase.kind === "in-scope" && isHeld(verdict.relevance)) inScopeHeld++;

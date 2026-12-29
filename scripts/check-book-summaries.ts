@@ -465,10 +465,11 @@ async function main() {
   );
 
   const dukeSignals = formatRelevanceSignals(duke);
-  assert(dukeSignals.includes("Forensic Architecture"), "relevance signals should include the catalogue name");
   assert(
-    dukeSignals.includes("Collectives & Movements"),
-    "relevance signals should include the catalogue category",
+    !dukeSignals.includes("Catalogue name") &&
+      !dukeSignals.includes("Catalogue category") &&
+      !dukeSignals.includes("Collectives & Movements"),
+    "relevance signals should not send catalogue name or category as content evidence",
   );
   assert(
     dukeSignals.includes("The Duke of Brooklyn"),
@@ -476,8 +477,8 @@ async function main() {
   );
   assert(
     dukeSignals.indexOf("Catalogue title:") <
-      dukeSignals.indexOf("Catalogue name, context only:"),
-    "relevance signals should present the catalogue title before the catalogue name",
+      dukeSignals.indexOf("Author metadata, may be wrong:"),
+    "relevance signals should present the catalogue title before author metadata",
   );
   assert(
     Boolean(duke.listingTitle) && dukeSignals.includes(duke.listingTitle ?? ""),
@@ -516,6 +517,13 @@ async function main() {
         RELEVANCE_SYSTEM_PROMPT,
       ) &&
       /read the catalogue title and listing headline first/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /mainly about its design/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /general travel guides and magazines are off-topic/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /do not use a catalogue name or category as evidence/i.test(
         RELEVANCE_SYSTEM_PROMPT,
       ),
     "relevance prompt should judge the book itself, reject invented facts, and hold unclear philosophy",
@@ -579,6 +587,19 @@ async function main() {
       /must not override a clear in-scope title/i.test(wigglesworthSignals) &&
       /do not invent facts/i.test(wigglesworthSignals),
     "relevance input should treat author metadata as fallible and avoid invented facts",
+  );
+  const algarve = entries.find(
+    (entry) =>
+      entry.slug ===
+      "algarve-merian-heft-2-21-jahrgang-lino-raul-luis-forjaz-trigueiros-h",
+  );
+  assert(algarve, "the travel-magazine example should exist in the discover cache");
+  const algarveSignals = formatRelevanceSignals(algarve);
+  assert(
+    algarveSignals.includes(algarve.title) &&
+      !algarveSignals.includes("Catalogue name") &&
+      /personal name inside the title or headline/i.test(algarveSignals),
+    "a travel listing that embeds a catalogue name should not send that name as a separate content field",
   );
   const heldRykwertSignals = formatHeldRelevanceSignals(rykwert);
   assert(
