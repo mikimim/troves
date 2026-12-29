@@ -27,6 +27,9 @@ export type SummaryRecord = {
   sources: BookSourceRecord[];
   relevance?: BookRelevance;
   relevanceReason?: string;
+  // Missing on legacy summary verdicts and on the first title/listing
+  // classifier. "2" marks a verdict from the book-itself relevance rules.
+  relevanceVersion?: string;
   reviewDecision?: SummaryReviewDecision;
   reviewedAt?: string;
 };
@@ -50,14 +53,17 @@ export type ParsedGrokSummary = {
 const CACHE_PATH = path.join(process.cwd(), "data", "book-summaries.json");
 // Bump when prompt, payload, or acceptance rules change so cached notes regenerate.
 export const SUMMARY_CACHE_VERSION = "4";
+// Bump when the title/listing relevance rules change. Old relevance-only
+// verdicts are redone once; grounded summaries are left in place.
+export const RELEVANCE_CACHE_VERSION = "2";
 export const SUMMARY_SYSTEM_PROMPT =
-  "You write notes for a curated second-hand architecture and design bookshop. Alongside each note, judge whether the book belongs in Troves. Respond with a single JSON object and no other text, using the keys \"summary\", \"relevance\", and \"relevanceReason\". The summary value must be exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. Ground every claim ONLY in the retrieved bibliographic sources and verified book metadata provided by the user. Do not add facts from general knowledge, and do not write a generic encyclopedia blurb. Talk about the book or work itself: what it is about and why it matters, using only the retrieved description and subjects. Add a brief collectibility note only when it is tied to verified edition or publisher facts, such as original publication year, publisher, or notable early printings, and frame those facts as being about the work or its editions in general. Never claim that any copy currently for sale is a first edition, a specific printing, or a particular edition. Never mention prices, currencies, listing amounts, or that a book is currently listed or for sale. Never mention internal shop category names, catalogue placement, or phrases such as listed under or in the current catalogue. Vary sentence openings and rhythm from book to book; do not reuse a stock formula such as \"It matters to architects and designers for\". Never invent print runs, edition sizes, scarcity, or rarity. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If the retrieved sources are not reliable enough to support a factual summary, set summary to UNKNOWN. Troves scope is architecture, urbanism, landscape architecture, interior design, industrial design, graphic design, product design, architectural history, theory, and criticism, spatial, light, and environmental art such as James Turrell or Olafur Eliasson, photography of architecture and built environments, and monographs or exhibition catalogues for the matched architect, designer, artist, or design publisher named in the sources. Artist books and exhibition catalogues about that matched person's practice are in scope. Set relevance to relevant when the book is clearly in that scope and connected to the matched name. Set relevance to irrelevant when the book is clearly off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, a different person who shares a name or surname with the matched architect or designer, or an off-topic book that only matched a publisher name. Set relevance to uncertain when the sources are too thin or the connection is plausible but unclear. Do not mark a true Troves architecture or design book as irrelevant merely because the title is unusual. relevanceReason must be one short factual sentence explaining the judgment, especially when relevance is irrelevant or uncertain.";
+  "You write notes for a curated second-hand architecture and design bookshop. Alongside each note, judge whether the book belongs in Troves. Respond with a single JSON object and no other text, using the keys \"summary\", \"relevance\", and \"relevanceReason\". The summary value must be exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. Ground every claim ONLY in the retrieved bibliographic sources and verified book metadata provided by the user. Do not add facts from general knowledge, and do not write a generic encyclopedia blurb. Talk about the book or work itself: what it is about and why it matters, using only the retrieved description and subjects. Add a brief collectibility note only when it is tied to verified edition or publisher facts, such as original publication year, publisher, or notable early printings, and frame those facts as being about the work or its editions in general. Never claim that any copy currently for sale is a first edition, a specific printing, or a particular edition. Never mention prices, currencies, listing amounts, or that a book is currently listed or for sale. Never mention internal shop category names, catalogue placement, or phrases such as listed under or in the current catalogue. Vary sentence openings and rhythm from book to book; do not reuse a stock formula such as \"It matters to architects and designers for\". Never invent print runs, edition sizes, scarcity, or rarity. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If the retrieved sources are not reliable enough to support a factual summary, set summary to UNKNOWN. Troves scope is architecture, urbanism, landscape architecture, interior design, industrial design, graphic design, product design, fashion design, architectural history, theory, and criticism, spatial, light, and environmental art such as James Turrell or Olafur Eliasson, photography of architecture and built environments, and monographs or exhibition catalogues about architecture, design, artists, or designers. Artist books and exhibition catalogues about an artist's or designer's practice are in scope even when the catalogue name is a publisher, editor, or another person. Judge whether the book itself is about architecture, design, art, or artists. The associated catalogue name is context only: a mismatch must not make an in-scope book irrelevant, and a match must not make an off-topic book relevant. Weigh title, listing headline, author, publisher, description, and subjects together rather than trusting one conflicting field. Set relevance to relevant when the supplied evidence clearly shows the book itself is in that scope. Set relevance to irrelevant when the supplied evidence clearly shows the item is off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, blank journals, calendars, travel magazines, theology, law, promotional or coupon listings, and other non-book listings. A shared personal name is not enough to make an off-topic book relevant. Set relevance to uncertain when the sources are too thin, fields conflict, or the connection is plausible but unclear. General philosophy, political theory, or social theory with no visible architecture, design, or art connection is uncertain. Do not mark a true Troves architecture or design book as irrelevant merely because the title is unusual or the catalogue name differs. relevanceReason must be one short factual sentence that relies only on the supplied evidence, especially when relevance is irrelevant or uncertain. Do not invent plot, genre, authorship, or subject facts that are not in the sources.";
 
 // Separate from SUMMARY_SYSTEM_PROMPT: this call never writes a summary.
 // Catalogue name and category are classification signals only. A shared name
 // is not evidence that the book belongs in Troves.
 export const RELEVANCE_SYSTEM_PROMPT =
-  "You judge whether a catalogue item belongs in Troves, a curated second-hand architecture and design bookshop. Respond with a single JSON object and no other text, using the keys \"relevance\" and \"relevanceReason\". Do not write a summary. Troves scope is architecture, urbanism, landscape architecture, interior design, industrial design, graphic design, product design, architectural history, theory, and criticism, spatial, light, and environmental art such as James Turrell or Olafur Eliasson, photography of architecture and built environments, and monographs or exhibition catalogues for the matched architect, designer, artist, or design publisher. Artist books and exhibition catalogues about that matched person's practice are in scope. Use the catalogue title, listing headline, author, publisher, year, ISBN, catalogue name, and catalogue category. A match on the catalogue name or surname alone is not evidence of relevance: different people and products can share a name. Set relevance to relevant only when the available metadata clearly shows an in-scope architecture, design, or art book connected to the matched name or publisher. Set relevance to irrelevant when the item is clearly off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, a different person who shares a name or surname, an off-topic book that only matched a publisher name, promotional or coupon listings, discount instructions such as follow-image or percent-off titles, and other non-book listings. Set relevance to uncertain when the metadata is too thin, the connection is plausible but unclear, or a promotional catalogue title still has a listing headline that might describe a real in-scope book. Do not mark a true Troves architecture or design book as irrelevant merely because the title is unusual. relevanceReason must be one short factual sentence explaining the judgment, especially when relevance is irrelevant or uncertain.";
+  "You judge whether a catalogue item belongs in Troves, a curated second-hand architecture and design bookshop. Respond with a single JSON object and no other text, using the keys \"relevance\" and \"relevanceReason\". Do not write a summary. Troves scope is architecture, urbanism, landscape architecture, interior design, industrial design, graphic design, product design, fashion design, architectural history, theory, and criticism, spatial, light, and environmental art such as James Turrell or Olafur Eliasson, photography of architecture and built environments, and monographs, journals, or exhibition catalogues about architecture, design, artists, or designers. Artist books and exhibition catalogues about an artist's or designer's practice are in scope even when the catalogue name is a publisher, editor, or another person. Judge whether the book itself is about architecture, design, art, or artists. The catalogue name and category are context only: a mismatch must not make an in-scope book irrelevant, and a match must not make an off-topic book relevant. Use the catalogue title, listing headline, author, publisher, year, ISBN, catalogue name, and catalogue category. Those fields can conflict; weigh them together and do not trust one bad field over clearer title or listing-headline evidence. A match on the catalogue name or surname alone is not evidence of relevance: different people and products can share a name. Set relevance to relevant when the supplied metadata clearly shows the book itself is in Troves scope. Set relevance to irrelevant when the supplied metadata clearly shows the item is off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, blank journals, calendars, travel magazines, theology, law, promotional or coupon listings, discount instructions such as follow-image or percent-off titles, and other non-book listings. Set relevance to uncertain when the metadata is too thin, fields conflict, the connection is plausible but unclear, or a promotional catalogue title still has a listing headline that might describe a real in-scope book. General philosophy, political theory, or social theory with no visible architecture, design, or art connection is uncertain. Do not mark a true Troves architecture or design book as irrelevant merely because the title is unusual or the catalogue name differs. relevanceReason must be one short factual sentence that relies only on the supplied metadata, especially when relevance is irrelevant or uncertain. Do not invent plot, genre, authorship, or subject facts that are not in the supplied fields.";
 
 const DISTINCTIVE_INTERNAL_CATEGORIES = [
   "Theorists, Critics & Historians",
@@ -169,6 +175,9 @@ export function parseSummaryRecord(raw: unknown): SummaryRecord | null {
   if (relevanceReason) {
     parsed.relevanceReason = relevanceReason;
   }
+  if (typeof record.relevanceVersion === "string" && record.relevanceVersion.trim()) {
+    parsed.relevanceVersion = record.relevanceVersion.trim();
+  }
   if (record.reviewDecision === "kept") {
     parsed.reviewDecision = "kept";
   }
@@ -262,6 +271,9 @@ export function formatRelevanceSignals(book: BookSummaryInput): string {
   const listingTitle = book.listingTitle?.trim() || null;
   const lines = [
     "Classify this catalogue item for Troves. Do not write a summary.",
+    "Judge the book itself. Catalogue name and category are context only.",
+    "Fields below may conflict. Weigh title, listing headline, author, and publisher together.",
+    "Do not invent facts that are not listed here.",
     `Catalogue name: ${book.name}`,
     book.category?.trim() ? `Catalogue category: ${book.category.trim()}` : null,
     `Catalogue title: ${book.title}`,
@@ -272,6 +284,24 @@ export function formatRelevanceSignals(book: BookSummaryInput): string {
     book.isbn ? `ISBN: ${book.isbn}` : null,
   ];
   return lines.filter((line) => line !== null).join("\n");
+}
+
+function recordHasRelevance(record: SummaryRecord | null): boolean {
+  return Boolean(
+    record &&
+      isBookRelevance(record.relevance) &&
+      typeof record.relevanceReason === "string" &&
+      record.relevanceReason.trim(),
+  );
+}
+
+// First-branch title/listing verdicts were stored as relevance-only records
+// with no relevanceVersion. Grounded-summary verdicts keep their notes and
+// are not redone by this check.
+export function relevanceNeedsRedo(record: SummaryRecord | null): boolean {
+  if (!recordHasRelevance(record) || !record) return false;
+  if (record.relevanceVersion === RELEVANCE_CACHE_VERSION) return false;
+  return !record.text.trim();
 }
 
 function readSummaryCache(): SummaryCacheFile {
@@ -380,6 +410,7 @@ function persistRelevanceVerdict(
         sources: current?.sources ?? [],
         relevance: verdict.relevance,
         relevanceReason: verdict.relevanceReason,
+        relevanceVersion: RELEVANCE_CACHE_VERSION,
         reviewDecision: current?.reviewDecision,
         reviewedAt: current?.reviewedAt,
       };
@@ -418,13 +449,12 @@ export function readCachedSummary(book: BookSummaryInput): string | null {
 }
 
 export function cachedSummaryHasRelevance(book: BookSummaryInput): boolean {
+  return recordHasRelevance(matchingRecord(book));
+}
+
+export function cachedRelevanceIsCurrent(book: BookSummaryInput): boolean {
   const record = matchingRecord(book);
-  return Boolean(
-    record &&
-      isBookRelevance(record.relevance) &&
-      typeof record.relevanceReason === "string" &&
-      record.relevanceReason.trim(),
-  );
+  return recordHasRelevance(record) && !relevanceNeedsRedo(record);
 }
 
 export function readCachedRelevance(
@@ -480,6 +510,9 @@ async function generateSummary(
     user: [
       "Write a summary of the book or work itself and judge whether it belongs in Troves, using only these sources.",
       "Return a single JSON object with keys summary, relevance, and relevanceReason.",
+      "Judge whether the book itself is about architecture, design, art, or artists.",
+      "The associated catalogue name is context only. A mismatch is not proof the book is off-topic.",
+      "Do not invent facts that are not in the supplied sources.",
       "Do not mention prices, shop categories, catalogue placement, or whether any copy is for sale.",
       "Do not identify any currently listed copy as a first edition or specific printing.",
       "Use natural, varied phrasing in the summary.",
@@ -504,7 +537,7 @@ async function generateSummary(
   };
 }
 
-async function classifyRelevance(
+export async function classifyBookRelevance(
   book: BookSummaryInput,
 ): Promise<RelevanceVerdict | null> {
   if (!canCallGrok()) return null;
@@ -512,10 +545,12 @@ async function classifyRelevance(
   const text = await completeGrok({
     system: RELEVANCE_SYSTEM_PROMPT,
     user: [
-      "Judge whether this item belongs in Troves using only the catalogue metadata below.",
+      "Judge whether this book itself belongs in Troves using only the catalogue metadata below.",
       "Return a single JSON object with keys relevance and relevanceReason.",
-      "A shared catalogue name or surname is not evidence of relevance.",
-      "If the metadata is insufficient, set relevance to uncertain.",
+      "A catalogue-name mismatch is not proof that an in-scope book is off-topic.",
+      "A catalogue-name match is not proof that an off-topic book is relevant.",
+      "If the metadata is insufficient or conflicting, set relevance to uncertain.",
+      "Do not invent facts that are not in the supplied fields.",
       formatRelevanceSignals(book),
     ].join("\n"),
     maxTokens: 220,
@@ -528,7 +563,7 @@ export async function ensureBookRelevance(
   book: BookSummaryInput,
 ): Promise<RelevanceVerdict | null> {
   const cached = readCachedRelevance(book);
-  if (cached) return cached;
+  if (cached && cachedRelevanceIsCurrent(book)) return cached;
 
   const key = summaryKey(book);
   const fingerprint = summaryFingerprint(book);
@@ -541,7 +576,7 @@ export async function ensureBookRelevance(
 
   const task = (async () => {
     if (!canCallGrok()) return readCachedSummary(book);
-    const verdict = await classifyRelevance(book);
+    const verdict = await classifyBookRelevance(book);
     if (!verdict) return readCachedSummary(book);
     persistRelevanceVerdict(book, verdict);
     await writeChain;
@@ -563,7 +598,7 @@ export async function ensureBookSummary(
 ): Promise<string | null> {
   const cached = readCachedSummary(book);
   const requireRelevance = options?.requireRelevance === true;
-  if (cached && (!requireRelevance || cachedSummaryHasRelevance(book))) {
+  if (cached && (!requireRelevance || cachedRelevanceIsCurrent(book))) {
     return cached;
   }
 
@@ -580,7 +615,7 @@ export async function ensureBookSummary(
     if (cached && !requireRelevance) return cached;
     if (cached && !canCallGrok()) return cached;
     if (cached && requireRelevance) {
-      if (!cachedSummaryHasRelevance(book)) {
+      if (!cachedRelevanceIsCurrent(book)) {
         await ensureBookRelevance(book);
       }
       return cached;
@@ -596,6 +631,10 @@ export async function ensureBookSummary(
         sources: generated.sources,
         relevance: generated.relevance ?? undefined,
         relevanceReason: generated.relevanceReason ?? undefined,
+        relevanceVersion:
+          generated.relevance && generated.relevanceReason
+            ? RELEVANCE_CACHE_VERSION
+            : undefined,
       });
       await writeChain;
     } else if (generated?.relevance && generated.relevanceReason) {
@@ -606,7 +645,7 @@ export async function ensureBookSummary(
       await writeChain;
     }
 
-    if (requireRelevance && !cachedSummaryHasRelevance(book)) {
+    if (requireRelevance && !cachedRelevanceIsCurrent(book)) {
       await ensureBookRelevance(book);
     }
     return readCachedSummary(book) ?? cached;

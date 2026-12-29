@@ -47,8 +47,8 @@ jobs:
             echo "XAI_API_KEY is not set; skipping book summaries"
             exit 0
           fi
-          # Reuses current summaries, fills missing relevance verdicts, and
-          # does not call eBay. Unclassified books are listed in the job log.
+          # Reuses current summaries, fills missing relevance verdicts, redoes
+          # first-pass title/listing verdicts once, and does not call eBay.
           npx tsx scripts/warm-summaries.mjs
 
       - name: Commit cache if changed

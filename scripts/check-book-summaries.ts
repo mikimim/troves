@@ -9,6 +9,7 @@ import {
   parseSummaryRecord,
   readCachedRelevance,
   readCachedSummary,
+  readCachedSummaryRecord,
   summaryFingerprint,
   summaryHasForbiddenContent,
   summaryKey,
@@ -17,6 +18,9 @@ import {
   formatRelevanceSignals,
   keepSummaryReview,
   clearSummaryMemoryForTests,
+  cachedRelevanceIsCurrent,
+  relevanceNeedsRedo,
+  RELEVANCE_CACHE_VERSION,
   RELEVANCE_SYSTEM_PROMPT,
   SUMMARY_SYSTEM_PROMPT,
 } from "../lib/book-summary";
@@ -478,8 +482,71 @@ async function main() {
       /promotional or coupon listings/i.test(RELEVANCE_SYSTEM_PROMPT) &&
       /set relevance to uncertain when the metadata is too thin/i.test(
         RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /mismatch must not make an in-scope book irrelevant/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /match must not make an off-topic book relevant/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /do not invent plot, genre, authorship, or subject facts/i.test(
+        RELEVANCE_SYSTEM_PROMPT,
+      ) &&
+      /fashion design/i.test(RELEVANCE_SYSTEM_PROMPT) &&
+      /general philosophy/i.test(RELEVANCE_SYSTEM_PROMPT),
+    "relevance prompt should judge the book itself, reject invented facts, and hold unclear philosophy",
+  );
+  assert(
+    /connected to the matched name/i.test(SUMMARY_SYSTEM_PROMPT) === false &&
+      /mismatch must not make an in-scope book irrelevant/i.test(
+        SUMMARY_SYSTEM_PROMPT,
+      ) &&
+      /do not invent plot, genre, authorship, or subject facts/i.test(
+        SUMMARY_SYSTEM_PROMPT,
       ),
-    "relevance prompt should reject name-only matches, catch promotions, and allow uncertainty",
+    "summary relevance rules should use the same book-itself judgment",
+  );
+
+  const wigglesworth = entries.find(
+    (entry) => entry.slug === "the-everyday-and-architecture",
+  );
+  const rykwert = entries.find(
+    (entry) =>
+      entry.slug ===
+      "seduction-of-place-the-city-in-the-twenty-first-century-and-beyond",
+  );
+  const spaceDrawing = entries.find((entry) => entry.slug === "space-drawing");
+  assert(
+    wigglesworth && rykwert && spaceDrawing,
+    "conflicting-signal examples should exist in the discover cache",
+  );
+  const wigglesworthSignals = formatRelevanceSignals(wigglesworth);
+  assert(
+    wigglesworthSignals.includes("The Everyday and Architecture") &&
+      wigglesworthSignals.includes("Smith Wigglesworth") &&
+      Boolean(wigglesworth.listingTitle) &&
+      wigglesworthSignals.includes(wigglesworth.listingTitle ?? ""),
+    "relevance signals should keep conflicting title, author, and listing headline fields",
+  );
+  const rykwertSignals = formatRelevanceSignals(rykwert);
+  assert(
+    rykwertSignals.includes("Seduction of Place") &&
+      rykwertSignals.includes("Chris Ware") &&
+      Boolean(rykwert.listingTitle) &&
+      rykwertSignals.includes(rykwert.listingTitle ?? ""),
+    "relevance signals should keep a conflicting author beside the catalogue title",
+  );
+  const drawingSignals = formatRelevanceSignals(spaceDrawing);
+  assert(
+    drawingSignals.includes("SPACE DRAWING") &&
+      Boolean(spaceDrawing.listingTitle) &&
+      drawingSignals.includes(spaceDrawing.listingTitle ?? ""),
+    "relevance signals should include a listing headline that identifies the work",
+  );
+  assert(
+    /fields below may conflict/i.test(wigglesworthSignals) &&
+      /do not invent facts/i.test(wigglesworthSignals),
+    "relevance input should tell the classifier to weigh conflicts and avoid invented facts",
   );
 
   const summariesPath = path.join(process.cwd(), "data", "book-summaries.json");
@@ -664,6 +731,135 @@ async function main() {
     assert(
       readCachedRelevance(currentNote.book)?.relevance === "uncertain",
       "the separate relevance call should store a verdict on the existing summary",
+    );
+
+    const redoBook = wigglesworth;
+    fs.writeFileSync(
+      summariesPath,
+      JSON.stringify(
+        {
+          updatedAt: "2026-12-29T00:00:00.000Z",
+          summaries: {
+            [summaryKey(redoBook)]: {
+              text: "",
+              fingerprint: summaryFingerprint(redoBook),
+              generatedAt: "2026-12-29T18:00:00.000Z",
+              sources: [],
+              relevance: "irrelevant",
+              relevanceReason:
+                "Author metadata does not match the catalogue name, so the book was treated as off-topic.",
+              reviewDecision: "kept",
+              reviewedAt: "2026-12-29T18:05:00.000Z",
+            },
+            [summaryKey(cookbook)]: {
+              text: "",
+              fingerprint: summaryFingerprint(cookbook),
+              generatedAt: "2026-12-29T18:00:00.000Z",
+              sources: [],
+              relevance: "irrelevant",
+              relevanceReason:
+                "Cookbook title with a shared catalogue name, held by the first title listing check.",
+            },
+            [summaryKey(currentNote.book)]: currentNote.record,
+          },
+        },
+        null,
+        2,
+      ),
+    );
+    clearSummaryMemoryForTests();
+    assert(
+      relevanceNeedsRedo(readCachedSummaryRecord(redoBook)),
+      "a first-branch relevance-only verdict should need one redo",
+    );
+    assert(
+      !cachedRelevanceIsCurrent(redoBook),
+      "an old title/listing verdict should not count as current",
+    );
+    assert(
+      isHeldForRelevanceReview(cookbook),
+      "a held title/listing verdict should stay hidden while the redo is pending",
+    );
+    assert(
+      !isHeldForRelevanceReview(redoBook),
+      "a Keep decision should still publish a book while its verdict awaits redo",
+    );
+    assert(
+      !relevanceNeedsRedo(readCachedSummaryRecord(currentNote.book)),
+      "a grounded summary verdict should not be redone by the title/listing pass",
+    );
+
+    grokCalls.length = 0;
+    setGrokCompleterForTests(async (options) => {
+      grokCalls.push(options.system);
+      return JSON.stringify({
+        relevance: "relevant",
+        relevanceReason:
+          "The catalogue title and listing headline describe an architecture book.",
+      });
+    });
+    const redone = await ensureBookRelevance(redoBook);
+    assert(redone?.relevance === "relevant", "the redo should store the new verdict");
+    assert(
+      grokCalls.length === 1 && grokCalls[0] === RELEVANCE_SYSTEM_PROMPT,
+      "the redo should classify once with the book-itself prompt",
+    );
+    const redoneRecord = readCachedSummaryRecord(redoBook);
+    assert(
+      redoneRecord?.relevanceVersion === RELEVANCE_CACHE_VERSION,
+      "the redo should stamp the current relevance version",
+    );
+    assert(
+      redoneRecord?.reviewDecision === "kept",
+      "the redo should preserve an existing Keep decision",
+    );
+    assert(
+      readCachedSummary(currentNote.book) === currentNote.record.text,
+      "redoing title/listing verdicts should not wipe a grounded summary",
+    );
+
+    grokCalls.length = 0;
+    await ensureBookRelevance(redoBook);
+    await ensureBookSummary(redoBook, { requireRelevance: true });
+    assert(
+      grokCalls.length === 0,
+      "a redone title/listing verdict should not be classified again",
+    );
+
+    setGrokCompleterForTests(async () => null);
+    const pendingHold = {
+      ...cookbook,
+    };
+    fs.writeFileSync(
+      summariesPath,
+      JSON.stringify(
+        {
+          updatedAt: "2026-12-29T00:00:00.000Z",
+          summaries: {
+            [summaryKey(pendingHold)]: {
+              text: "",
+              fingerprint: summaryFingerprint(pendingHold),
+              generatedAt: "2026-12-29T18:00:00.000Z",
+              sources: [],
+              relevance: "irrelevant",
+              relevanceReason:
+                "Cookbook title with a shared catalogue name, held by the first title listing check.",
+            },
+          },
+        },
+        null,
+        2,
+      ),
+    );
+    clearSummaryMemoryForTests();
+    const failedRedo = await ensureBookRelevance(pendingHold);
+    assert(
+      failedRedo?.relevance === "irrelevant",
+      "a failed redo should keep the previous held verdict",
+    );
+    assert(
+      isHeldForRelevanceReview(pendingHold),
+      "a held book should stay hidden if the redo call fails",
     );
 
     setGrokCompleterForTests(async () => null);
