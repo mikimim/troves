@@ -1,4 +1,5 @@
-import { readDiscoverCacheUnfiltered } from "./discover";
+import { filterBlockedBooks } from "./blocked";
+import { readBlocklist, readDiscoverCacheUnfiltered } from "./discover";
 import { ebayLinkForEntry } from "./ebay-url";
 import {
   isBookRelevance,
@@ -42,11 +43,17 @@ export function isQueuedRelevance(
   return relevance === "irrelevant" || relevance === "uncertain";
 }
 
+function reviewableEntries() {
+  // Held books stay in the admin catalogue, but a blocked book must not
+  // reappear in review. Use the same ISBN-or-title matching as the public site.
+  return filterBlockedBooks(readDiscoverCacheUnfiltered(), readBlocklist());
+}
+
 export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
   const records = readAllSummaryRecords();
   const queue: RelevanceReviewItem[] = [];
 
-  for (const entry of readDiscoverCacheUnfiltered()) {
+  for (const entry of reviewableEntries()) {
     const book = asSummaryInput(entry);
     const key = summaryKey(book);
     const record = records[key];
@@ -65,6 +72,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
       listings: entry.listings,
     });
 
+    const summary = record.text.trim();
     queue.push({
       key,
       name: entry.name,
@@ -74,7 +82,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
       publisher: entry.publisher,
       year: entry.year,
       isbn: entry.isbn,
-      summary: record.text,
+      summary: summary || null,
       relevance: record.relevance,
       relevanceReason: reason,
       ebayHref: ebayLink?.href ?? null,
@@ -92,7 +100,7 @@ export function readRelevanceReviewQueue(): RelevanceReviewItem[] {
 
 export function findReviewableEntry(name: string) {
   return (
-    readDiscoverCacheUnfiltered().find(
+    reviewableEntries().find(
       (entry) => entry.name.toLowerCase() === name.toLowerCase(),
     ) ?? null
   );

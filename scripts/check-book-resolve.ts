@@ -177,7 +177,7 @@ try {
   );
   assert(
     !isHeldForRelevanceReview(unsummarized),
-    "a book with no cached summary should stay public",
+    "a book with no cached summary or verdict should stay public",
   );
 
   const publicAfterFlag = readDiscoverCache();
@@ -195,7 +195,7 @@ try {
   );
   assert(
     publicAfterFlag.some((entry) => entry.name === unsummarized.name),
-    "books without summaries should remain in the public catalogue",
+    "unclassified books without summaries should remain in the public catalogue",
   );
   assert(
     readDiscoverCacheUnfiltered().some((entry) => entry.name === irrelevant.name),
@@ -265,6 +265,128 @@ try {
   assert(
     resolveBookDetailUncached(uncertain.slug, uncertain.name).status === "missing",
     "keeping one book should not publish a different held book",
+  );
+
+  const duke = stored.find(
+    (entry) => entry.slug === "the-duke-of-brooklyn-a-novel",
+  );
+  const cookbook = stored.find(
+    (entry) => entry.slug === "tell-your-neighbor-cookbook-wmfr-1230-high-point",
+  );
+  const womenInWhite = stored.find(
+    (entry) => entry.slug === "the-women-in-white-a-novel",
+  );
+  const promo = stored.find(
+    (entry) =>
+      entry.name === "Marshall McLuhan" &&
+      entry.title === "Follow image 2 to get 40% off",
+  );
+  assert(
+    duke && cookbook && womenInWhite && promo,
+    "named off-topic and promotional examples should exist",
+  );
+
+  const relevanceOnly = {
+    [summaryKey(duke)]: {
+      text: "",
+      fingerprint: summaryFingerprint(duke),
+      generatedAt: "2026-12-29T00:00:00.000Z",
+      sources: [],
+      relevance: "irrelevant",
+      relevanceReason:
+        "Fiction novel unrelated to architecture, design, or the matched collective.",
+    },
+    [summaryKey(cookbook)]: {
+      text: "",
+      fingerprint: summaryFingerprint(cookbook),
+      generatedAt: "2026-12-29T00:00:00.000Z",
+      sources: [],
+      relevance: "irrelevant",
+      relevanceReason:
+        "Cookbook by a different person who shares the catalogue name Wes Jones.",
+    },
+    [summaryKey(womenInWhite)]: {
+      text: "",
+      fingerprint: summaryFingerprint(womenInWhite),
+      generatedAt: "2026-12-29T00:00:00.000Z",
+      sources: [],
+      relevance: "irrelevant",
+      relevanceReason:
+        "Fiction novel by Sarah Pekkanen, unrelated to the matched theorist Sarah Whiting.",
+    },
+    [summaryKey(promo)]: {
+      text: "",
+      fingerprint: summaryFingerprint(promo),
+      generatedAt: "2026-12-29T00:00:00.000Z",
+      sources: [],
+      relevance: "irrelevant",
+      relevanceReason:
+        "The catalogue title is a promotional discount instruction rather than a book.",
+    },
+    [summaryKey(relevant)]: {
+      text: "Architecture Matters, Aaron Betsky's 2017 Thames & Hudson essay, argues that buildings shape civic life as much as they shelter it. The book remains a compact primer for readers who want criticism tied to lived cities rather than isolated monuments.",
+      fingerprint: summaryFingerprint(relevant),
+      generatedAt: "2026-12-23T00:00:00.000Z",
+      sources: [],
+      relevance: "irrelevant",
+      relevanceReason:
+        "Summary text was rejected, but the stored verdict still marks the book irrelevant.",
+    },
+  };
+  fs.writeFileSync(
+    SUMMARIES_PATH,
+    JSON.stringify(
+      { updatedAt: "2026-12-29T00:00:00.000Z", summaries: relevanceOnly },
+      null,
+      2,
+    ),
+  );
+
+  for (const example of [duke, cookbook, womenInWhite, promo]) {
+    assert(
+      isHeldForRelevanceReview(example),
+      `${example.name} should be held even without a summary`,
+    );
+    assert(
+      resolveBookDetailUncached(example.slug, example.name).status === "missing",
+      `${example.slug} should stay off public detail pages until kept`,
+    );
+  }
+  assert(
+    isHeldForRelevanceReview(relevant),
+    "a rejected or missing summary should not drop a current irrelevant verdict",
+  );
+
+  const exampleQueue = readRelevanceReviewQueue();
+  for (const example of [duke, cookbook, womenInWhite, promo, relevant]) {
+    const item = exampleQueue.find((entry) => entry.name === example.name);
+    assert(item, `${example.name} should appear in review without a summary`);
+    if (example !== relevant) {
+      assert(
+        item.summary === null,
+        `${example.name} should not show an empty summary in review`,
+      );
+    }
+    assert(
+      item.ebayHref && item.ebayExact,
+      `${example.name} review item should link to the original eBay details page`,
+    );
+  }
+
+  assert(keepSummaryReview(cookbook), "keep should approve a relevance-only cookbook");
+  assert(
+    !isHeldForRelevanceReview(cookbook),
+    "a kept cookbook should no longer be held",
+  );
+  assert(
+    resolveBookDetailUncached(cookbook.slug, cookbook.name).status === "ok",
+    "detail pages should resolve a kept book that has no summary",
+  );
+
+  const changedPromo = { ...promo, title: "Understanding Media" };
+  assert(
+    !isHeldForRelevanceReview(changedPromo),
+    "changing a promotional title should stale the old verdict",
   );
 } finally {
   fs.writeFileSync(SUMMARIES_PATH, originalSummaries);

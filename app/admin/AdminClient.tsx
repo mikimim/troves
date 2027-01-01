@@ -4,7 +4,12 @@ import Image from "next/image";
 import { sizedEbayImage } from "@/lib/ebay";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { CATEGORIES, type Category } from "@/lib/architects";
-import { blockedListingFromBook, blockedRecordsMatch } from "@/lib/blocked";
+import {
+  blockedListingFromBook,
+  blockedRecordsMatch,
+  filterBlockedBooks,
+  isBlockedBook,
+} from "@/lib/blocked";
 import type { BlockedListing, DiscoverEntry } from "@/lib/discover-types";
 import type { RelevanceReviewItem } from "@/lib/relevance-review-types";
 import { ebayLinkForEntry } from "@/lib/ebay-url";
@@ -41,6 +46,7 @@ export function AdminClient({
   const [draft, setDraft] = useState<EditableFields | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [queue, setQueue] = useState(reviewQueue);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
   const [isPending, startTransition] = useTransition();
   const [adminMode, setAdminMode] = useAdminMode();
 
@@ -54,6 +60,9 @@ export function AdminClient({
 
   useEffect(() => {
     setQueue(reviewQueue);
+    setSelectedKeys((current) =>
+      current.filter((key) => reviewQueue.some((item) => item.key === key)),
+    );
   }, [reviewQueue]);
 
   const filtered = useMemo(() => {
@@ -132,21 +141,36 @@ export function AdminClient({
         setStatus("Delete failed.");
         return;
       }
+      const blockedBook = entry
+        ? blockedListingFromBook({
+            itemId: entry.itemId ?? null,
+            isbn: entry.isbn ?? null,
+            title: entry.title,
+            slug: entry.slug,
+            name: entry.name,
+            url: entry.url ?? null,
+          })
+        : null;
       setBooks((current) =>
-        current.filter((e) => e.name.toLowerCase() !== name.toLowerCase()),
+        blockedBook
+          ? filterBlockedBooks(current, [blockedBook])
+          : current.filter((e) => e.name.toLowerCase() !== name.toLowerCase()),
       );
       setQueue((current) =>
-        current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
+        current.filter((item) => {
+          if (item.name.toLowerCase() === name.toLowerCase()) return false;
+          return blockedBook ? !isBlockedBook(item, [blockedBook]) : true;
+        }),
       );
-      if (entry) {
-        const blockedBook = blockedListingFromBook({
-          itemId: entry.itemId ?? null,
-          isbn: entry.isbn ?? null,
-          title: entry.title,
-          slug: entry.slug,
-          name: entry.name,
-          url: entry.url ?? null,
-        });
+      setSelectedKeys((current) =>
+        current.filter((key) => {
+          const item = queue.find((entryItem) => entryItem.key === key);
+          if (!item) return false;
+          if (item.name.toLowerCase() === name.toLowerCase()) return false;
+          return blockedBook ? !isBlockedBook(item, [blockedBook]) : true;
+        }),
+      );
+      if (blockedBook) {
         setBlocked((current) => [blockedBook, ...current]);
       }
       setStatus(`Blocked "${result.title ?? title}".`);
@@ -157,15 +181,117 @@ export function AdminClient({
     startTransition(async () => {
       const result = await keepFlaggedBook(name);
       if (!result.ok) {
-        setStatus("Keep failed — no cached summary for this book.");
+        setStatus("Keep failed — no current relevance verdict for this book.");
         return;
       }
       setQueue((current) =>
         current.filter((item) => item.name.toLowerCase() !== name.toLowerCase()),
       );
+      setSelectedKeys((current) =>
+        current.filter((key) => {
+          const item = queue.find((entry) => entry.key === key);
+          return item ? item.name.toLowerCase() !== name.toLowerCase() : false;
+        }),
+      );
       setStatus(
         `Kept "${result.title ?? title}". It will stay off the review queue.`,
       );
+    });
+  };
+
+  const selectedCount = selectedKeys.length;
+  const allSelected = queue.length > 0 && selectedCount === queue.length;
+
+  const toggleSelected = (key: string) => {
+    setSelectedKeys((current) =>
+      current.includes(key)
+        ? current.filter((value) => value !== key)
+        : [...current, key],
+    );
+  };
+
+  const applyBulkResult = (
+    action: "keep" | "block",
+    result: {
+      succeeded: Array<{ key: string; name: string; title: string }>;
+      failed: Array<{ key: string; reason: string }>;
+      queue: RelevanceReviewItem[];
+    },
+  ) => {
+    const succeededKeys = new Set(result.succeeded.map((item) => item.key));
+    setQueue(result.queue);
+    setSelectedKeys((current) =>
+      current.filter((key) => !succeededKeys.has(key)),
+    );
+    if (action === "block") {
+      const additions = result.succeeded
+        .map((item) => books.find((entry) => entry.name === item.name))
+        .filter((entry): entry is DiscoverEntry => Boolean(entry))
+        .map((entry) =>
+          blockedListingFromBook({
+            itemId: entry.itemId ?? null,
+            isbn: entry.isbn ?? null,
+            title: entry.title,
+            slug: entry.slug,
+            name: entry.name,
+            url: entry.url ?? null,
+          }),
+        );
+      setBooks((current) => filterBlockedBooks(current, additions));
+      setBlocked((current) => [...additions, ...current]);
+    }
+    const verb = action === "keep" ? "Kept" : "Blocked";
+    const titles =
+      result.succeeded.length > 0 && result.succeeded.length <= 3
+        ? `: ${result.succeeded
+            .map((item) => item.title.replace(/\.+$/, ""))
+            .join("; ")}`
+        : "";
+    const failedText =
+      result.failed.length > 0
+        ? ` ${result.failed.length} failed: ${result.failed
+            .map((item) => `${item.key} (${item.reason})`)
+            .join("; ")}.`
+        : "";
+    setStatus(
+      `${verb} ${result.succeeded.length} book${
+        result.succeeded.length === 1 ? "" : "s"
+      }${titles}.${failedText}`,
+    );
+  };
+
+  const runBulkReview = (action: "keep" | "block") => {
+    if (selectedKeys.length === 0) return;
+    if (
+      action === "block" &&
+      !confirm(
+        `Block ${selectedKeys.length} selected book${
+          selectedKeys.length === 1 ? "" : "s"
+        }? This is hard to undo.`,
+      )
+    ) {
+      return;
+    }
+    startTransition(async () => {
+      const response = await fetch("/admin/relevance-review", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, keys: selectedKeys }),
+      });
+      if (!response.ok) {
+        setStatus(
+          action === "keep"
+            ? "Keep selected failed."
+            : "Block selected failed.",
+        );
+        return;
+      }
+      const result = (await response.json()) as {
+        succeeded: Array<{ key: string; name: string; title: string }>;
+        failed: Array<{ key: string; reason: string }>;
+        queue: RelevanceReviewItem[];
+      };
+      applyBulkResult(action, result);
     });
   };
 
@@ -390,62 +516,123 @@ export function AdminClient({
           <summary className="cursor-pointer px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] hover:bg-[#FAFAFA]">
             Relevance review · {queue.length}
           </summary>
+          {status ? (
+            <p className="px-4 py-3 text-xs uppercase tracking-[0.25em] text-[#555] border-t border-[#E5E5E5]">
+              {status}
+            </p>
+          ) : null}
           {queue.length === 0 ? (
             <p className="px-4 py-4 text-sm text-[#555] border-t border-[#E5E5E5]">
-              No books are waiting for review. After summaries are generated,
+              No books are waiting for review. After relevance is classified,
               titles flagged as irrelevant or uncertain appear here and stay
               off the public site until you Keep or Block them.
             </p>
           ) : (
-            <ul>
-              {queue.map((item) => (
-                <li
-                  key={item.key}
-                  className="px-4 py-5 border-t border-[#E5E5E5]"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
-                    <div>
-                      <p className="text-sm font-medium">{item.name}</p>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[#777]">
-                        {item.relevance}
-                        {item.isbn ? ` · isbn ${item.isbn}` : ""}
-                      </p>
-                    </div>
-                    <div className="flex gap-4">
-                      {item.ebayHref ? (
-                        <a
-                          href={item.ebayHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+            <>
+              <div className="flex flex-wrap items-center justify-between gap-4 px-4 py-3 border-t border-[#E5E5E5]">
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedKeys(queue.map((item) => item.key))}
+                    disabled={isPending || allSelected}
+                    className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                  >
+                    Select all
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedKeys([])}
+                    disabled={isPending || selectedCount === 0}
+                    className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                  >
+                    Clear
+                  </button>
+                  <p className="text-xs uppercase tracking-[0.2em] text-[#555]">
+                    {selectedCount} selected
+                  </p>
+                </div>
+                <div className="flex gap-4">
+                  <button
+                    type="button"
+                    onClick={() => runBulkReview("keep")}
+                    disabled={isPending || selectedCount === 0}
+                    className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
+                  >
+                    Keep selected
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => runBulkReview("block")}
+                    disabled={isPending || selectedCount === 0}
+                    className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
+                  >
+                    Block selected
+                  </button>
+                </div>
+              </div>
+              <ul>
+                {queue.map((item) => (
+                  <li
+                    key={item.key}
+                    className="px-4 py-5 border-t border-[#E5E5E5]"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-3 mb-3">
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedKeys.includes(item.key)}
+                          onChange={() => toggleSelected(item.key)}
+                          className="mt-1 w-4 h-4 accent-black cursor-pointer"
+                          aria-label={`Select ${item.title}`}
+                        />
+                        <span>
+                          <span className="block text-sm font-medium">
+                            {item.name}
+                          </span>
+                          <span className="block text-[10px] uppercase tracking-[0.2em] text-[#777]">
+                            {item.relevance}
+                            {item.isbn ? ` · isbn ${item.isbn}` : ""}
+                          </span>
+                        </span>
+                      </label>
+                      <div className="flex gap-4">
+                        {item.ebayHref ? (
+                          <a
+                            href={item.ebayHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline"
+                          >
+                            View on eBay ↗
+                          </a>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => doKeep(item.name, item.title)}
+                          disabled={isPending}
+                          className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
                         >
-                          View on eBay ↗
-                        </a>
-                      ) : null}
-                      <button
-                        type="button"
-                        onClick={() => doKeep(item.name, item.title)}
-                        disabled={isPending}
-                        className="text-xs uppercase tracking-[0.2em] text-[#555] hover:text-black hover:underline disabled:opacity-50"
-                      >
-                        Keep
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => doDelete(item.name, item.title)}
-                        disabled={isPending}
-                        className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
-                      >
-                        Block
-                      </button>
+                          Keep
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => doDelete(item.name, item.title)}
+                          disabled={isPending}
+                          className="text-xs uppercase tracking-[0.2em] text-[#B00] hover:underline disabled:opacity-50"
+                        >
+                          Block
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                  <p className="text-sm mb-2">{item.title}</p>
-                  <p className="text-sm text-[#555] mb-2">{item.summary}</p>
-                  <p className="text-xs text-[#777]">{item.relevanceReason}</p>
-                </li>
-              ))}
-            </ul>
+                    <p className="text-sm mb-2">{item.title}</p>
+                    {item.summary ? (
+                      <p className="text-sm text-[#555] mb-2">{item.summary}</p>
+                    ) : null}
+                    <p className="text-xs text-[#777]">{item.relevanceReason}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
           )}
         </details>
 

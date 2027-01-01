@@ -21,6 +21,7 @@ import type {
   Publication,
 } from "./discover-types";
 import { filterPublicDiscoverEntries } from "./public-visibility";
+import { writeJsonAtomic } from "./atomic-json";
 
 export function titleKeyFor(title: string): string {
   return blockedTitleKey(title);
@@ -59,7 +60,7 @@ function rememberCache(file: CacheFile): CacheFile {
 function writeCacheFile(file: CacheFile): void {
   const dir = path.dirname(CACHE_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(file, null, 2));
+  writeJsonAtomic(CACHE_PATH, file);
   cachedFile = null;
   cachedVisible = null;
 }
@@ -175,18 +176,33 @@ export function readBlocklist(): BlockedListing[] {
   return readCacheFile().blocklist;
 }
 
-export function addToBlocklist(block: BlockedListing): void {
-  const file = readCacheFile();
+function mergeBlockIntoList(
+  blocklist: BlockedListing[],
+  block: BlockedListing,
+): BlockedListing[] {
   const incoming = enrichBlockedListing(block);
-  const idx = file.blocklist.findIndex((existing) =>
+  const idx = blocklist.findIndex((existing) =>
     blockedRecordsMatch(incoming, existing),
   );
-  const blocklist =
-    idx >= 0
-      ? file.blocklist.map((existing, i) =>
-          i === idx ? mergeBlockedListings(existing, incoming) : existing,
-        )
-      : [...file.blocklist, incoming];
+  if (idx < 0) return [...blocklist, incoming];
+  return blocklist.map((existing, i) =>
+    i === idx ? mergeBlockedListings(existing, incoming) : existing,
+  );
+}
+
+export function addToBlocklist(block: BlockedListing): void {
+  addManyToBlocklist([block]);
+}
+
+// One read-modify-write for the whole batch so concurrent or bulk blocks
+// cannot drop an earlier blocklist entry.
+export function addManyToBlocklist(blocks: BlockedListing[]): void {
+  if (blocks.length === 0) return;
+  const file = readCacheFile();
+  let blocklist = file.blocklist;
+  for (const block of blocks) {
+    blocklist = mergeBlockIntoList(blocklist, block);
+  }
   const payload: CacheFile = {
     ...file,
     updatedAt: new Date().toISOString(),

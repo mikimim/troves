@@ -69,12 +69,10 @@ export async function unblockListing(signature: {
 export async function keepFlaggedBook(
   name: string,
 ): Promise<{ ok: boolean; title?: string }> {
-  const { readDiscoverCacheUnfiltered } = await import("@/lib/discover");
+  const { findReviewableEntry } = await import("@/lib/relevance-review");
   const { keepSummaryReview } = await import("@/lib/book-summary");
 
-  const entry = readDiscoverCacheUnfiltered().find(
-    (e) => e.name.toLowerCase() === name.toLowerCase(),
-  );
+  const entry = findReviewableEntry(name);
   if (!entry) return { ok: false };
 
   const ok = keepSummaryReview(entry);

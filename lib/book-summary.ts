@@ -10,7 +10,8 @@ import {
   type BookSourceRecord,
   type TrovesListingSignals,
 } from "./book-sources";
-import { completeGrok } from "./xai";
+import { canCallGrok, completeGrok } from "./xai";
+import { writeJsonAtomic } from "./atomic-json";
 
 export type BookSummaryInput = TrovesListingSignals & {
   slug: string;
@@ -27,8 +28,16 @@ export type SummaryRecord = {
   sources: BookSourceRecord[];
   relevance?: BookRelevance;
   relevanceReason?: string;
+  // Missing on legacy summary verdicts and on the first title/listing
+  // classifier. "2" marks a verdict from the book-itself relevance rules.
+  relevanceVersion?: string;
   reviewDecision?: SummaryReviewDecision;
   reviewedAt?: string;
+};
+
+export type RelevanceVerdict = {
+  relevance: BookRelevance;
+  relevanceReason: string;
 };
 
 type SummaryCacheFile = {
@@ -45,8 +54,30 @@ export type ParsedGrokSummary = {
 const CACHE_PATH = path.join(process.cwd(), "data", "book-summaries.json");
 // Bump when prompt, payload, or acceptance rules change so cached notes regenerate.
 export const SUMMARY_CACHE_VERSION = "4";
+// Bump when the title/listing relevance rules change. Old relevance-only
+// verdicts are redone once; grounded summaries are left in place.
+export const RELEVANCE_CACHE_VERSION = "4";
+const TROVES_SCOPE =
+  "architecture, urbanism and cities, landscape architecture, interior design, industrial design, graphic design, typography, product design, fashion design, color, craft, decorative arts, jewelry design, architectural history, theory, and criticism, painting, drawing, sculpture, printmaking, photography, spatial, light, and environmental art, and monographs, journals, or exhibition catalogues about architecture, design, art, artists, or designers";
 export const SUMMARY_SYSTEM_PROMPT =
-  "You write notes for a curated second-hand architecture and design bookshop. Alongside each note, judge whether the book belongs in Troves. Respond with a single JSON object and no other text, using the keys \"summary\", \"relevance\", and \"relevanceReason\". The summary value must be exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. Ground every claim ONLY in the retrieved bibliographic sources and verified book metadata provided by the user. Do not add facts from general knowledge, and do not write a generic encyclopedia blurb. Talk about the book or work itself: what it is about and why it matters, using only the retrieved description and subjects. Add a brief collectibility note only when it is tied to verified edition or publisher facts, such as original publication year, publisher, or notable early printings, and frame those facts as being about the work or its editions in general. Never claim that any copy currently for sale is a first edition, a specific printing, or a particular edition. Never mention prices, currencies, listing amounts, or that a book is currently listed or for sale. Never mention internal shop category names, catalogue placement, or phrases such as listed under or in the current catalogue. Vary sentence openings and rhythm from book to book; do not reuse a stock formula such as \"It matters to architects and designers for\". Never invent print runs, edition sizes, scarcity, or rarity. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If the retrieved sources are not reliable enough to support a factual summary, set summary to UNKNOWN. Troves scope is architecture, urbanism, landscape architecture, interior design, industrial design, graphic design, product design, architectural history, theory, and criticism, spatial, light, and environmental art such as James Turrell or Olafur Eliasson, photography of architecture and built environments, and monographs or exhibition catalogues for the matched architect, designer, artist, or design publisher named in the sources. Artist books and exhibition catalogues about that matched person's practice are in scope. Set relevance to relevant when the book is clearly in that scope and connected to the matched name. Set relevance to irrelevant when the book is clearly off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, a different person who shares a name or surname with the matched architect or designer, or an off-topic book that only matched a publisher name. Set relevance to uncertain when the sources are too thin or the connection is plausible but unclear. Do not mark a true Troves architecture or design book as irrelevant merely because the title is unusual. relevanceReason must be one short factual sentence explaining the judgment, especially when relevance is irrelevant or uncertain.";
+  "You write notes for a curated second-hand architecture and design bookshop. Alongside each note, judge whether the book belongs in Troves. Respond with a single JSON object and no other text, using the keys \"summary\", \"relevance\", and \"relevanceReason\". The summary value must be exactly 2-3 concise sentences in a warm, precise bookshop voice. No fluff and no sales language. Ground every claim ONLY in the retrieved bibliographic sources and verified book metadata provided by the user. Do not add facts from general knowledge, and do not write a generic encyclopedia blurb. Talk about the book or work itself: what it is about and why it matters, using only the retrieved description and subjects. Add a brief collectibility note only when it is tied to verified edition or publisher facts, such as original publication year, publisher, or notable early printings, and frame those facts as being about the work or its editions in general. Never claim that any copy currently for sale is a first edition, a specific printing, or a particular edition. Never mention prices, currencies, listing amounts, or that a book is currently listed or for sale. Never mention internal shop category names, catalogue placement, or phrases such as listed under or in the current catalogue. Vary sentence openings and rhythm from book to book; do not reuse a stock formula such as \"It matters to architects and designers for\". Never invent print runs, edition sizes, scarcity, or rarity. If author, publisher, or year is missing, write around the gap without mentioning that information is missing. If the retrieved sources are not reliable enough to support a factual summary, set summary to UNKNOWN. Troves scope is " +
+  TROVES_SCOPE +
+  ". Artist books and exhibition catalogues about an artist's or designer's practice are in scope even when the catalogue name is a publisher, editor, or another person. Judge whether the book itself is about architecture, design, art, or artists. The associated catalogue name is context only: a mismatch must not make an in-scope book irrelevant, and a match must not make an off-topic book relevant. Prefer the title, listing headline, description, and subjects over a conflicting author or publisher field. A wrong or mismatched author or publisher is not grounds for irrelevant or uncertain when the title or retrieved sources clearly show an in-scope work. Never cite the associated catalogue name as evidence of what the book contains. A personal or catalogue name appearing in a title or headline is not by itself evidence of subject. A subject counts as design only when the book itself is mainly about its design, not merely because the object was designed. Car, brand, sports, and hobby histories are off-topic unless the book is mainly about design. General travel guides and magazines are off-topic unless the title, headline, or retrieved sources clearly show an architecture, art, or design focus. Set relevance to relevant when the supplied evidence clearly shows the book itself is in that scope. Set relevance to irrelevant when the supplied evidence clearly shows the item is off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, blank journals, calendars, general travel guides and magazines, theology, law, promotional or coupon listings, invitations, and other non-book listings. A shared personal name is not enough to make an off-topic book relevant. Set relevance to uncertain when the title and sources are too thin to tell, or the connection is plausible but unclear. Do not use uncertain merely because author, publisher, or catalogue name disagree with a clear in-scope title. General philosophy, political theory, literary criticism, or social theory with no visible architecture, design, or art connection is uncertain. Do not mark a true Troves architecture, design, or art book as irrelevant merely because the title is unusual or the catalogue name differs. relevanceReason must be one short factual sentence that relies only on the supplied evidence, especially when relevance is irrelevant or uncertain. Do not invent plot, genre, authorship, or subject facts that are not in the sources.";
+
+// Separate from SUMMARY_SYSTEM_PROMPT: this call never writes a summary.
+// Catalogue name and category are classification signals only. A shared name
+// is not evidence that the book belongs in Troves.
+export const RELEVANCE_SYSTEM_PROMPT =
+  "You judge whether a catalogue item belongs in Troves, a curated second-hand architecture and design bookshop. Respond with a single JSON object and no other text, using the keys \"relevance\" and \"relevanceReason\". Do not write a summary. Troves scope is " +
+  TROVES_SCOPE +
+  ". Artist books and exhibition catalogues about an artist's or designer's practice are in scope even when the catalogue name is a publisher, editor, or another person. Judge whether the book itself is about architecture, design, art, or artists. Read the catalogue title and listing headline first. Those two fields are the primary evidence. Author and publisher are secondary and often wrong on second-hand listings. Do not use a catalogue name or category as evidence of what the book contains. A personal or catalogue name appearing in the title or headline is not by itself evidence of subject. If the title or listing headline clearly shows an in-scope work, set relevance to relevant even when author or publisher disagree. Do not mark a book irrelevant or uncertain merely because the author or publisher looks wrong. A mismatch must not make an in-scope book irrelevant, and a match must not make an off-topic book relevant. A name or surname alone is not evidence of relevance: different people and products can share a name. A subject counts as design only when the book itself is mainly about its design, not merely because the object was designed. Car, brand, sports, and hobby histories are off-topic unless the title or headline shows the book is mainly about design. General travel guides and magazines are off-topic unless the title or headline clearly shows an architecture, art, or design focus. Set relevance to relevant when the title or listing headline clearly shows the book itself is in Troves scope. Set relevance to irrelevant when the title or listing headline clearly shows the item is off-topic, including unrelated novels, cookbooks, self-help, sports, generic textbooks, blank journals, calendars, general travel guides and magazines, theology, law, promotional or coupon listings, discount instructions such as follow-image or percent-off titles, invitations, object or hobby histories, and other non-book listings. Set relevance to uncertain when the title and listing headline are too thin to tell, the connection is plausible but unclear, or a promotional catalogue title still has a listing headline that might describe a real in-scope book. Do not use uncertain merely because metadata fields conflict. General philosophy, political theory, literary criticism, or social theory with no visible architecture, design, or art connection is uncertain. Do not mark a true Troves architecture, design, or art book as irrelevant merely because the title is unusual or the catalogue name differs. relevanceReason must be one short factual sentence that relies only on the supplied metadata, especially when relevance is irrelevant or uncertain. Do not invent plot, genre, authorship, or subject facts that are not in the supplied fields.";
+
+// Second look for a held first verdict. Author, publisher, and catalogue name
+// are omitted so a bad secondary field cannot keep an in-scope title hidden.
+export const RELEVANCE_TITLE_SYSTEM_PROMPT =
+  "You judge whether a catalogue item belongs in Troves using only the catalogue title and listing headline. Respond with a single JSON object and no other text, using the keys \"relevance\" and \"relevanceReason\". Do not write a summary. Troves scope is " +
+  TROVES_SCOPE +
+  ". If the title or listing headline clearly shows an in-scope book, journal, monograph, or exhibition catalogue, set relevance to relevant. A subject counts as design only when the book itself is mainly about its design, not merely because the object was designed. Car, brand, sports, and hobby histories are off-topic unless the title or headline shows the book is mainly about design. General travel guides and magazines are off-topic unless the title or headline clearly shows an architecture, art, or design focus. A personal name appearing in the title or headline is not by itself evidence of subject. If the title clearly shows a novel, cookbook, self-help book, sports item, generic textbook, blank journal, calendar, general travel guide or magazine, theology, law, promotional or coupon listing, invitation, object or hobby history, or other non-book item, set relevance to irrelevant. If the catalogue title is a promotional discount instruction, do not set relevance to relevant even when the listing headline names a real book. Set relevance to uncertain when the title and listing headline are too thin, fields conflict, or the work is general philosophy, political theory, literary criticism, or social theory with no visible architecture, design, or art connection. relevanceReason must be one short factual sentence that relies only on the supplied title and listing headline. Do not invent facts that are not in those fields.";
 
 const DISTINCTIVE_INTERNAL_CATEGORIES = [
   "Theorists, Critics & Historians",
@@ -129,7 +160,15 @@ export function parseSummaryRecord(raw: unknown): SummaryRecord | null {
   const text = typeof record.text === "string" ? record.text.trim() : "";
   const fingerprint =
     typeof record.fingerprint === "string" ? record.fingerprint : "";
-  if (!text || !fingerprint) return null;
+  if (!fingerprint) return null;
+
+  const relevance = isBookRelevance(record.relevance) ? record.relevance : undefined;
+  const relevanceReason =
+    typeof record.relevanceReason === "string" && record.relevanceReason.trim()
+      ? record.relevanceReason.trim()
+      : undefined;
+  // Relevance-only records keep a verdict when no grounded summary exists.
+  if (!text && !(relevance && relevanceReason)) return null;
 
   const sources = Array.isArray(record.sources)
     ? (record.sources as BookSourceRecord[])
@@ -144,11 +183,14 @@ export function parseSummaryRecord(raw: unknown): SummaryRecord | null {
     sources,
   };
 
-  if (isBookRelevance(record.relevance)) {
-    parsed.relevance = record.relevance;
+  if (relevance) {
+    parsed.relevance = relevance;
   }
-  if (typeof record.relevanceReason === "string" && record.relevanceReason.trim()) {
-    parsed.relevanceReason = record.relevanceReason.trim();
+  if (relevanceReason) {
+    parsed.relevanceReason = relevanceReason;
+  }
+  if (typeof record.relevanceVersion === "string" && record.relevanceVersion.trim()) {
+    parsed.relevanceVersion = record.relevanceVersion.trim();
   }
   if (record.reviewDecision === "kept") {
     parsed.reviewDecision = "kept";
@@ -223,6 +265,71 @@ export function parseGrokSummaryPayload(raw: string): ParsedGrokSummary | null {
   };
 }
 
+export function parseGrokRelevancePayload(raw: string): RelevanceVerdict | null {
+  const parsed = extractJsonObject(raw);
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const payload = parsed as Record<string, unknown>;
+  if (!isBookRelevance(payload.relevance)) return null;
+  const relevanceReason =
+    typeof payload.relevanceReason === "string"
+      ? cleanRelevanceReason(payload.relevanceReason)
+      : null;
+  if (!relevanceReason) return null;
+  return {
+    relevance: payload.relevance,
+    relevanceReason,
+  };
+}
+
+export function formatRelevanceSignals(book: BookSummaryInput): string {
+  const listingTitle = book.listingTitle?.trim() || null;
+  const lines = [
+    "Classify this catalogue item for Troves. Do not write a summary.",
+    "Read the catalogue title and listing headline first. They are the primary evidence.",
+    "Author and publisher are secondary and may be wrong.",
+    "A conflicting author or publisher must not override a clear in-scope title or headline.",
+    "Do not treat a personal name inside the title or headline as evidence of subject.",
+    "Do not invent facts that are not listed here.",
+    `Catalogue title: ${book.title}`,
+    listingTitle ? `Listing headline: ${listingTitle}` : null,
+    book.author ? `Author metadata, may be wrong: ${book.author}` : null,
+    book.publisher ? `Publisher metadata, may be wrong: ${book.publisher}` : null,
+    book.year ? `Year: ${book.year}` : null,
+    book.isbn ? `ISBN: ${book.isbn}` : null,
+  ];
+  return lines.filter((line) => line !== null).join("\n");
+}
+
+export function formatHeldRelevanceSignals(book: BookSummaryInput): string {
+  const listingTitle = book.listingTitle?.trim() || null;
+  const lines = [
+    "Second look at a held catalogue item. Use only the title and listing headline.",
+    "Do not use author, publisher, or catalogue name. Those fields are omitted on purpose.",
+    "Do not invent facts that are not listed here.",
+    `Catalogue title: ${book.title}`,
+    listingTitle ? `Listing headline: ${listingTitle}` : null,
+  ];
+  return lines.filter((line) => line !== null).join("\n");
+}
+
+function recordHasRelevance(record: SummaryRecord | null): boolean {
+  return Boolean(
+    record &&
+      isBookRelevance(record.relevance) &&
+      typeof record.relevanceReason === "string" &&
+      record.relevanceReason.trim(),
+  );
+}
+
+// First-branch title/listing verdicts were stored as relevance-only records
+// with no relevanceVersion. Grounded-summary verdicts keep their notes and
+// are not redone by this check.
+export function relevanceNeedsRedo(record: SummaryRecord | null): boolean {
+  if (!recordHasRelevance(record) || !record) return false;
+  if (record.relevanceVersion === RELEVANCE_CACHE_VERSION) return false;
+  return !record.text.trim();
+}
+
 function readSummaryCache(): SummaryCacheFile {
   try {
     if (!fs.existsSync(CACHE_PATH)) return emptyCache();
@@ -239,7 +346,7 @@ function writeSummaryCache(file: SummaryCacheFile): void {
     updatedAt: new Date().toISOString(),
     summaries: file.summaries,
   };
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
+  writeJsonAtomic(CACHE_PATH, payload);
 }
 
 export function dropSummariesForKeys(keys: Iterable<string>): number {
@@ -291,7 +398,48 @@ function persistSummary(key: string, record: SummaryRecord): void {
   writeChain = writeChain
     .then(() => {
       const file = readSummaryCache();
-      file.summaries[key] = record;
+      const existing = file.summaries[key];
+      const preservedReview =
+        existing &&
+        existing.fingerprint === record.fingerprint &&
+        existing.reviewDecision === "kept"
+          ? {
+              reviewDecision: existing.reviewDecision,
+              reviewedAt: existing.reviewedAt,
+            }
+          : {};
+      file.summaries[key] = { ...record, ...preservedReview };
+      writeSummaryCache(file);
+    })
+    .catch(() => {
+      // Serverless filesystems are ephemeral; a failed write still leaves
+      // the in-memory copy for later requests on this instance.
+    });
+}
+
+function persistRelevanceVerdict(
+  book: BookSummaryInput,
+  verdict: RelevanceVerdict,
+): void {
+  const key = summaryKey(book);
+  const fingerprint = summaryFingerprint(book);
+  writeChain = writeChain
+    .then(() => {
+      const file = readSummaryCache();
+      const existing = file.summaries[key];
+      const current =
+        existing && existing.fingerprint === fingerprint ? existing : null;
+      file.summaries[key] = {
+        text: current?.text ?? "",
+        fingerprint,
+        generatedAt: current?.generatedAt ?? new Date().toISOString(),
+        sources: current?.sources ?? [],
+        relevance: verdict.relevance,
+        relevanceReason: verdict.relevanceReason,
+        relevanceVersion: RELEVANCE_CACHE_VERSION,
+        reviewDecision: current?.reviewDecision,
+        reviewedAt: current?.reviewedAt,
+      };
       writeSummaryCache(file);
     })
     .catch(() => {
@@ -327,13 +475,30 @@ export function readCachedSummary(book: BookSummaryInput): string | null {
 }
 
 export function cachedSummaryHasRelevance(book: BookSummaryInput): boolean {
+  return recordHasRelevance(matchingRecord(book));
+}
+
+export function cachedRelevanceIsCurrent(book: BookSummaryInput): boolean {
   const record = matchingRecord(book);
-  return Boolean(
-    record &&
-      isBookRelevance(record.relevance) &&
-      typeof record.relevanceReason === "string" &&
-      record.relevanceReason.trim(),
-  );
+  return recordHasRelevance(record) && !relevanceNeedsRedo(record);
+}
+
+export function readCachedRelevance(
+  book: BookSummaryInput,
+): RelevanceVerdict | null {
+  const record = matchingRecord(book);
+  if (
+    !record ||
+    !isBookRelevance(record.relevance) ||
+    typeof record.relevanceReason !== "string" ||
+    !record.relevanceReason.trim()
+  ) {
+    return null;
+  }
+  return {
+    relevance: record.relevance,
+    relevanceReason: record.relevanceReason.trim(),
+  };
 }
 
 function cleanSummary(text: string): string | null {
@@ -353,12 +518,12 @@ function cleanSummary(text: string): string | null {
 async function generateSummary(
   book: BookSummaryInput,
 ): Promise<{
-  text: string;
-  relevance: BookRelevance;
-  relevanceReason: string;
+  text: string | null;
+  relevance: BookRelevance | null;
+  relevanceReason: string | null;
   sources: BookSourceRecord[];
 } | null> {
-  if (!process.env.XAI_API_KEY?.trim()) return null;
+  if (!canCallGrok()) return null;
 
   const facts = await fetchBibliographicFacts(book);
   if (!facts || !hasEnoughBibliographicFacts(facts)) return null;
@@ -371,6 +536,10 @@ async function generateSummary(
     user: [
       "Write a summary of the book or work itself and judge whether it belongs in Troves, using only these sources.",
       "Return a single JSON object with keys summary, relevance, and relevanceReason.",
+      "Judge whether the book itself is about architecture, design, art, or artists.",
+      "The associated catalogue name is context only. A mismatch is not proof the book is off-topic.",
+      "Prefer the title, description, and subjects over a conflicting author or publisher.",
+      "Do not invent facts that are not in the supplied sources.",
       "Do not mention prices, shop categories, catalogue placement, or whether any copy is for sale.",
       "Do not identify any currently listed copy as a first edition or specific printing.",
       "Use natural, varied phrasing in the summary.",
@@ -379,15 +548,110 @@ async function generateSummary(
     maxTokens: 550,
     temperature: 0.4,
   });
-  const parsed = text ? parseGrokSummaryPayload(text) : null;
-  if (!parsed) return null;
+  if (!text) return null;
+
+  const parsed = parseGrokSummaryPayload(text);
+  const verdict = parsed
+    ? { relevance: parsed.relevance, relevanceReason: parsed.relevanceReason }
+    : parseGrokRelevancePayload(text);
+  if (!parsed && !verdict) return null;
 
   return {
-    text: parsed.summary,
-    relevance: parsed.relevance,
-    relevanceReason: parsed.relevanceReason,
+    text: parsed?.summary ?? null,
+    relevance: verdict?.relevance ?? null,
+    relevanceReason: verdict?.relevanceReason ?? null,
     sources: [...facts.sources, trovesCacheSource(book)],
   };
+}
+
+async function requestRelevanceVerdict(
+  system: string,
+  user: string,
+): Promise<RelevanceVerdict | null> {
+  const text = await completeGrok({
+    system,
+    user,
+    maxTokens: 220,
+    temperature: 0.2,
+  });
+  return text ? parseGrokRelevancePayload(text) : null;
+}
+
+export async function classifyBookRelevance(
+  book: BookSummaryInput,
+): Promise<RelevanceVerdict | null> {
+  if (!canCallGrok()) return null;
+
+  const first = await requestRelevanceVerdict(
+    RELEVANCE_SYSTEM_PROMPT,
+    [
+      "Judge whether this book itself belongs in Troves using only the catalogue metadata below.",
+      "Return a single JSON object with keys relevance and relevanceReason.",
+      "Read the catalogue title and listing headline first.",
+      "An author or publisher mismatch is not proof that an in-scope book is off-topic.",
+      "A shared name is not proof that an off-topic book is relevant.",
+      "Do not cite a catalogue name as evidence of what the book contains.",
+      "If the title or listing headline clearly shows an in-scope work, set relevance to relevant.",
+      "A subject is design only when the book is mainly about its design.",
+      "General travel guides and magazines are off-topic unless the title or headline clearly shows an architecture, art, or design focus.",
+      "If the title and listing headline are insufficient, set relevance to uncertain.",
+      "Do not invent facts that are not in the supplied fields.",
+      formatRelevanceSignals(book),
+    ].join("\n"),
+  );
+  if (!first) return null;
+  if (first.relevance === "relevant") return first;
+
+  // Held verdicts get one title-only second look. A clear in-scope title can
+  // override a hold caused by a bad author, publisher, or catalogue name.
+  const second = await requestRelevanceVerdict(
+    RELEVANCE_TITLE_SYSTEM_PROMPT,
+    [
+      "This item was held on the first pass. Judge it again from the title and listing headline only.",
+      "Return a single JSON object with keys relevance and relevanceReason.",
+      "If the title or listing headline clearly shows an in-scope work, set relevance to relevant.",
+      "A subject is design only when the book is mainly about its design.",
+      "Keep novels, cookbooks, calendars, invitations, promotional titles, general travel magazines, object histories, and other off-topic items held.",
+      "A personal name inside the title or headline is not by itself evidence of subject.",
+      "Do not invent facts that are not in the supplied fields.",
+      formatHeldRelevanceSignals(book),
+    ].join("\n"),
+  );
+  if (second?.relevance === "relevant") return second;
+  return first;
+}
+
+export async function ensureBookRelevance(
+  book: BookSummaryInput,
+): Promise<RelevanceVerdict | null> {
+  const cached = readCachedRelevance(book);
+  if (cached && cachedRelevanceIsCurrent(book)) return cached;
+
+  const key = summaryKey(book);
+  const fingerprint = summaryFingerprint(book);
+  const inflightKey = `${key}::${fingerprint}::relevance`;
+  const pending = inflight.get(inflightKey);
+  if (pending) {
+    await pending;
+    return readCachedRelevance(book);
+  }
+
+  const task = (async () => {
+    if (!canCallGrok()) return readCachedSummary(book);
+    const verdict = await classifyBookRelevance(book);
+    if (!verdict) return readCachedSummary(book);
+    persistRelevanceVerdict(book, verdict);
+    await writeChain;
+    return readCachedSummary(book);
+  })();
+
+  inflight.set(inflightKey, task);
+  try {
+    await task;
+    return readCachedRelevance(book);
+  } finally {
+    inflight.delete(inflightKey);
+  }
 }
 
 export async function ensureBookSummary(
@@ -396,7 +660,7 @@ export async function ensureBookSummary(
 ): Promise<string | null> {
   const cached = readCachedSummary(book);
   const requireRelevance = options?.requireRelevance === true;
-  if (cached && (!requireRelevance || cachedSummaryHasRelevance(book))) {
+  if (cached && (!requireRelevance || cachedRelevanceIsCurrent(book))) {
     return cached;
   }
 
@@ -408,23 +672,45 @@ export async function ensureBookSummary(
 
   const task = (async () => {
     // Book pages keep showing a legacy cached note even when relevance has
-    // not been classified yet. Warmup asks for relevance and regenerates.
+    // not been classified yet. Warmup fills a missing verdict without
+    // regenerating a current summary.
     if (cached && !requireRelevance) return cached;
-    if (cached && !process.env.XAI_API_KEY?.trim()) return cached;
+    if (cached && !canCallGrok()) return cached;
+    if (cached && requireRelevance) {
+      if (!cachedRelevanceIsCurrent(book)) {
+        await ensureBookRelevance(book);
+      }
+      return cached;
+    }
 
     const generated = await generateSummary(book);
-    if (!generated) return cached;
-    memory.set(`${key}::${fingerprint}`, generated.text);
-    persistSummary(key, {
-      text: generated.text,
-      fingerprint,
-      generatedAt: new Date().toISOString(),
-      sources: generated.sources,
-      relevance: generated.relevance,
-      relevanceReason: generated.relevanceReason,
-    });
-    await writeChain;
-    return generated.text;
+    if (generated?.text) {
+      memory.set(`${key}::${fingerprint}`, generated.text);
+      persistSummary(key, {
+        text: generated.text,
+        fingerprint,
+        generatedAt: new Date().toISOString(),
+        sources: generated.sources,
+        relevance: generated.relevance ?? undefined,
+        relevanceReason: generated.relevanceReason ?? undefined,
+        relevanceVersion:
+          generated.relevance && generated.relevanceReason
+            ? RELEVANCE_CACHE_VERSION
+            : undefined,
+      });
+      await writeChain;
+    } else if (generated?.relevance && generated.relevanceReason) {
+      persistRelevanceVerdict(book, {
+        relevance: generated.relevance,
+        relevanceReason: generated.relevanceReason,
+      });
+      await writeChain;
+    }
+
+    if (requireRelevance && !cachedRelevanceIsCurrent(book)) {
+      await ensureBookRelevance(book);
+    }
+    return readCachedSummary(book) ?? cached;
   })();
 
   inflight.set(inflightKey, task);
@@ -437,18 +723,50 @@ export async function ensureBookSummary(
 
 export const getBookSummary = cache(ensureBookSummary);
 
+export type ReviewActionFailure = {
+  key: string;
+  reason: string;
+};
+
+export type KeepReviewResult = {
+  kept: string[];
+  failed: ReviewActionFailure[];
+};
+
 export function keepSummaryReview(book: Pick<BookSummaryInput, "name" | "slug">): boolean {
-  const key = summaryKey(book);
+  return keepSummaryReviews([summaryKey(book)]).kept.length === 1;
+}
+
+// One read-modify-write for the whole batch. A missing or unclassified
+// record is reported and skipped; successful Keeps are written together.
+export function keepSummaryReviews(keys: string[]): KeepReviewResult {
+  const uniqueKeys = [...new Set(keys.map((key) => key.trim()).filter(Boolean))];
+  const kept: string[] = [];
+  const failed: ReviewActionFailure[] = [];
+  if (uniqueKeys.length === 0) return { kept, failed };
+
   const file = readSummaryCache();
-  const record = file.summaries[key];
-  if (!record) return false;
-  file.summaries[key] = {
-    ...record,
-    reviewDecision: "kept",
-    reviewedAt: new Date().toISOString(),
-  };
-  writeSummaryCache(file);
-  return true;
+  const reviewedAt = new Date().toISOString();
+  for (const key of uniqueKeys) {
+    const record = file.summaries[key];
+    if (!record) {
+      failed.push({ key, reason: "No current relevance verdict for this book." });
+      continue;
+    }
+    if (!isBookRelevance(record.relevance) || !record.relevanceReason?.trim()) {
+      failed.push({ key, reason: "No current relevance verdict for this book." });
+      continue;
+    }
+    file.summaries[key] = {
+      ...record,
+      reviewDecision: "kept",
+      reviewedAt,
+    };
+    kept.push(key);
+  }
+
+  if (kept.length > 0) writeSummaryCache(file);
+  return { kept, failed };
 }
 
 export function readSummaryCacheStats(): {
@@ -461,4 +779,8 @@ export function readSummaryCacheStats(): {
 
 export function readAllSummaryRecords(): Record<string, SummaryRecord> {
   return readSummaryCache().summaries;
+}
+
+export function clearSummaryMemoryForTests(): void {
+  memory.clear();
 }

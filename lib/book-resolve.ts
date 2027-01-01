@@ -1,6 +1,11 @@
 import { cache } from "react";
 import { findBlockedMatch, isBlockedBook } from "./blocked";
-import { readBlocklist, readDiscoverCache } from "./discover";
+import { isHeldForRelevanceReview } from "./public-visibility";
+import {
+  readBlocklist,
+  readDiscoverCache,
+  readDiscoverCacheUnfiltered,
+} from "./discover";
 import type { BlockedListing, CachedListing, DiscoverEntry } from "./discover-types";
 import { decodeSlug } from "./book-href";
 import { listingsForEntry } from "./ebay-url";
@@ -107,6 +112,13 @@ export function findCachedBook(
         !isBlockedBook(e, blocklist),
     );
     if (named) return named;
+    // Duplicate slugs exist, including promotional titles shared by several
+    // catalogue names. If this name's book is held or blocked, do not open a
+    // different public book that happens to reuse the slug.
+    const storedNamed = readDiscoverCacheUnfiltered().find(
+      (e) => e.slug === decoded && e.name.toLowerCase() === q,
+    );
+    if (storedNamed) return undefined;
   }
   return entries.find(
     (e) => e.slug === decoded && !isBlockedBook(e, blocklist),
@@ -162,6 +174,17 @@ export function resolveBookDetailUncached(
       book: detailFromCache(cached),
       query: query || cached.name,
     };
+  }
+
+  const storedNamed = query
+    ? readDiscoverCacheUnfiltered().find(
+        (entry) =>
+          entry.slug === decoded &&
+          entry.name.toLowerCase() === query.toLowerCase(),
+      )
+    : readDiscoverCacheUnfiltered().find((entry) => entry.slug === decoded);
+  if (storedNamed && isHeldForRelevanceReview(storedNamed)) {
+    return { status: "missing" };
   }
 
   const blocked = findBlockedBook(decoded, query);
