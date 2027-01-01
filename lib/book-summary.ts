@@ -11,6 +11,7 @@ import {
   type TrovesListingSignals,
 } from "./book-sources";
 import { canCallGrok, completeGrok } from "./xai";
+import { writeJsonAtomic } from "./atomic-json";
 
 export type BookSummaryInput = TrovesListingSignals & {
   slug: string;
@@ -345,7 +346,7 @@ function writeSummaryCache(file: SummaryCacheFile): void {
     updatedAt: new Date().toISOString(),
     summaries: file.summaries,
   };
-  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2));
+  writeJsonAtomic(CACHE_PATH, payload);
 }
 
 export function dropSummariesForKeys(keys: Iterable<string>): number {
@@ -722,21 +723,50 @@ export async function ensureBookSummary(
 
 export const getBookSummary = cache(ensureBookSummary);
 
+export type ReviewActionFailure = {
+  key: string;
+  reason: string;
+};
+
+export type KeepReviewResult = {
+  kept: string[];
+  failed: ReviewActionFailure[];
+};
+
 export function keepSummaryReview(book: Pick<BookSummaryInput, "name" | "slug">): boolean {
-  const key = summaryKey(book);
+  return keepSummaryReviews([summaryKey(book)]).kept.length === 1;
+}
+
+// One read-modify-write for the whole batch. A missing or unclassified
+// record is reported and skipped; successful Keeps are written together.
+export function keepSummaryReviews(keys: string[]): KeepReviewResult {
+  const uniqueKeys = [...new Set(keys.map((key) => key.trim()).filter(Boolean))];
+  const kept: string[] = [];
+  const failed: ReviewActionFailure[] = [];
+  if (uniqueKeys.length === 0) return { kept, failed };
+
   const file = readSummaryCache();
-  const record = file.summaries[key];
-  if (!record) return false;
-  if (!isBookRelevance(record.relevance) || !record.relevanceReason?.trim()) {
-    return false;
+  const reviewedAt = new Date().toISOString();
+  for (const key of uniqueKeys) {
+    const record = file.summaries[key];
+    if (!record) {
+      failed.push({ key, reason: "No current relevance verdict for this book." });
+      continue;
+    }
+    if (!isBookRelevance(record.relevance) || !record.relevanceReason?.trim()) {
+      failed.push({ key, reason: "No current relevance verdict for this book." });
+      continue;
+    }
+    file.summaries[key] = {
+      ...record,
+      reviewDecision: "kept",
+      reviewedAt,
+    };
+    kept.push(key);
   }
-  file.summaries[key] = {
-    ...record,
-    reviewDecision: "kept",
-    reviewedAt: new Date().toISOString(),
-  };
-  writeSummaryCache(file);
-  return true;
+
+  if (kept.length > 0) writeSummaryCache(file);
+  return { kept, failed };
 }
 
 export function readSummaryCacheStats(): {
