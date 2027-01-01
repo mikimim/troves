@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:09:59.881Z",
+  "updatedAt": "2027-01-01T17:37:48.565Z",
   "summaries": {
     "Aaron Betsky::architecture-matters": {
       "text": "Aaron Betsky reflects on how architecture shapes our cities, planet, and daily lives through fifty concise themes drawn from his experiences as architect, curator, and dean of the Frank Lloyd Wright School of Architecture. The book examines the thinking, decisions, and broader impacts behind contemporary buildings, ranging from the meaning of domestic space to the spectacle of urban realms. It matters because it connects architecture’s philosophical and societal dimensions to the long-term consequences of design choices.",
@@ -6740,15 +6740,6 @@
       "relevance": "relevant",
       "relevanceReason": "The book is a monograph focused on the architecture of Ricardo Legorreta, directly matching the Troves scope for architectural monographs and criticism."
     },
-    "Richard Sennett::corrosion-of-character-the-personal-consequences-of-work-in-the-capitalism": {
-      "text": "",
-      "fingerprint": "4\tRichard Sennett\tcorrosion-of-character-the-personal-consequences-of-work-in-the-capitalism\tCorrosion of Character : The Personal Consequences of Work in the New Capitalism\tRichard Sennett\tNorton & Company, Incorporated, w. w.\t2000\t039331987",
-      "generatedAt": "2026-12-29T18:25:09.690Z",
-      "sources": [],
-      "relevance": "irrelevant",
-      "relevanceReason": "The title and headline indicate a book on sociology and the personal effects of work in new capitalism.",
-      "relevanceVersion": "4"
-    },
     "Rick Joy::rick-joy-desert-works": {
       "text": "This monograph presents nine early buildings by Rick Joy that fuse space, light, and matter with the arid landscapes of the American Southwest. The projects celebrate the physical terrain, its environmental specifics, and layered history through materials such as rammed earth, while foregrounding the sensory qualities of sound, texture, and shadow that evoke profound spatial experience. It matters for its demonstration that environmental sensitivity and timeless architectural presence can arise together from close attention to place.",
       "fingerprint": "4\tRick Joy\trick-joy-desert-works\tRick Joy : Desert Works\tRick Joy\tPrinceton Architectural Press\t2002\t156898336",
@@ -7196,7 +7187,9 @@
         }
       ],
       "relevance": "irrelevant",
-      "relevanceReason": "The work is a foundational text in psychoanalysis and psychology, with no connection to architecture, urbanism, design, spatial art, or any matched architect or designer."
+      "relevanceReason": "The work is a foundational text in psychoanalysis and psychology, with no connection to architecture, urbanism, design, spatial art, or any matched architect or designer.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:22:53.339Z"
     },
     "Simon Starling::simon-starling": {
       "text": "This monograph explores Simon Starling's practice of blending historical research, scientific inquiry, and material engagement to produce enigmatic objects laden with layered narratives. Written by Dieter Roelstraete with Janet Harbord, it surveys the Turner Prize-winning artist's conceptual works across exhibitions and criticism. The 158-page volume addresses British art, modern art from the twentieth century, and conceptual approaches through a focused lens on Starling's output.",
@@ -7654,7 +7647,9 @@
         }
       ],
       "relevance": "irrelevant",
-      "relevanceReason": "The work is a personal memoir and general fiction title focused on an individual cinematographer's life, with no connection to architecture, design, urbanism, or matched spatial artists."
+      "relevanceReason": "The work is a personal memoir and general fiction title focused on an individual cinematographer's life, with no connection to architecture, design, urbanism, or matched spatial artists.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:25:13.477Z"
     },
     "Topotek 1::creative-infidelities-landscape-architecture-of-topotek-1-by-barbara-steiner": {
       "text": "Creative Infidelities explores the landscape architecture of Topotek 1 through their designs for parks, gardens, outdoor sculptures, and urban structures. Barbara Steiner examines the firm's approach to buildings, sites, and plans that blend playfulness with critical spatial thinking. The 432-page volume gathers these projects as a study in how landscape can reshape public environments.",
@@ -9207,7 +9202,9 @@
         }
       ],
       "relevance": "uncertain",
-      "relevanceReason": "The work centers on food craft, cooking, and edible appropriations of design classics rather than architecture, urbanism, theory, or monographs on matched architects or designers."
+      "relevanceReason": "The work centers on food craft, cooking, and edible appropriations of design classics rather than architecture, urbanism, theory, or monographs on matched architects or designers.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:31:59.822Z"
     },
     "Greg Lynn::animate-form": {
       "text": "Animate Form presents Greg Lynn's explorations of motion, curvature, and digital animation as generative tools for architectural design. The work examines how computer animation techniques can shape form, proportion, and composition in built environments, illustrated through Lynn's own projects. A companion CD-ROM supplies moving animations that extend the printed diagrams and models.",
@@ -9331,7 +9328,9 @@
         }
       ],
       "relevance": "uncertain",
-      "relevanceReason": "Subjects center on Czech painting, pop art, and the nude rather than Sutnar’s core graphic, industrial, or exhibition design work, making the architectural and design connection unclear from the given sources."
+      "relevanceReason": "Subjects center on Czech painting, pop art, and the nude rather than Sutnar’s core graphic, industrial, or exhibition design work, making the architectural and design connection unclear from the given sources.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:37:19.039Z"
     },
     "Otl Aicher::otl-aicher": {
       "text": "This monograph traces the career of Otl Aicher, the German designer and artist who shaped visual identities through pictograms, corporate design programmes, and typographic innovation. It explores his foundational work on the 1972 Munich Olympics graphics and his long collaboration with Braun, alongside his teaching and writing on visual communication. The book situates Aicher within postwar German design culture, drawing on his own writings and visual archives to illuminate a practice that fused clarity, ethics, and modernism.",
@@ -12381,7 +12380,9 @@
         }
       ],
       "relevance": "irrelevant",
-      "relevanceReason": "The work addresses social psychology, prejudice and authoritarian personality traits rather than architecture, urbanism, design, spatial art or any matched architect or designer."
+      "relevanceReason": "The work addresses social psychology, prejudice and authoritarian personality traits rather than architecture, urbanism, design, spatial art or any matched architect or designer.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:24:42.921Z"
     },
     "Vincent Scully::the-age-of-reptiles-the-great-dinosaur-mural-at-yale-by-vincent-scully": {
       "text": "This book explores Rudolph F. Zallinger's monumental dinosaur mural at the Peabody Museum of Natural History, with Vincent Scully reflecting on its artistic power and scientific vision. It examines the mural's depiction of prehistoric reptiles across deep time, situating the work within traditions of nature illustration and museum display. The 1990 Abrams edition pairs Scully's essay with reproductions and commentary by Leo J. Hickey and John H. Ostrom.",
@@ -13061,7 +13062,9 @@
         }
       ],
       "relevance": "irrelevant",
-      "relevanceReason": "The subjects center on Japanese flower arrangement and haiku with no connection to architecture, urbanism, design disciplines, spatial art, or the matched author's practice in Troves scope."
+      "relevanceReason": "The subjects center on Japanese flower arrangement and haiku with no connection to architecture, urbanism, design disciplines, spatial art, or the matched author's practice in Troves scope.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:23:35.220Z"
     },
     "Ada Louise Huxtable::kicked-a-building-lately": {
       "text": "Ada Louise Huxtable's Kicked a Building Lately? gathers her incisive essays on modern architecture and its motives in the twentieth century. The collection probes the cultural and aesthetic forces shaping built environments, drawing directly from her longstanding criticism. It stands as a key reflection on how architecture intersects with society and public life.",
@@ -16629,7 +16632,9 @@
         }
       ],
       "relevance": "irrelevant",
-      "relevanceReason": "The subjects center on policy sciences, business decision-making, and industrial psychology rather than architecture, urbanism, design, or spatial practice."
+      "relevanceReason": "The subjects center on policy sciences, business decision-making, and industrial psychology rather than architecture, urbanism, design, or spatial practice.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:21:36.856Z"
     },
     "Uro Publications::sydney-school-formative-moments-in-architecture-design-and-plan": {
       "text": "This book explores the Sydney School of Architecture, Design and Planning at the University of Sydney, one of Australia's oldest such institutions within a founding sandstone university. It examines the school's history of innovation in architectural education and practice, both locally and on a global scale, despite a reputation tied to tradition. The work draws on formative moments that have shaped its contributions to architecture, design, and planning.",
@@ -17197,7 +17202,9 @@
         }
       ],
       "relevance": "irrelevant",
-      "relevanceReason": "The work centers on fiction, exhibitions, and general modern art rather than architecture, urbanism, design, or the practice of a matched architect, designer, or spatial artist."
+      "relevanceReason": "The work centers on fiction, exhibitions, and general modern art rather than architecture, urbanism, design, or the practice of a matched architect, designer, or spatial artist.",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:23:04.523Z"
     },
     "6a architects::a-u-architecture-and-city-august-no-623-6a-architects": {
       "text": "",
@@ -18215,7 +18222,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "Title and headline indicate a philosophy/phenomenology essay on images of interiority with no explicit mention of architecture, design, or art.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:32:13.326Z"
     },
     "Geoffrey Jellicoe::geoffrey-jellicoe-the-studies-landscape-designer": {
       "text": "",
@@ -18293,7 +18302,9 @@
       ],
       "relevance": "uncertain",
       "relevanceReason": "The verified title and writings focus on philosophy of eros and excess with no explicit subjects or description confirming architecture, design, art, or artists.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:33:07.451Z"
     },
     "Gilbert Simondon::gilbert-simondon-deux-le-ons-sur-l-animal-et-l-homme-ellipses-french": {
       "text": "",
@@ -18302,7 +18313,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "Title and headline provide only author name and French philosophical lectures on animal and man with no mention of architecture, design, art, or artists.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:33:36.549Z"
     },
     "Giorgio Grassi::giorgio-grassi-architettura-lingua-morta-electa-rizzoli": {
       "text": "",
@@ -18601,15 +18614,6 @@
       "relevanceReason": "Catalogue title and listing headline both clearly indicate the book is about skyscrapers.",
       "relevanceVersion": "4"
     },
-    "Ian Athfield::ian": {
-      "text": "",
-      "fingerprint": "4\tIan Athfield\tian\tIan\tPaul Freeman\tFreeman Publishing, Paul\t2022\t098066758",
-      "generatedAt": "2026-12-29T18:18:25.322Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Catalogue title and listing headline supply only the single word \"Ian\" with no further description of content.",
-      "relevanceVersion": "4"
-    },
     "Ignasi de Solà-Morales::gaudi-ignasi-de-sol-morales": {
       "text": "",
       "fingerprint": "4\tIgnasi de Solà-Morales\tgaudi-ignasi-de-sol-morales\tGaudi Hardcover Ignasi de Solà-Morales\tSolà-Morales, Ignasi de\t\t1991\t843430388",
@@ -18680,7 +18684,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "Title and headline give only the book name and author with no description of content.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:34:45.180Z"
     },
     "Jan Gehl::how-to-study-public-life": {
       "text": "",
@@ -18709,15 +18715,6 @@
       "sources": [],
       "relevance": "relevant",
       "relevanceReason": "Catalogue title and listing headline both name Jan Kotěra, an architect whose work falls within architectural history and monographs.",
-      "relevanceVersion": "4"
-    },
-    "Jean Renaudie::le-des-avions-jean-jacques-renaudie-olivier": {
-      "text": "",
-      "fingerprint": "4\tJean Renaudie\tle-des-avions-jean-jacques-renaudie-olivier\tLe vol des avions  |  Jean-Jacques Renaudie Olivier\t\t\t\t",
-      "generatedAt": "2026-12-29T18:18:49.510Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Title and headline provide only the ambiguous phrase \"Le vol des avions\" with names, offering no clear indication of architecture, design, art, or related subjects.",
       "relevanceVersion": "4"
     },
     "Jean-François Lyotard::the-postmodern-condition-a-report-on-knowledge": {
@@ -18774,15 +18771,6 @@
       "sources": [],
       "relevance": "relevant",
       "relevanceReason": "Listing headline clearly identifies the book as Jeppe Hein SENSE CITY, an exhibition catalogue on the artist's spatial and environmental art practice.",
-      "relevanceVersion": "4"
-    },
-    "Josef Havlíček::epik-jaroslav-havl-ek-josef-rumler": {
-      "text": "",
-      "fingerprint": "4\tJosef Havlíček\tepik-jaroslav-havl-ek-josef-rumler\tEpik Jaroslav Havlíček  |  Josef Rumler\t\t\t\t",
-      "generatedAt": "2026-12-29T18:19:08.319Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Catalogue title and listing headline provide only the names Epik Jaroslav Havlíček and Josef Rumler with no description of subject, content, or whether the book concerns architecture, design, or art.",
       "relevanceVersion": "4"
     },
     "John Outram::john-outram": {
@@ -18882,7 +18870,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "The title and headline provide only the Danish phrase \"Glæden ved at bo\" (Joy of Living) by Jørgen Jørgensen with no further description of content.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:35:51.969Z"
     },
     "Jun Aoki::almost-sky-jun-aoki-richard-tuttle": {
       "text": "",
@@ -18900,15 +18890,6 @@
       "sources": [],
       "relevance": "relevant",
       "relevanceReason": "Catalogue title and listing headline clearly refer to Le Corbusier's Unité d'Habitation in Marseille, an in-scope work of architectural history.",
-      "relevanceVersion": "4"
-    },
-    "Karel Hubáček::invaze-karel-zp-v-k": {
-      "text": "",
-      "fingerprint": "4\tKarel Hubáček\tinvaze-karel-zp-v-k\tInvaze  |  Karel Zpěvák\t\t\t\t807038214",
-      "generatedAt": "2026-12-29T18:19:41.788Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Catalogue title and listing headline supply only the repeated phrase \"Invaze | Karel Zpěvák\" with no description of subject, content, or format.",
       "relevanceVersion": "4"
     },
     "Kashef Chowdhury::consciousness-of-place": {
@@ -19237,15 +19218,6 @@
       "relevanceReason": "Catalogue title \"Conversazioni con Luigi Snozzi\" clearly indicates a book of conversations with the Swiss architect Luigi Snozzi.",
       "relevanceVersion": "4"
     },
-    "Luigi Figini::luigi-figini-florisa-cordova-illustrated-sfera": {
-      "text": "",
-      "fingerprint": "4\tLuigi Figini\tluigi-figini-florisa-cordova-illustrated-sfera\tLuigi Figini Florisa Cordova Illustrated First Edition Sfera 1965\tLuigi Figini Florisa Cordova\tSphere\t\t",
-      "generatedAt": "2026-12-29T18:21:00.827Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Title and headline provide only names and 'Sfera 1965' with no clear indication of architecture, design, art, or related subject.",
-      "relevanceVersion": "4"
-    },
     "Léon Stynen::l-on-stynen-architect": {
       "text": "",
       "fingerprint": "4\tLéon Stynen\tl-on-stynen-architect\tLéon Stynen Architect\tLuc Vincent\tSnoeck Publishers\t\t946161756",
@@ -19289,15 +19261,6 @@
       "sources": [],
       "relevance": "relevant",
       "relevanceReason": "Catalogue title El Croquis and listing headline naming an architecture firm with date range clearly indicate an architectural monograph.",
-      "relevanceVersion": "4"
-    },
-    "Manuel Castells::networks-of-outrage-and-hope-by-manuel-castells-uncorrected-proof": {
-      "text": "",
-      "fingerprint": "4\tManuel Castells\tnetworks-of-outrage-and-hope-by-manuel-castells-uncorrected-proof\tNetworks of Outrage and Hope by Manuel Castells, uncorrected proof\tManuel Castells\tPolity Press\t2012\t052005617",
-      "generatedAt": "2026-12-29T18:21:17.453Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Title and headline provide only the book name and author with no description of content, architecture, design, art, or urbanism focus.",
       "relevanceVersion": "4"
     },
     "Manfredo Tafuri::the-sphere-and-the-labyrinth": {
@@ -19952,7 +19915,9 @@
       "sources": [],
       "relevance": "irrelevant",
       "relevanceReason": "The title and headline indicate books on religion and philosophy by Niebuhr and Buber.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:21:54.737Z"
     },
     "Reinier de Graaf::architect-verb": {
       "text": "",
@@ -20078,7 +20043,9 @@
       "sources": [],
       "relevance": "irrelevant",
       "relevanceReason": "The title and headline indicate a book of critical essays on music by Roland Barthes.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:22:31.814Z"
     },
     "Rudolph Schindler::rudolph-schindler-pioneers-of-modern-architecture-david-gebhard-1st": {
       "text": "",
@@ -20132,7 +20099,9 @@
       "sources": [],
       "relevance": "irrelevant",
       "relevanceReason": "The title and headline focus on rural mailboxes, post offices, and folk/novelty designs as object or hobby history.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:22:38.764Z"
     },
     "Sancho-Madridejos::a-u-no-608-s-mao-sancho-madridejos-architecture-magazine": {
       "text": "",
@@ -20422,15 +20391,6 @@
       "relevanceReason": "Catalogue title clearly indicates the book is about Takis Zenetos's built architectures.",
       "relevanceVersion": "4"
     },
-    "Teodoro Fernández::el-duelo-crecer-en-la-p-rdida-manuel-nevado-rey": {
-      "text": "",
-      "fingerprint": "4\tTeodoro Fernández\tel-duelo-crecer-en-la-p-rdida-manuel-nevado-rey\tEl duelo: Crecer en la pérdida  |  Manuel Nevado Rey\t\t\t\t849056916",
-      "generatedAt": "2026-12-29T18:27:27.898Z",
-      "sources": [],
-      "relevance": "irrelevant",
-      "relevanceReason": "The title and headline indicate a book on grief and personal growth after loss.",
-      "relevanceVersion": "4"
-    },
     "Thom Mayne::morphosis-buildings-and-projects": {
       "text": "",
       "fingerprint": "4\tThom Mayne\tmorphosis-buildings-and-projects\tMorphosis: Buildings and Projects 1989-1992\tRichard Weinstein, Peter Cook\tRizzoli International Publications, Inc.\t1994\t",
@@ -20683,15 +20643,6 @@
       "relevanceReason": "Catalogue title \"Breathing Architecture\" and listing headline \"WOHA: Breathing Architecture\" clearly indicate a book on architecture.",
       "relevanceVersion": "4"
     },
-    "William Morris::quilting-and-appliqu-lot-of-6": {
-      "text": "",
-      "fingerprint": "4\tWilliam Morris\tquilting-and-appliqu-lot-of-6\tQuilting and Appliqué Book Lot of 6\tMichele Hill, Beth Ferrier, Susan McKelvey, Elly Sienkiewicz, Nancy Brenan Daniel\tDover Publications, Incorporated\t1988\t048625645",
-      "generatedAt": "2026-12-29T18:28:48.481Z",
-      "sources": [],
-      "relevance": "irrelevant",
-      "relevanceReason": "Catalogue title and listing headline are about quilting, appliqué, and quilt patterns.",
-      "relevanceVersion": "4"
-    },
     "Yuko Nagayama::flowers-art": {
       "text": "",
       "fingerprint": "4\tYuko Nagayama\tflowers-art\tFLOWERS Art Book\tYuko Nagayama\tGeijutsu Shinbunsha\t2024\t487586689",
@@ -20852,7 +20803,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "The title and headline only identify a publisher's seasonal catalogue with no description of specific in-scope books.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:26:12.792Z"
     },
     "Arquine::mexico-city-architecture-guide": {
       "text": "",
@@ -21061,15 +21014,6 @@
       "relevanceReason": "Catalogue title and listing headline identify an exhibition or monograph art book on Jean-Michel Basquiat.",
       "relevanceVersion": "4"
     },
-    "Ernst & Sohn::binnenverkehrswasserbau-rudolf-kuhn-ernst-sohn-fachbuch-wasserbau": {
-      "text": "",
-      "fingerprint": "4\tErnst & Sohn\tbinnenverkehrswasserbau-rudolf-kuhn-ernst-sohn-fachbuch-wasserbau\tBinnenverkehrswasserbau - Rudolf Kuhn - Ernst & Sohn - Fachbuch Wasserbau\t\t\t\t343301005",
-      "generatedAt": "2026-12-29T18:30:42.148Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Title and headline refer only to Binnenverkehrswasserbau, a technical civil-engineering subject, with no explicit mention of architecture, urbanism, landscape, design, or art.",
-      "relevanceVersion": "4"
-    },
     "Ernst Wasmuth Verlag::buch-h-user-und-g-rten-m-h-baille-scott-ernst-wasmuth-verlag": {
       "text": "",
       "fingerprint": "4\tErnst Wasmuth Verlag\tbuch-h-user-und-g-rten-m-h-baille-scott-ernst-wasmuth-verlag\tBuch: Häuser und Gärten, M. H. Baille Scott, 1912, Ernst Wasmuth Verlag\tHelge Bofinger, Wolfgang Voigt\tErnst Wasmuth Verlag\t2003\t380303367",
@@ -21131,7 +21075,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "Catalogue title and listing headline provide only a Japanese phrase and generic descriptors with no clear indication of architecture, design, art, or related subjects.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:32:43.667Z"
     },
     "George Braziller::makers-of-contemporary-architecture": {
       "text": "",
@@ -21752,15 +21698,6 @@
       "relevanceReason": "Catalogue title and listing headline clearly identify a yearbook from Parsons School of Design, an institution focused on design education.",
       "relevanceVersion": "4"
     },
-    "Carlos Mijares::mezclilla-by-sanchez-mario-raul-mijares": {
-      "text": "",
-      "fingerprint": "4\tCarlos Mijares\tmezclilla-by-sanchez-mario-raul-mijares\tMezclilla by Sanchez, Mario Raul Mijares – Hardcover\tMario Raul Mijares Sanchez\tPalibrio\t2011\t146330504",
-      "generatedAt": "2026-12-29T18:35:17.066Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Title and headline provide only the ambiguous word \"Mezclilla\" with no description of subject, architecture, design, or art content.",
-      "relevanceVersion": "4"
-    },
     "Atelier 5::atelier-5-by-friedrich-achleitner-burkhauser-trade-architecture": {
       "text": "",
       "fingerprint": "4\tAtelier 5\tatelier-5-by-friedrich-achleitner-burkhauser-trade-architecture\tAtelier 5 by Friedrich Achleitner 2000 Burkhauser Trade Paperback Architecture\tFriedrich Achleitner\tBirkhauser Verlag\t2000\t376436243",
@@ -21925,15 +21862,6 @@
       "relevanceReason": "Catalogue title and listing headline both explicitly identify the item as an architecture magazine.",
       "relevanceVersion": "4"
     },
-    "W. W. Norton::on-playing-a-poor-hand-well": {
-      "text": "",
-      "fingerprint": "4\tW. W. Norton\ton-playing-a-poor-hand-well\tOn Playing a Poor Hand Well\tMark Katz\tW. W. Norton & Company\t1997\t",
-      "generatedAt": "2026-12-29T18:37:33.494Z",
-      "sources": [],
-      "relevance": "irrelevant",
-      "relevanceReason": "The title and headline give no indication of architecture, design, art, or any Troves subject.",
-      "relevanceVersion": "4"
-    },
     "Herbert Matter::alberto-giacometti-photographiert-von-herbert-matter": {
       "text": "",
       "fingerprint": "4\tHerbert Matter\talberto-giacometti-photographiert-von-herbert-matter\tAlberto Giacometti: Photographiert von Herbert Matter\tHerbert Matter\tBenteli Verlag, Bern\t1987\t371650578",
@@ -21952,15 +21880,6 @@
       "relevanceReason": "Catalogue title \"The Milton Glaser Poster Book\" clearly indicates a book on graphic design posters by a designer.",
       "relevanceVersion": "4"
     },
-    "Georg Simmel::goethe-von-georg-simmel": {
-      "text": "",
-      "fingerprint": "4\tGeorg Simmel\tgoethe-von-georg-simmel\tGoethe / von Georg Simmel\tGeorg Simmel\t\t\t",
-      "generatedAt": "2026-12-29T18:37:59.713Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Title and headline provide only the names Goethe and Georg Simmel with no description of subject, content, or focus.",
-      "relevanceVersion": "4"
-    },
     "Verso::the-metastases-of-enjoyment": {
       "text": "",
       "fingerprint": "4\tVerso\tthe-metastases-of-enjoyment\tThe Metastases of Enjoyment\tSlavoj Zizek\tVerso Books\t2012\t184467782",
@@ -21968,7 +21887,9 @@
       "sources": [],
       "relevance": "irrelevant",
       "relevanceReason": "The title and headline indicate a collection of works by Slavoj Žižek on radical thought with no mention of architecture, design, art, or artists.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:25:24.074Z"
     },
     "Pierre Koenig::pierre-koenig-by-neil-jackson-taschen-basic-genre-architecture": {
       "text": "",
@@ -22073,16 +21994,9 @@
       "sources": [],
       "relevance": "uncertain",
       "relevanceReason": "Title and headline give only the book name and author with no description of content or subject.",
-      "relevanceVersion": "4"
-    },
-    "Editorial Reverté::traves-a-interminable": {
-      "text": "",
-      "fingerprint": "4\tEditorial Reverté\ttraves-a-interminable\tTravesía Interminable\tAntonio Arguelles\tEditorial Reverté\t2021\t842916461",
-      "generatedAt": "2026-12-29T18:39:13.329Z",
-      "sources": [],
-      "relevance": "uncertain",
-      "relevanceReason": "Catalogue title and listing headline provide only the Spanish phrase \"Travesía interminable\" with no indication of subject matter.",
-      "relevanceVersion": "4"
+      "relevanceVersion": "4",
+      "reviewDecision": "kept",
+      "reviewedAt": "2027-01-01T17:26:57.626Z"
     },
     "Escher GuneWardena::m-c-escher-the-graphic-work": {
       "text": "",
