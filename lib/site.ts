@@ -13,6 +13,12 @@ export const SITE_NAME = "Troves";
 export const SITE_TAGLINE =
   "An archive of architecture, design, and theory books.";
 
+/**
+ * Feature flag to show/hide collectibility ratings site-wide.
+ * Set to `true` once AbeBooks data is available.
+ */
+export const SHOW_COLLECTIBILITY = false;
+
 export function formatPublishedDate(iso: string | null): string | null {
   if (!iso) return null;
   return new Date(iso).toLocaleString("en-US", {
