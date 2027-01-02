@@ -2,6 +2,7 @@ import {
   collectibilityAriaLabel,
   type CollectibilityResult,
 } from "@/lib/collectibility";
+import { SHOW_COLLECTIBILITY } from "@/lib/site";
 
 type Variant = "detail" | "compact";
 
@@ -12,6 +13,8 @@ export function CollectibilityPips({
   result: CollectibilityResult;
   variant?: Variant;
 }) {
+  if (!SHOW_COLLECTIBILITY) return null;
+
   const ariaLabel = collectibilityAriaLabel(result);
   const tooltip = [result.label, ...result.reasons].join(" · ");
 

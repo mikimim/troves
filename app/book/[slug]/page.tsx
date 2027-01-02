@@ -12,7 +12,7 @@ import { readCachedNames } from "@/lib/discover";
 import { bookHref } from "@/lib/book-href";
 import { resolveBookDetail } from "@/lib/book-resolve";
 import { getBookSummary } from "@/lib/book-summary";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_NAME, SITE_URL, SHOW_COLLECTIBILITY } from "@/lib/site";
 import { BookCoverPlaceholder } from "@/app/_components/BookCoverPlaceholder";
 import { InlineBlockButton } from "@/app/_components/InlineBlockButton";
 import { CollectibilityPips } from "@/app/_components/CollectibilityPips";
@@ -245,15 +245,17 @@ export default async function BookPage({
                 )}
               </dl>
 
-              <div className="mb-10">
-                <Link
-                  href="/about#collectibility"
-                  className="inline-block text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-3 underline decoration-[#D0D0D0] underline-offset-4 hover:text-black hover:decoration-black"
-                >
-                  Collectibility
-                </Link>
-                <CollectibilityPips result={collectibility} variant="detail" />
-              </div>
+              {SHOW_COLLECTIBILITY && (
+                <div className="mb-10">
+                  <Link
+                    href="/about#collectibility"
+                    className="inline-block text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-3 underline decoration-[#D0D0D0] underline-offset-4 hover:text-black hover:decoration-black"
+                  >
+                    Collectibility
+                  </Link>
+                  <CollectibilityPips result={collectibility} variant="detail" />
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center gap-8">
                 <FavoriteButton

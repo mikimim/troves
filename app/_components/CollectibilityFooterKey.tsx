@@ -4,11 +4,14 @@ import {
   COLLECTIBILITY_GUIDE,
   collectibilityGuideResult,
 } from "@/lib/collectibility";
+import { SHOW_COLLECTIBILITY } from "@/lib/site";
 
 // Quiet site-wide index of the five collectibility pip levels.
 // Kept as its own module so it can be restyled or removed without
 // touching the rest of the footer.
 export function CollectibilityFooterKey() {
+  if (!SHOW_COLLECTIBILITY) return null;
+
   return (
     <div className="mx-auto max-w-7xl px-6 md:px-10 pb-8">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between gap-x-8 gap-y-3">
